@@ -57,3 +57,8 @@ ros2 launch jacobian_online_estimator bringup.launch.py
 ## License
 
 MIT, see LICENSE.
+
+## Safety stop
+Run `python scripts/read_joints.py --hold` to hold the arm in place.
+Press Enter or Ctrl+C to cut torque on every joint. The arm goes limp, so keep a hand under it.
+Any script that moves the arm cuts torque the same way when it exits.
