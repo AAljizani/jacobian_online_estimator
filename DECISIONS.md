@@ -177,3 +177,11 @@ Decision: We calibrated the follower arm with LeRobot and saved the file in conf
 Why: The calibration sets each joint's zero from where we hold the arm by hand, so it never comes out exactly the same twice. Between two runs the zeros moved by about 5 to 10 degrees. If that happened between Broyden and Kalman trials, the joint angles wouldn't line up, and it could look like a difference between the estimators when it's really just a different zero.
 
 Still to do: Check that wrist_roll reads close to 0 degrees in the middle pose, because its offset hit the 2047 limit.
+
+## Nov 2: Servo deadband
+The servo dead zone registers read 1 count on every joint, not 10 like we assumed.
+Measured deadband in the working pose is 2 to 6 counts (0.18 to 0.53 deg), see data/deadband/.
+Elbow and shoulder lift are bigger in the minus direction because of gravity.
+Small steps under about 1 deg land up to 0.3 deg off because of stick-slip. Above 1.5 deg joints track within about 0.2 deg.
+Dither is set to 8 counts (0.7 deg) so it stays above every joint's deadband.
+The 1.5 deg update gate stays for now. It gets set for real after marker noise is measured.

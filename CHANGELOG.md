@@ -2,6 +2,10 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Nov 2
+- Added joint reader and safety stop (scripts/read_joints.py)
+- Measured servo deadband on all 5 joints (scripts/measure_deadband.py, data/deadband/)
+
 ## Oct 26
 - Installed LeRobot 0.6.2 in a conda env with Python 3.12. It needs 3.12 or newer, which is the same Python that ROS 2 Jazzy uses.
 - Set the servo IDs 1 to 6 one servo at a time, starting with the gripper and going down to shoulder_pan. Then chained them all together from the base up.
