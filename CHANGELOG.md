@@ -2,6 +2,10 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Dec 3
+- Added scripts/exposure_sweep.py. It tries a list of exposure and gain settings and saves marker brightness, corner jitter and every detected corner for each one.
+- Rechecked the camera exposure after the lamp was moved and aimed at the arm. It stays at manual, 8 ms, gain 0. Aiming the lamp at the arm cut the gripper marker jitter from about 0.11 px to 0.04 px. The sweeps are in data/raw/.
+
 ## Dec 2
 - Added the servo driver node (joint_interface_node). It publishes joint angles at 50 Hz and servo temperatures at 1 Hz, takes joint commands, and turns torque on and off through a service. It talks to the servos with our own pyserial driver (see DECISIONS.md).
 - Added unit tests for the driver and the angle conversion. The angle test checks against the joint angles LeRobot saved in data/poses/.
