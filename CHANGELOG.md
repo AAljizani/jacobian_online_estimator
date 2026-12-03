@@ -2,6 +2,12 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Dec 2
+- Added the servo driver node (joint_interface_node). It publishes joint angles at 50 Hz and servo temperatures at 1 Hz, takes joint commands, and turns torque on and off through a service. It talks to the servos with our own pyserial driver (see DECISIONS.md).
+- Added unit tests for the driver and the angle conversion. The angle test checks against the joint angles LeRobot saved in data/poses/.
+- Tested the node on the arm: torque on with no jump, slow 2 degree wrist moves, and Ctrl+C cutting torque.
+- Added scripts for a live camera view with leveling lines, nudging one joint slowly, and printing the ChArUco calibration board.
+
 ## Nov 2
 - Added joint reader and safety stop (scripts/read_joints.py)
 - Measured servo deadband on all 5 joints (scripts/measure_deadband.py, data/deadband/)

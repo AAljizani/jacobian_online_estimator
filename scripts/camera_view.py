@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# Live view of the camera, rotated 180 degrees like the rest of the pipeline.
+# Draws a center crosshair and horizontal guide lines for leveling the camera,
+# and shows the ArUco markers it finds (DICT_4X4_50) with their size in pixels.
+#
+#   q or Esc   quit
+#   d          markers on / off
+#   g          guide lines on / off
+#   s          save the current frame (no overlay) to --out
+#
+# Run with the system Python (the lerobot env has headless OpenCV, no windows):
+#   /usr/bin/python3 scripts/camera_view.py
+
+import argparse
+from datetime import datetime
+import os
+import time
+
+import cv2
+import numpy as np
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--device', type=int, default=0)
+    ap.add_argument('--width', type=int, default=1280)
+    ap.add_argument('--height', type=int, default=800)
+    ap.add_argument('--out', default='camera_frames')
+    args = ap.parse_args()
+
+    def open_camera():
+        cap = cv2.VideoCapture(args.device, cv2.CAP_V4L2)
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
+        return cap
+
+    cap = open_camera()
+    if not cap.isOpened():
+        print('could not open the camera. is something else using it?')
+        return
+
+    aruco = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
+    params = cv2.aruco.DetectorParameters_create()
+    params.minMarkerDistanceRate = 0.02  # OpenCV 4.6 drops markers with a thin border without this
+
+    win = 'ObserVo camera (q to quit)'
+    cv2.namedWindow(win, cv2.WINDOW_NORMAL)
+    show_markers, show_guides = True, True
+    last, fps = time.monotonic(), 0.0
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            # usually the USB cable got bumped. wait for the camera to come back
+            print('frame read failed, trying to reconnect', flush=True)
+            cap.release()
+            for _ in range(20):
+                time.sleep(0.5)
+                cap = open_camera()
+                ok, frame = cap.read()
+                if ok:
+                    print('camera back', flush=True)
+                    break
+                cap.release()
+            if not ok:
+                print('camera did not come back after 10 s')
+                break
+        gray = cv2.rotate(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), cv2.ROTATE_180)
+        vis = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+        h, w = gray.shape
+
+        if show_guides:
+            for y in range(0, h, 50):
+                cv2.line(vis, (0, y), (w, y), (90, 90, 90), 1)
+            # center lines. with a level camera, things at lens height sit on the horizontal one
+            cv2.line(vis, (0, h // 2), (w, h // 2), (0, 255, 255), 2)
+            cv2.line(vis, (w // 2, 0), (w // 2, h), (0, 255, 255), 1)
+            cv2.circle(vis, (w // 2, h // 2), 6, (0, 255, 255), 2)
+
+        if show_markers:
+            corners, ids, _ = cv2.aruco.detectMarkers(gray, aruco, parameters=params)
+            if ids is not None:
+                cv2.aruco.drawDetectedMarkers(vis, corners, ids)
+                for c, i in zip(corners, ids.flatten()):
+                    c = c.reshape(4, 2)
+                    side = np.mean([np.linalg.norm(c[k] - c[(k + 1) % 4]) for k in range(4)])
+                    # tilt of the marker's top edge in the image, in degrees
+                    tilt = np.degrees(np.arctan2(c[1][1] - c[0][1], c[1][0] - c[0][0]))
+                    x, y = int(c[:, 0].max()) + 6, int(c[:, 1].mean())
+                    cv2.putText(vis, f'id {i}  {side:.0f}px  {tilt:+.1f}deg', (x, y),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 1)
+
+        now = time.monotonic()
+        fps = 0.9 * fps + 0.1 / max(now - last, 1e-6)
+        last = now
+        cv2.putText(vis, f'{w}x{h}  {fps:.0f} fps   d markers  g guides  s save  q quit',
+                    (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+        cv2.imshow(win, vis)
+
+        key = cv2.waitKey(1) & 0xFF
+        if key in (ord('q'), 27):
+            break
+        if key == ord('d'):
+            show_markers = not show_markers
+        if key == ord('g'):
+            show_guides = not show_guides
+        if key == ord('s'):
+            os.makedirs(args.out, exist_ok=True)
+            path = os.path.join(args.out, f'frame_{datetime.now().strftime("%Y%m%d_%H%M%S")}.png')
+            cv2.imwrite(path, gray)
+            print('saved', path)
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+
+if __name__ == '__main__':
+    main()

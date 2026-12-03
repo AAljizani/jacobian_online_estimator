@@ -4,6 +4,20 @@ jacobian_estimator_node:
     estimator: "broyden"   # "broyden" or "kalman"
     initial_jacobian_scale: 1.0
 
+joint_interface_node:
+  ros__parameters:
+    port: "/dev/ttyACM0"
+    baudrate: 1000000
+    calibration_file: ""        # empty means the installed config/observo_follower.json
+    publish_rate_hz: 50.0
+    temperature_rate_hz: 1.0
+    temp_warn_c: 50.0
+    temp_stop_c: 60.0
+    limit_margin_rad: 0.0524    # 3 deg inside the calibrated range, same as the PS5 teleop
+    max_goal_lead_rad: 0.0873   # a goal can't be more than 5 deg from where the joint is
+    max_read_failures: 10       # failed reads in a row before torque gets cut
+    check_homing_offsets: true  # refuse to start if the servos were calibrated again
+
 aruco_pose_node:
   ros__parameters:
     marker_id: 0

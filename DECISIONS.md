@@ -185,3 +185,11 @@ Elbow and shoulder lift are bigger in the minus direction because of gravity.
 Small steps under about 1 deg land up to 0.3 deg off because of stick-slip. Above 1.5 deg joints track within about 0.2 deg.
 Dither is set to 8 counts (0.7 deg) so it stays above every joint's deadband.
 The 1.5 deg update gate stays for now. It gets set for real after marker noise is measured.
+
+## 2026-12-02 - Talking to the servos with our own driver
+
+Decision: The joint interface node talks to the STS3215 servos with our own small driver (jacobian_online_estimator/feetech_bus.py) written with pyserial. It doesn't use LeRobot or the so_arm_100_hardware ros2_control package. It still reads the LeRobot calibration file and turns counts into angles with the same formula LeRobot uses, so the angles match the locked calibration.
+
+Why: We want to release this as a ROS 2 package, so everything it needs has to install through rosdep. pyserial does (python3-serial). LeRobot only lives in our conda env, and mixing a conda env into ROS 2 is fragile anyway, since it has a different numpy than ROS. so_arm_100_hardware isn't released on the ROS buildfarm, and it handles calibration its own way, so its angles wouldn't match our locked calibration without more work. The Feetech protocol is simple, and the register addresses were checked against the table LeRobot uses. If we want ros2_control later, the same driver code can sit inside a plugin.
+
+The node also refuses to start if the homing offsets stored in the servos don't match the calibration file. That way it catches it if the arm ever gets calibrated again by accident.
