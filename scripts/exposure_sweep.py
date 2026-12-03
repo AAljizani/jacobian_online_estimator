@@ -48,7 +48,8 @@ def main():
     ap.add_argument('--settle', type=int, default=30, help='frames dropped after each change')
     ap.add_argument('--frames', type=int, default=60, help='frames measured per setting')
     ap.add_argument('--final', type=int, default=None,
-                    help='exposure to leave the camera on at the end (default: the first manual one)')
+                    help='exposure to leave the camera on at the end '
+                         '(default: the first manual one)')
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=False)
@@ -74,7 +75,8 @@ def main():
     cw.writerow(['exposure_100us', 'gain', 'frame', 't_s', 'marker_id']
                 + [f'c{k}{a}' for k in range(4) for a in 'xy'])
 
-    print(f'{"setting":>10} {"mean":>6} {"clip%":>6} {"fps":>6}   per marker: det, black/white, jitter px')
+    print(f'{"setting":>10} {"mean":>6} {"clip%":>6} {"fps":>6}   '
+          'per marker: det, black/white, jitter px')
     for exp in args.settings:
         set_controls(device, exp, args.gain)
         for _ in range(args.settle):
@@ -96,7 +98,8 @@ def main():
             corners, ids, _ = cv2.aruco.detectMarkers(g, aruco, parameters=params)
             for c, i in zip(corners, [] if ids is None else ids.flatten()):
                 c = c.reshape(4, 2)
-                cw.writerow([exp, args.gain, n, f'{t:.4f}', int(i)] + [f'{v:.3f}' for v in c.flatten()])
+                cw.writerow([exp, args.gain, n, f'{t:.4f}', int(i)]
+                            + [f'{v:.3f}' for v in c.flatten()])
                 x0, y0 = np.floor(c.min(0)).astype(int)
                 x1, y1 = np.ceil(c.max(0)).astype(int)
                 patch = g[max(y0, 0):y1 + 1, max(x0, 0):x1 + 1]
