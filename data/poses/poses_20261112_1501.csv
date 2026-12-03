@@ -1,0 +1,3 @@
+time,shoulder_pan_raw,shoulder_lift_raw,elbow_flex_raw,wrist_flex_raw,wrist_roll_raw,gripper_raw,shoulder_pan_norm,shoulder_lift_norm,elbow_flex_norm,wrist_flex_norm,wrist_roll_norm,gripper_norm
+2026-11-12T15:01:16,2137,749,3060,2889,2076,1715,6.55,-102.02,76.66,75.34,2.51,2.65
+2026-11-12T15:02:05,2093,1857,2548,2778,2075,1716,2.68,-4.62,31.65,65.58,2.42,2.72
