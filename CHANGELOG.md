@@ -7,6 +7,8 @@ This file is a list of what we got done and when. For why we did things a certai
 - Added unit tests for the driver and the angle conversion. The angle test checks against the joint angles LeRobot saved in data/poses/.
 - Tested the node on the arm: torque on with no jump, slow 2 degree wrist moves, and Ctrl+C cutting torque.
 - Added scripts for a live camera view with leveling lines, nudging one joint slowly, and printing the ChArUco calibration board.
+- Locked the camera exposure (manual, 8 ms, gain 0) after a sweep of exposure and gain settings. The camera forgets it when unplugged, so the scripts set it every time they open the camera.
+- Added scripts/check_rig.py to run at the start of every session. It checks the camera exposure, frame rate and markers, and the servos, homing offsets and temperatures, without moving anything.
 
 ## Nov 2
 - Added joint reader and safety stop (scripts/read_joints.py)

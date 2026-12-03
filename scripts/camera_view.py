@@ -8,12 +8,16 @@
 #   g          guide lines on / off
 #   s          save the current frame (no overlay) to --out
 #
+# It locks the exposure when it opens the camera (auto exposure off, 8 ms, gain 0 by default),
+# because the camera forgets its settings every time it is unplugged.
+#
 # Run with the system Python (the lerobot env has headless OpenCV, no windows):
 #   /usr/bin/python3 scripts/camera_view.py
 
 import argparse
 from datetime import datetime
 import os
+import subprocess
 import time
 
 import cv2
@@ -26,6 +30,9 @@ def main():
     ap.add_argument('--width', type=int, default=1280)
     ap.add_argument('--height', type=int, default=800)
     ap.add_argument('--out', default='camera_frames')
+    ap.add_argument('--exposure', type=int, default=80,
+                    help='exposure in units of 100 us (80 = 8 ms). 0 leaves auto exposure on')
+    ap.add_argument('--gain', type=int, default=0)
     args = ap.parse_args()
 
     def open_camera():
@@ -33,6 +40,12 @@ def main():
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
+        if args.exposure > 0:
+            ctrls = f'auto_exposure=1,exposure_time_absolute={args.exposure},gain={args.gain}'
+        else:
+            ctrls = f'auto_exposure=3,gain={args.gain}'
+        subprocess.run(['v4l2-ctl', '-d', f'/dev/video{args.device}', f'--set-ctrl={ctrls}'],
+                       check=False)
         return cap
 
     cap = open_camera()
@@ -93,7 +106,11 @@ def main():
         now = time.monotonic()
         fps = 0.9 * fps + 0.1 / max(now - last, 1e-6)
         last = now
-        cv2.putText(vis, f'{w}x{h}  {fps:.0f} fps   d markers  g guides  s save  q quit',
+        expo = 'auto exp'
+        if args.exposure > 0:
+            expo = f'exp {args.exposure / 10:g} ms gain {args.gain}'
+        keys = 'd markers  g guides  s save  q quit'
+        cv2.putText(vis, f'{w}x{h}  {fps:.0f} fps  {expo}   {keys}',
                     (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
         cv2.imshow(win, vis)
 
