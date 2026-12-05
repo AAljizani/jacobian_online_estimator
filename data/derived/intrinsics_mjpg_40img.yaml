@@ -1,0 +1,54 @@
+# camera intrinsics, made by analysis/calibrate_intrinsics.py on 2026-12-04 20:15
+# images rotated 180 before calibration (same as the detector)
+image_width: 1280
+image_height: 800
+camera_matrix: [906.326970, 0.000000, 616.865314, 0.000000, 905.215997, 368.819050, 0.000000, 0.000000, 1.000000]
+distortion_model: plumb_bob
+distortion: [0.04072986, -0.06322313, -0.00162593, 0.00135287, -0.00191709]
+std_dev: {fx: 2.11668, fy: 2.09391, cx: 0.870657, cy: 0.636919, k1: 0.00242702, k2: 0.011657, p1: 0.000167434, p2: 0.00020405, k3: 0.0173363}
+rms_reprojection_error_px: 0.2705
+images_used: 40
+images_in_folder: 40
+image_folder: data/raw/2026-12-03_intrinsics/mjpg
+board: ChArUco 9x7, 25 mm squares, 18 mm markers, DICT_5X5_100
+images:
+  - {file: img_000.png, sha256: ad344fff732fa547d29f6fdd785e7eb07e5bc51832cb3d733df0d53669ed6ce0}
+  - {file: img_001.png, sha256: 83179f7acac650591027dae80935e281451e1abc1a04f2847271dcdf0b8e3bc2}
+  - {file: img_002.png, sha256: 73de2f18ea81547b3bf38452dcbaaded1be409a36b38793bea415ae440e0b558}
+  - {file: img_003.png, sha256: fa243bb7b5f23cd2c4fc344114c68db885d9ac15a93ed5db83bcd065abbd7023}
+  - {file: img_004.png, sha256: b0af60cedbabec6d4d51a0afc88c0fde6d89ccee02033185cd8f9d45e747593d}
+  - {file: img_005.png, sha256: 38a60442df1a0e428fe002eb3748c01321b68a5c00f3cafb15b41b8c019ce5c5}
+  - {file: img_006.png, sha256: a104a9f326c73b0856bbf5ede0aa50e6f2e501621313014cb04e1119418efaf2}
+  - {file: img_007.png, sha256: 0f3a137cfe36311d78180eefe241109518664ee23c5f691ac263c74c804d2292}
+  - {file: img_008.png, sha256: 3f68b07b3943cf86acf351c1305573fd0dc80457c1442061c872fc6932898b62}
+  - {file: img_009.png, sha256: a7b35a8b1798a8f37265b4df9d96d809d62983cd9951db96f58be1d13afab8f0}
+  - {file: img_010.png, sha256: 3b4627fc0f79aa0b6f9e49dde16b83df3e0b02ad0738c0a22022085e18a04e6f}
+  - {file: img_011.png, sha256: 96255ba5d3d9335c56fe9dfcbeb1c92bd507006c2a521ae3abaaa10e6fe4ed40}
+  - {file: img_012.png, sha256: cf31e3d429299e5f59c13748a33495964331f602de79675ec6dec072be96cd32}
+  - {file: img_013.png, sha256: 4aa6facdea33dcf9a22eea8613caab1276f3676743f94b64159eac72642f294e}
+  - {file: img_014.png, sha256: 81cb0136309b80ec7e200339e265f419445b0ab4c472f17cfc4d8c88e5606ebd}
+  - {file: img_015.png, sha256: c39bca5db3a8d2ab29974944fe61987e7244b8c1dea038df408a1e88f41887ff}
+  - {file: img_016.png, sha256: baa07890e5f890a79f410e0b114c31fb19cc4fb4ea97a86858ed907b77f22f10}
+  - {file: img_017.png, sha256: c49b26d75713dd30df45a66efc2b3749d156c11a74cff677ce068c9e8be39e00}
+  - {file: img_018.png, sha256: b815ae8e50668db951e81861d8a9d43da26914caca05895a0730df2f76b1f379}
+  - {file: img_019.png, sha256: e4f261cf31af862b220390ed7ea00fa0d6cc6377798410c24642af397767e425}
+  - {file: img_020.png, sha256: 48e027c55307adf848149870dd48dac4ada14b23ac3acdc162f86fdbd7ce5c46}
+  - {file: img_021.png, sha256: 5906b3922830dca16663b14bc17df89343cbd0e6993fdd141920a4b3fd5f153b}
+  - {file: img_022.png, sha256: 7ee6dada3b0cb9706cd9c162e1804501091bffc11f7184a568c65f9dd626124f}
+  - {file: img_023.png, sha256: 6cf09e126f2b88791ea5233ae05f214c65fadf8bda8a61cb895a69f0ad6f2a82}
+  - {file: img_024.png, sha256: dcf9f2154485de27def3b8a3f280f1f56a0d2e36e9a465d7ca20bca25f86d9e9}
+  - {file: img_025.png, sha256: 67a013974547b9d1268f843e699cf69babe149068f5e76bc67a7e72d8c71b39a}
+  - {file: img_026.png, sha256: 853c2b518a6431bd26bce90b2f88892d4662e186c7e21287147da27481b8b93c}
+  - {file: img_027.png, sha256: 6e689016cd7e258c2355e20ff0dd3d6c7ad450b818b6b5c9e7162f7cc5f9f983}
+  - {file: img_028.png, sha256: 1eb3d978e52d2ab14b460f849c042b7559e37f0f12878d2797ceeede78d5a67a}
+  - {file: img_029.png, sha256: bbba0d5ba3804935c44adf70069c02abe932320c3cb9acd6cf94e659c41986b9}
+  - {file: img_030.png, sha256: f0db327ba8277f8f7b971231088204349970ba73401633717e69bd342964a500}
+  - {file: img_031.png, sha256: d1b55a0a973af79d7105c69a64b08fdd8d8111caa1a87863b9d4ef0c64b69a17}
+  - {file: img_032.png, sha256: ecce03be858131861a3ef77d257ed907f4dc1542486e080317dfa52ef7f3dc27}
+  - {file: img_033.png, sha256: 8463a1b3cd6d8208f1b78f3e573cd3ec242c1f5ea7a4ebe17e8996dab4a7f8d5}
+  - {file: img_034.png, sha256: 1d23f43c6a238232acee079b6170153318cf454aaef19b1e0396bebea6622ac4}
+  - {file: img_035.png, sha256: 961ad4ff31584994d332b4a6ad8cc2ebbc42a0ebf7bf93927fbac163b18563ae}
+  - {file: img_036.png, sha256: 6daddfaa374b96f906a0e356144bd160427fcbab0243b82e670d364b8ec1a21c}
+  - {file: img_037.png, sha256: d1e14f74569487f8e3435b1deae873d6ea3977f6f1fc7ae83acc61edb21a5f7e}
+  - {file: img_038.png, sha256: 8df01c516727744e4be63cf7258da96b6e65c2c02c8ff2b863f37bd9718e57d7}
+  - {file: img_039.png, sha256: 54b93d125c01072262ae1063afd60fe139b8e7c2c9a41ba81f26cc2a3bba738c}

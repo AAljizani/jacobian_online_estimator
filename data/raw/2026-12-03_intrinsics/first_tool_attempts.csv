@@ -1,0 +1,2 @@
+index,time,status,mjpg_corners,yuyv_corners,still_shift_px,mjpg_vs_yuyv_px,mjpg_mean,yuyv_mean,exposure_100us,gain
+,2026-12-03T17:45:34,moved,48,0,796.698,inf,119.1,,80,0
