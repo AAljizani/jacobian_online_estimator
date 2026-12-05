@@ -1,0 +1,249 @@
+# Copyright 2026 Abdullah Aljizani
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+
+
+"""
+Runs jacobian_estimator_node on made up messages from the 5 joint test arm.
+
+Joint states at 50 per s and camera frames at 100 per s, with their own stamps, are sent as
+fast as the node takes them (the node only looks at the stamps, not the clock). Checks that
+the published J gets close to the true J, that every frame gives one estimator_step message
+with the right reason, and that missing markers, flipped poses and missing joints are
+skipped.
+"""
+from arm_model import fk, L, Q0, rel_err, rot, true_J
+from builtin_interfaces.msg import Time
+from geometry_msgs.msg import PoseStamped
+from jacobian_online_estimator.estimators import REASONS
+from jacobian_online_estimator.jacobian_estimator_node import (JacobianEstimatorNode,
+                                                               STEP_FIELDS)
+from jacobian_online_estimator.pose_math import quat_from_matrix
+import numpy as np
+import pytest
+import rclpy
+from rclpy.parameter import Parameter
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from sensor_msgs.msg import JointState
+from std_msgs.msg import Float64MultiArray, Header
+
+NAMES = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll', 'gripper']
+NAN = float('nan')
+
+
+def to_time(t):
+    return Time(sec=int(t), nanosec=int(round((t - int(t)) * 1e9)))
+
+
+@pytest.fixture
+def ros():
+    rclpy.init()
+    yield
+    rclpy.shutdown()
+
+
+class Feeder:
+    """Publishes made up joint states and frames and collects what the node sends back."""
+
+    def __init__(self, node):
+        self.node, self.io = node, rclpy.create_node('feeder')
+        self.js = self.io.create_publisher(JointState, 'joint_states', 1000)
+        self.pose = self.io.create_publisher(PoseStamped, 'gripper_pose', 1000)
+        self.qual = self.io.create_publisher(Float64MultiArray, 'gripper_pose_quality', 1000)
+        self.init = self.io.create_publisher(Float64MultiArray, 'initial_jacobian', 10)
+        self.steps, self.J = [], None
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.io.create_subscription(Float64MultiArray, 'estimator_step',
+                                    lambda m: self.steps.append(list(m.data)), 10000)
+        self.io.create_subscription(Float64MultiArray, 'jacobian', self.on_j, latched)
+        self.spin(0.3)  # let discovery finish
+
+    def on_j(self, m):
+        self.J = np.array(m.data).reshape(6, 5)
+
+    def spin(self, seconds=0.0, n=1):
+        for _ in range(n):
+            rclpy.spin_once(self.node, timeout_sec=0.0)
+            rclpy.spin_once(self.io, timeout_sec=0.0)
+        if seconds:
+            import time
+            end = time.time() + seconds
+            while time.time() < end:
+                rclpy.spin_once(self.node, timeout_sec=0.01)
+                rclpy.spin_once(self.io, timeout_sec=0.01)
+
+    def joints(self, t, q):
+        self.js.publish(JointState(header=Header(stamp=to_time(t)), name=NAMES,
+                                   position=[float(v) for v in q] + [0.0]))
+
+    def frame(self, t, p=None, R=None, ids=(1,), reproj=0.2, amb=0.1):
+        if p is None:
+            self.qual.publish(Float64MultiArray(data=[t, NAN, NAN]))
+            return
+        m = PoseStamped()
+        m.header.stamp, m.header.frame_id = to_time(t), 'camera_optical'
+        m.pose.position.x, m.pose.position.y, m.pose.position.z = (float(v) for v in p)
+        qx, qy, qz, qw = quat_from_matrix(R)
+        m.pose.orientation.x, m.pose.orientation.y = qx, qy
+        m.pose.orientation.z, m.pose.orientation.w = qz, qw
+        self.pose.publish(m)
+        stamp = m.header.stamp.sec + 1e-9 * m.header.stamp.nanosec
+        self.qual.publish(Float64MultiArray(data=[stamp, reproj, amb] + [float(i) for i in ids]))
+
+    def reasons(self):
+        return [REASONS[int(s[STEP_FIELDS.index('reason')])] for s in self.steps]
+
+
+def make_node(tmp_path, estimator, J0=None):
+    params = [Parameter('estimator', value=estimator),
+              Parameter('rotation_length_m', value=L)]
+    if J0 is not None:
+        path = tmp_path / 'j0.yaml'
+        path.write_text('jacobian: [' + ', '.join(repr(float(v)) for v in J0.reshape(-1))
+                        + ']\n')
+        params.append(Parameter('initial_jacobian_file', value=str(path)))
+    return JacobianEstimatorNode(parameter_overrides=params)
+
+
+def wiggle(feed, seconds, rng, t0=100.0, hook=None, mask=np.ones(5)):
+    """Joints move between random targets a few degrees around Q0, 0.5 s per move."""
+    q_from = Q0.copy()
+    q_to = Q0 + mask * rng.uniform(-np.radians(4), np.radians(4), 5)
+    for k in range(int(seconds * 100)):
+        t = t0 + 0.01 * k
+        if k % 50 == 0 and k:
+            q_from, q_to = q_to, Q0 + mask * rng.uniform(-np.radians(4), np.radians(4), 5)
+        q = q_from + (k % 50) / 50 * (q_to - q_from)
+        if k % 2 == 0:
+            feed.joints(t, q)
+        p, R = fk(q)
+        if hook is None or not hook(feed, k, t, p, R):
+            feed.frame(t, p, R)
+        feed.spin(n=3)
+    feed.joints(t0 + seconds + 0.01, q)  # one newer joint state so the last frames finish
+    feed.spin(0.5)
+
+
+@pytest.mark.parametrize('estimator', ['broyden', 'kalman'])
+def test_node_estimate_gets_close_to_true_J(ros, tmp_path, estimator):
+    rng = np.random.default_rng(20)
+    J_true = true_J(Q0)
+    J0 = J_true * (1 + rng.normal(0, 0.3, J_true.shape))
+    node = make_node(tmp_path, estimator, J0)
+    feed = Feeder(node)
+    wiggle(feed, 20.0, rng)
+    reasons = feed.reasons()
+    assert len(feed.steps) == 2000  # one per frame
+    assert reasons.count('none') > 100
+    assert set(reasons) <= {'start', 'none', 'below_gate'}
+    assert rel_err(J0, J_true) > 0.2
+    assert rel_err(feed.J, J_true) < 0.05
+    s = np.array(feed.steps)
+    fired = s[:, STEP_FIELDS.index('fired')] == 1
+    eps = s[:, STEP_FIELDS.index('eps')]
+    assert np.all(np.isfinite(eps[fired])) and np.all(np.isnan(eps[~fired]))
+    assert np.all(s[fired, STEP_FIELDS.index('dq_norm')] >= np.radians(1.5) - 1e-9)
+    innov = s[:, STEP_FIELDS.index('innov1'):STEP_FIELDS.index('innov6') + 1]
+    np.testing.assert_allclose(np.linalg.norm(innov[fired], axis=1), eps[fired], rtol=1e-9)
+    nis = s[:, STEP_FIELDS.index('nis')]
+    assert np.all(np.isnan(nis)) if estimator == 'broyden' else np.all(nis[fired] >= 0)
+    trace = s[:, STEP_FIELDS.index('trace_P')]
+    var = s[:, STEP_FIELDS.index('var_r1c1'):]
+    assert var.shape[1] == 30
+    if estimator == 'broyden':
+        assert np.all(np.isnan(trace)) and np.all(np.isnan(var))
+    else:
+        assert np.all(trace > 0)
+        np.testing.assert_allclose(var.sum(1), trace, rtol=1e-12)
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_node_skips_bad_frames(ros, tmp_path):
+    rng = np.random.default_rng(21)
+    node = make_node(tmp_path, 'kalman', true_J(Q0))
+    feed = Feeder(node)
+
+    def hook(feed, k, t, p, R):
+        if 100 <= k < 110:
+            feed.frame(t)  # no marker
+        elif k == 200:
+            feed.frame(t, p, rot('z', np.radians(90)) @ R)  # one flipped frame
+        elif k == 300:
+            feed.frame(t, p, R, reproj=9.0)
+        elif k == 400:
+            feed.frame(t, p, R, ids=(1, 11))
+        else:
+            return False
+        return True
+
+    wiggle(feed, 6.0, rng, hook=hook)
+    r = feed.reasons()
+    assert r[100:110] == ['no_marker'] * 10
+    assert r[200] == 'pose_jump' and r[201] == 'pose_jump'  # flipping back is a jump too
+    assert r[300] == 'bad_marker'
+    assert r[400] == 'source_switch' and r[401] == 'source_switch'
+    # J stayed close to the truth, nothing bad got into it
+    assert rel_err(feed.J, true_J(Q0)) < 0.05
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_node_waits_for_initial_jacobian_and_restarts_on_it(ros, tmp_path):
+    rng = np.random.default_rng(22)
+    node = make_node(tmp_path, 'broyden')
+    feed = Feeder(node)
+    wiggle(feed, 1.0, rng)
+    assert feed.steps == [] and feed.J is None
+    J0 = true_J(Q0)
+    feed.init.publish(Float64MultiArray(data=[float(v) for v in J0.reshape(-1)]))
+    feed.spin(0.3)
+    np.testing.assert_allclose(feed.J, J0)
+    wiggle(feed, 2.0, rng, t0=200.0)
+    assert feed.reasons()[0] == 'start' and 'none' in feed.reasons()
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_node_flags_frames_with_no_joint_states(ros, tmp_path):
+    node = make_node(tmp_path, 'broyden', true_J(Q0))
+    feed = Feeder(node)
+    p, R = fk(Q0)
+    feed.joints(10.0, Q0)
+    feed.joints(10.5, Q0)  # half a second with no joint states
+    feed.frame(10.2, p, R)
+    feed.spin(0.3)
+    assert feed.reasons() == ['no_joints']
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_node_logs_growing_wrist_roll_variance(ros, tmp_path):
+    rng = np.random.default_rng(23)
+    node = make_node(tmp_path, 'kalman', true_J(Q0))
+    feed = Feeder(node)
+    wiggle(feed, 10.0, rng, mask=np.array([1.0, 1, 1, 1, 0]))  # wrist roll held still
+    s = np.array(feed.steps)
+    var = s[:, STEP_FIELDS.index('var_r1c1'):].reshape(len(s), 6, 5)
+    fired = s[:, STEP_FIELDS.index('fired')] == 1
+    first, last = var[fired][0], var[fired][-1]
+    assert np.all(last[:, 4] > first[:, 4])   # wrist roll column only grew
+    assert np.all(last[:, :4] < first[:, :4])  # the joints that moved got more certain
+    node.destroy_node()
+    feed.io.destroy_node()
