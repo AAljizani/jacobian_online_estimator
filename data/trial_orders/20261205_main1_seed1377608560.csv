@@ -1,0 +1,25 @@
+order,trial_id,batch,block,estimator,sequence,targets,condition,seed
+1,20261205_main1_001_kalman_s1,main1,1,kalman,1,A C B E D F,sequence,1377608560
+2,20261205_main1_002_kalman_s3,main1,1,kalman,3,C B A D F E,sequence,1377608560
+3,20261205_main1_003_broyden_s2,main1,1,broyden,2,E F D C A B,sequence,1377608560
+4,20261205_main1_004_kalman_s2,main1,1,kalman,2,E F D C A B,sequence,1377608560
+5,20261205_main1_005_broyden_s4,main1,1,broyden,4,E F D B A C,sequence,1377608560
+6,20261205_main1_006_broyden_s3,main1,1,broyden,3,C B A D F E,sequence,1377608560
+7,20261205_main1_007_kalman_s4,main1,1,kalman,4,E F D B A C,sequence,1377608560
+8,20261205_main1_008_broyden_s1,main1,1,broyden,1,A C B E D F,sequence,1377608560
+9,20261205_main1_009_broyden_s4,main1,2,broyden,4,E F D B A C,sequence,1377608560
+10,20261205_main1_010_kalman_s3,main1,2,kalman,3,C B A D F E,sequence,1377608560
+11,20261205_main1_011_broyden_s3,main1,2,broyden,3,C B A D F E,sequence,1377608560
+12,20261205_main1_012_broyden_s2,main1,2,broyden,2,E F D C A B,sequence,1377608560
+13,20261205_main1_013_kalman_s4,main1,2,kalman,4,E F D B A C,sequence,1377608560
+14,20261205_main1_014_kalman_s2,main1,2,kalman,2,E F D C A B,sequence,1377608560
+15,20261205_main1_015_broyden_s1,main1,2,broyden,1,A C B E D F,sequence,1377608560
+16,20261205_main1_016_kalman_s1,main1,2,kalman,1,A C B E D F,sequence,1377608560
+17,20261205_main1_017_kalman_s1,main1,3,kalman,1,A C B E D F,sequence,1377608560
+18,20261205_main1_018_broyden_s3,main1,3,broyden,3,C B A D F E,sequence,1377608560
+19,20261205_main1_019_kalman_s3,main1,3,kalman,3,C B A D F E,sequence,1377608560
+20,20261205_main1_020_broyden_s1,main1,3,broyden,1,A C B E D F,sequence,1377608560
+21,20261205_main1_021_kalman_s2,main1,3,kalman,2,E F D C A B,sequence,1377608560
+22,20261205_main1_022_broyden_s4,main1,3,broyden,4,E F D B A C,sequence,1377608560
+23,20261205_main1_023_kalman_s4,main1,3,kalman,4,E F D B A C,sequence,1377608560
+24,20261205_main1_024_broyden_s2,main1,3,broyden,2,E F D C A B,sequence,1377608560

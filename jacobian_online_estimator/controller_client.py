@@ -22,7 +22,8 @@
 """
 Talks to a running bringup from a script: gotos, controller services, estimator kind and J0.
 
-Used by scripts/demo.py, scripts/make_j0.py, scripts/check_targets.py and scripts/run_batch.py.
+Used by scripts/demo.py, scripts/make_j0.py, scripts/check_targets.py, scripts/run_batch.py,
+scripts/prepare_batch.py and scripts/run_sequence_batch.py.
 Moves the arm only through the controller (goto_joints and its services) and turns torque on
 only through enable_torque. It never turns torque off, since that drops the arm.
 
@@ -34,6 +35,7 @@ import math
 import threading
 import time
 
+from geometry_msgs.msg import PoseStamped
 import numpy as np
 from rcl_interfaces.msg import Parameter as ParameterMsg, ParameterType, ParameterValue
 from rcl_interfaces.srv import SetParameters
@@ -45,6 +47,7 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray, String
 from std_srvs.srv import SetBool, Trigger
 
+from .pose_math import quat_from_matrix
 from .visual_servo_controller_node import STEP_FIELDS
 
 NAMES = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll']
@@ -72,6 +75,7 @@ class ControllerClient:
         n.create_subscription(Float64MultiArray, 'gripper_pose_quality', self.on_quality, 100)
         self.goto_pub = n.create_publisher(JointState, 'goto_joints', 10)
         self.j0_pub = n.create_publisher(Float64MultiArray, 'initial_jacobian', 10)
+        self.target_pub = n.create_publisher(PoseStamped, 'target_pose', 10)
         self.ex = SingleThreadedExecutor()
         self.ex.add_node(n)
         self.spin_thread = threading.Thread(target=self.ex.spin, daemon=True)
@@ -193,6 +197,25 @@ class ControllerClient:
                 return
             time.sleep(0.02)
         raise RuntimeError('the estimator did not publish the J0 that was sent')
+
+    def set_target(self, p, R, timeout=2.0):
+        """Send a target pose (camera frame, m and 3x3) and wait for the controller to take it."""
+        since = len(self.events)
+        m = PoseStamped()
+        m.header.stamp = self.node.get_clock().now().to_msg()
+        m.pose.position.x, m.pose.position.y, m.pose.position.z = (float(v) for v in p)
+        q = quat_from_matrix(np.asarray(R, dtype=float).reshape(3, 3))
+        (m.pose.orientation.x, m.pose.orientation.y, m.pose.orientation.z,
+         m.pose.orientation.w) = (float(v) for v in q)
+        self.target_pub.publish(m)
+        end = time.time() + timeout
+        while time.time() < end:
+            new = [e for e in self.events[since:] if e.get('event') == 'target'
+                   and e.get('source') == 'topic']
+            if new and np.allclose(new[-1]['p'], p, atol=1e-6):
+                return
+            time.sleep(0.02)
+        raise RuntimeError('the controller did not take the target pose')
 
     def gripper_seen(self, seconds):
         """Watch the gripper pose quality for some seconds: fraction seen, max ambiguity."""

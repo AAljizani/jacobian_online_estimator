@@ -21,7 +21,8 @@
 """Trial order: same seed same order, every pair once per block, no long runs, no replacing."""
 import csv
 
-from jacobian_online_estimator.trial_order import longest_run, make_order, rows, write
+from jacobian_online_estimator.trial_order import (
+    longest_run, make_order, make_sequences, rows, SEQUENCE_FIELDS, sequence_rows, write)
 import pytest
 
 TARGETS = [[8.0, -6, 5, 7, 10], [-6.0, 4, -5, -6, -10], [5.0, 5, -5, 8, -8]]
@@ -68,3 +69,48 @@ def test_rows_and_write(tmp_path):
     assert [r['trial_id'] for r in back] == [r['trial_id'] for r in table]
     with pytest.raises(FileExistsError):
         write(str(path), table)
+
+
+SEQ_TARGETS = {'A': [8, -6, 5, 7, 8], 'B': [-6, 4, -5, -6, 8], 'C': [5, 5, -5, 8, 8],
+               'D': [-8, -4, 6, -4, -8], 'E': [4, -6, 6, -6, -8], 'F': [-4, 6, -6, 4, -8]}
+
+
+def test_sequences_keep_the_roll_groups_together():
+    seqs = make_sequences(SEQ_TARGETS, 4, 11)
+    assert len(seqs) == 4
+    for k, s in enumerate(seqs):
+        assert sorted(s) == sorted(SEQ_TARGETS)
+        signs = [SEQ_TARGETS[x][4] > 0 for x in s]
+        # one group, then the other: wrist_roll changes sign once inside the sequence
+        assert sum(a != b for a, b in zip(signs, signs[1:])) == 1
+        assert signs[0] == (k % 2 == 0)
+
+
+def test_sequences_repeat_with_the_seed_and_leave_the_order_alone():
+    assert make_sequences(SEQ_TARGETS, 4, 11) == make_sequences(SEQ_TARGETS, 4, 11)
+    assert make_sequences(SEQ_TARGETS, 4, 11) != make_sequences(SEQ_TARGETS, 4, 12)
+    seqs = make_sequences(SEQ_TARGETS, 4, 11)
+    assert make_order(ESTS, seqs, 3, 11) == make_order(ESTS, [[1]] * 4, 3, 11)
+
+
+def test_sequences_need_roll_on_both_sides():
+    with pytest.raises(ValueError):
+        make_sequences({'A': [1, 1, 1, 1, 5], 'B': [1, 1, 1, 1, 6]}, 2, 1)
+    with pytest.raises(ValueError):
+        make_sequences({'A': [1, 1, 1, 1, 5], 'B': [1, 1, 1, 1, 0]}, 2, 1)
+
+
+def test_sequence_rows_and_write(tmp_path):
+    seqs = make_sequences(SEQ_TARGETS, 4, 3)
+    order = make_order(ESTS, seqs, 3, 3)
+    table = sequence_rows(order, seqs, 'main1', 3, '20261206')
+    assert len(table) == 24
+    b, e, s = order[0]
+    assert table[0]['trial_id'] == f'20261206_main1_001_{e}_s{s}'
+    assert table[0]['targets'] == ' '.join(seqs[s - 1])
+    assert table[0]['condition'] == 'sequence'
+    path = tmp_path / 's.csv'
+    write(str(path), table, SEQUENCE_FIELDS)
+    with open(path) as f:
+        back = list(csv.DictReader(f))
+    assert back[5]['targets'] == table[5]['targets']

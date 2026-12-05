@@ -1,0 +1,217 @@
+# Copyright 2026 Abdullah Aljizani
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+
+
+# Makes the trial order for a batch and saves it to data/trial_orders/. Moves nothing.
+# Runs a target sequence batch in the saved order, in one bringup. Needs bringup running,
+# install/setup.bash sourced, and a prep file from scripts/prepare_batch.py. The arm moves: run
+# it only with a hand near the stop.
+#
+#   /usr/bin/python3 scripts/run_sequence_batch.py data/trial_orders/<date>_<batch>_seed<s>.csv \
+#       --prep data/raw/sequences/<date>_<batch>_prep.yaml --operator Abdullah
+#
+# Each trial: wait for the cooldown (60 s since the last trial and every servo at 40 C or less),
+# set the estimator kind, start a trial logger, go to the start pose, send J0 from the prep file
+# once, then servo to each target of the sequence in turn without sending J0 again. A leg ends
+# 1 s after the controller says reached (the arm holds still and the error keeps being logged),
+# or at the leg limit (15 s), which stops the servo and counts as a failed leg, and the trial
+# goes on to the next target. A watchdog stop ends the trial as failed. The whole trial has
+# 60 s. Failed trials are kept, not run again, and the batch waits for Enter after one.
+# One row per trial goes to data/raw/batches/<order name>_log.csv, read-only once every trial
+# of the order is done. Trials already in data/raw/trials/ are skipped, so a stopped batch
+# carries on where it stopped.
+import argparse
+import csv
+from datetime import datetime
+import os
+import re
+import stat
+import sys
+import time
+
+from jacobian_online_estimator.controller_client import ControllerClient
+import numpy as np
+from run_batch import cooldown, Logger, params_check, sha256
+import yaml
+
+LOG_FIELDS = ['order', 'trial_id', 'estimator', 'sequence', 'targets', 'outcome',
+              'legs_reached', 'legs', 'start', 'end', 'temp_start_max_c', 'temp_end_max_c',
+              'note']
+
+
+def run_leg(c, label, target, limit_s, hold_s):
+    """Servo to one target. Returns (result word, text for the log, trial can go on)."""
+    c.set_target(target['p'], target['R'])
+    since, t0 = len(c.states), time.time()
+    c.trigger('start')
+    result = c.wait_done(since, limit_s)
+    dt = time.time() - t0
+    if result.startswith('reached'):
+        m = re.search(r'error ([0-9.]+) mm, ([0-9.]+) deg', result)
+        err = f' {m.group(1)} mm {m.group(2)} deg' if m else ''
+        time.sleep(hold_s)
+        return 'reached', f'{label} reached {dt:.2f} s{err}', True
+    if result == 'timeout':  # wait_done already called stop, the arm holds
+        return 'timeout', f'{label} leg limit {dt:.1f} s', True
+    return 'failed', f'{label} {result}', False
+
+
+def run_trial(c, row, prep, args, repo, prep_note):
+    labels = row['targets'].split()
+    log = {k: row[k] for k in ('order', 'trial_id', 'estimator', 'sequence', 'targets')}
+    c.set_estimator(row['estimator'])
+    notes = (f'estimator {row["estimator"]} batch {row["batch"]} order {row["order"]} block '
+             f'{row["block"]} sequence {row["sequence"]} targets {row["targets"]} start_deg '
+             f'{prep["start_deg"]} leg_limit_s {args.leg_limit_s} hold_s {args.hold_s} '
+             f'trial_limit_s {args.trial_limit_s} {prep_note}')
+    logger = Logger(repo, args.trials_dir, row['trial_id'], row['condition'], row['seed'],
+                    args.operator, notes)
+    log['start'] = datetime.now().isoformat(timespec='seconds')
+    log['temp_start_max_c'] = max(c.temps) if c.temps else ''
+    legs, words = [], []
+    try:
+        c.goto(prep['start_deg'])
+        c.send_j0(prep['j0']['jacobian'])
+        time.sleep(0.5)  # so the controller has the new J too, not the last trial's
+        t_trial = time.time()
+        for k in labels:
+            left = args.trial_limit_s - (time.time() - t_trial)
+            if left <= 0:
+                words.append('not_run')
+                legs.append(f'{k} not run, trial limit')
+                continue
+            word, text, go_on = run_leg(c, k, prep['targets'][k], min(args.leg_limit_s, left),
+                                        args.hold_s)
+            words.append(word)
+            legs.append(text)
+            print(f'    {text}', flush=True)
+            if not go_on:
+                break
+        if 'failed' in words:
+            log['outcome'] = 'failed'
+        elif all(w == 'reached' for w in words) and len(words) == len(labels):
+            log['outcome'] = 'complete'
+        else:
+            log['outcome'] = 'legs_failed'
+        time.sleep(1.0)  # a little data after the end
+    except KeyboardInterrupt:
+        try:
+            c.trigger('stop')
+        except RuntimeError:
+            pass
+        log['outcome'] = 'aborted'
+        legs.append('Ctrl-C')
+        raise
+    except RuntimeError as err:
+        try:
+            c.trigger('stop')
+        except RuntimeError:
+            pass
+        log['outcome'] = 'failed'
+        legs.append(str(err))
+    finally:
+        log['legs_reached'] = f'{words.count("reached")}/{len(labels)}'
+        log['legs'] = '; '.join(legs)
+        log['end'] = datetime.now().isoformat(timespec='seconds')
+        log['temp_end_max_c'] = max(c.temps) if c.temps else ''
+        log['note'] = logger.stop() + params_check(args.trials_dir, row)
+        write_log(args.log_path, log)
+    return log
+
+
+def write_log(path, log):
+    new = not os.path.exists(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'a', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=LOG_FIELDS)
+        if new:
+            w.writeheader()
+        w.writerow(log)
+
+
+def main():
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ap = argparse.ArgumentParser(description='run a target sequence batch in the saved order')
+    ap.add_argument('order_csv')
+    ap.add_argument('--prep', required=True, help='prep yaml from scripts/prepare_batch.py')
+    ap.add_argument('--operator', required=True)
+    ap.add_argument('--cooldown-s', type=float, default=60.0)
+    ap.add_argument('--max-start-temp', type=float, default=40.0)
+    ap.add_argument('--leg-limit-s', type=float, default=15.0)
+    ap.add_argument('--hold-s', type=float, default=1.0)
+    ap.add_argument('--trial-limit-s', type=float, default=60.0)
+    ap.add_argument('--trials-dir', default=os.path.join(repo, 'data', 'raw', 'trials'))
+    ap.add_argument('--log-dir', default=os.path.join(repo, 'data', 'raw', 'batches'))
+    args = ap.parse_args()
+    with open(args.order_csv) as f:
+        order = list(csv.DictReader(f))
+    with open(args.prep) as f:
+        prep = yaml.safe_load(f)
+    j0 = np.asarray(prep.get('j0', {}).get('jacobian', []), dtype=float)
+    if j0.size != 30 or not np.all(np.isfinite(j0)):
+        sys.exit('the prep file has no J0 (made with --captures-only?)')
+    if order and order[0]['batch'] != prep['batch']:
+        sys.exit(f'the order is for batch {order[0]["batch"]}, the prep for {prep["batch"]}')
+    missing = {k for r in order for k in r['targets'].split()} - set(prep['targets'])
+    if missing:
+        sys.exit(f'targets not in the prep file: {sorted(missing)}')
+    prep_note = f'prep_file {os.path.basename(args.prep)} prep_sha256 {sha256(args.prep)}'
+    name = os.path.splitext(os.path.basename(args.order_csv))[0]
+    args.log_path = os.path.join(args.log_dir, f'{name}_log.csv')
+    todo = [r for r in order if not os.path.exists(os.path.join(args.trials_dir,
+                                                                r['trial_id']))]
+    print(f'{len(order)} trials in {name}, {len(order) - len(todo)} done already, '
+          f'{len(todo)} to run')
+    if not todo:
+        return
+
+    c = ControllerClient('observo_run_sequence_batch')
+    last_end = None
+    try:
+        print(f'controller: {c.wait_for_bringup()}')
+        input('Torque on and the batch starts. Hand near the stop. Enter ')
+        print(f'  {c.torque_on()}')
+        c.goto(prep['start_deg'])
+        for row in todo:
+            print(f'\n{row["order"]}/{len(order)} {row["trial_id"]}  {row["targets"]}',
+                  flush=True)
+            temp = cooldown(c, last_end, args.cooldown_s, args.max_start_temp)
+            print(f'    starting, hottest servo {temp:.0f} C', flush=True)
+            log = run_trial(c, row, prep, args, repo, prep_note)
+            last_end = time.time()
+            print(f'    {log["outcome"]}, {log["legs_reached"]} legs reached', flush=True)
+            if log['outcome'] == 'failed':
+                input('    trial failed (kept, not run again). Check the rig, then Enter ')
+        print('\nbatch done')
+    except KeyboardInterrupt:
+        print('\nCtrl-C, stopped. The arm is holding with torque on.')
+        sys.exit(1)
+    except RuntimeError as err:
+        print(f'\nbatch stopped: {err}')
+        sys.exit(1)
+    finally:
+        c.close()
+        if os.path.exists(args.log_path) and len(todo) and all(
+                os.path.exists(os.path.join(args.trials_dir, r['trial_id'])) for r in order):
+            os.chmod(args.log_path, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
+
+
+if __name__ == '__main__':
+    main()

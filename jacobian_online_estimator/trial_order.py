@@ -38,6 +38,8 @@ import numpy as np
 
 FIELDS = (['order', 'trial_id', 'batch', 'block', 'estimator', 'target', 'condition', 'seed']
           + [f'offset{i}_deg' for i in range(1, 6)])
+SEQUENCE_FIELDS = ['order', 'trial_id', 'batch', 'block', 'estimator', 'sequence', 'targets',
+                   'condition', 'seed']
 
 
 def make_order(estimators, targets, repeats, seed, max_run=2, max_tries=10000):
@@ -65,6 +67,43 @@ def make_order(estimators, targets, repeats, seed, max_run=2, max_tries=10000):
     return order
 
 
+def make_sequences(targets, n, seed):
+    """
+    Return n orders of the target labels for target sequence trials.
+
+    targets maps a label to its 5 joint offsets (deg). The targets are split by the sign of
+    their wrist_roll offset. Each sequence runs one group in a shuffled order and then the
+    other, and half the sequences start with each group. So wrist_roll only moves in the first
+    leg (from the start pose) and the leg between the groups, and the other legs can show its
+    column going stale. Uses its own generator from the seed, so the trial order made from the
+    same seed doesn't change.
+    """
+    plus = [k for k, v in targets.items() if v[4] > 0]
+    minus = [k for k, v in targets.items() if v[4] < 0]
+    if not plus or not minus or len(plus) + len(minus) != len(targets):
+        raise ValueError('every target needs a wrist_roll offset, some above 0 and some below')
+    if n < 1:
+        raise ValueError('need at least one sequence')
+    rng = np.random.default_rng([seed, 1])
+    out = []
+    for k in range(n):
+        a = [plus[i] for i in rng.permutation(len(plus))]
+        b = [minus[i] for i in rng.permutation(len(minus))]
+        out.append(a + b if k % 2 == 0 else b + a)
+    return out
+
+
+def sequence_rows(order, sequences, batch, seed, date, condition='sequence'):
+    """One dict per trial for target sequence trials (sequence indexes start at 1)."""
+    out = []
+    for k, (block, est, s) in enumerate(order, 1):
+        out.append({'order': k, 'trial_id': f'{date}_{batch}_{k:03d}_{est}_s{s}',
+                    'batch': batch, 'block': block, 'estimator': est, 'sequence': s,
+                    'targets': ' '.join(sequences[s - 1]), 'condition': condition,
+                    'seed': seed})
+    return out
+
+
 def longest_run(items):
     best = run = 0
     for i, x in enumerate(items):
@@ -85,13 +124,13 @@ def rows(order, targets, batch, seed, date, condition='static_target'):
     return out
 
 
-def write(path, table):
+def write(path, table, fields=FIELDS):
     """Write the order as CSV. Refuses to replace a file that already exists."""
     if os.path.exists(path):
         raise FileExistsError(f'{path} already exists, an order is never replaced')
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'x', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(table)
 

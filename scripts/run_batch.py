@@ -77,9 +77,14 @@ class Logger:
     """One trial_logger process. Waits for its 'recording' line, Ctrl-C makes it save."""
 
     def __init__(self, repo, out_dir, trial_id, condition, seed, operator, notes):
+        def text(v):
+            # -p values are read as YAML, so brackets or ': ' in notes would break the parse
+            return "'" + str(v).replace("'", "''") + "'"
+
         cmd = ['ros2', 'run', 'jacobian_online_estimator', 'trial_logger', '--ros-args',
                '-p', f'trial_id:={trial_id}', '-p', f'condition:={condition}',
-               '-p', f'seed:={seed}', '-p', f'operator:={operator}', '-p', f'notes:={notes}',
+               '-p', f'seed:={seed}', '-p', f'operator:={text(operator)}',
+               '-p', f'notes:={text(notes)}',
                '-p', f'output_dir:={out_dir}', '-p', f'repo_dir:={repo}',
                '-p', 'param_timeout_s:=5.0']
         self.proc = subprocess.Popen(cmd, cwd=repo, stdout=subprocess.PIPE,

@@ -1,0 +1,13 @@
+order,trial_id,batch,block,estimator,target,condition,seed,offset1_deg,offset2_deg,offset3_deg,offset4_deg,offset5_deg
+1,20261205_pilot1_001_broyden_t2,pilot1,1,broyden,2,static_target,1656228771,-6.0,4.0,-5.0,-6.0,-10.0
+2,20261205_pilot1_002_kalman_t3,pilot1,1,kalman,3,static_target,1656228771,5.0,5.0,-5.0,8.0,-8.0
+3,20261205_pilot1_003_broyden_t3,pilot1,1,broyden,3,static_target,1656228771,5.0,5.0,-5.0,8.0,-8.0
+4,20261205_pilot1_004_kalman_t2,pilot1,1,kalman,2,static_target,1656228771,-6.0,4.0,-5.0,-6.0,-10.0
+5,20261205_pilot1_005_kalman_t1,pilot1,1,kalman,1,static_target,1656228771,8.0,-6.0,5.0,7.0,10.0
+6,20261205_pilot1_006_broyden_t1,pilot1,1,broyden,1,static_target,1656228771,8.0,-6.0,5.0,7.0,10.0
+7,20261205_pilot1_007_kalman_t3,pilot1,2,kalman,3,static_target,1656228771,5.0,5.0,-5.0,8.0,-8.0
+8,20261205_pilot1_008_broyden_t3,pilot1,2,broyden,3,static_target,1656228771,5.0,5.0,-5.0,8.0,-8.0
+9,20261205_pilot1_009_kalman_t1,pilot1,2,kalman,1,static_target,1656228771,8.0,-6.0,5.0,7.0,10.0
+10,20261205_pilot1_010_broyden_t2,pilot1,2,broyden,2,static_target,1656228771,-6.0,4.0,-5.0,-6.0,-10.0
+11,20261205_pilot1_011_kalman_t2,pilot1,2,kalman,2,static_target,1656228771,-6.0,4.0,-5.0,-6.0,-10.0
+12,20261205_pilot1_012_broyden_t1,pilot1,2,broyden,1,static_target,1656228771,8.0,-6.0,5.0,7.0,10.0

@@ -46,6 +46,10 @@ class FakeArm(Node):
         self.marker_on, self.commands, self.k = True, 0, 0
         self.joints_on = True  # False: stop publishing joint states, like a dead driver
         self.sag = np.zeros(len(q0))  # how far each joint stays short of its goal (gravity)
+        # play between the servo shaft and the link (rad, total): the link (what the marker
+        # shows) only follows once the shaft has taken up the play. joint_states is the shaft
+        self.play = np.zeros(len(q0))
+        self.link = q0.copy()
         self.js = self.create_publisher(JointState, 'joint_states', 100)
         self.pose = self.create_publisher(PoseStamped, 'gripper_pose', 100)
         self.qual = self.create_publisher(Float64MultiArray, 'gripper_pose_quality', 100)
@@ -59,6 +63,7 @@ class FakeArm(Node):
 
     def step(self):
         self.q += (self.goal - self.sag - self.q) * min(1.0, 0.01 / self.tau)
+        self.link = np.clip(self.link, self.q - self.play / 2, self.q + self.play / 2)
         now = self.get_clock().now()
         stamp = now.to_msg()
         t = stamp.sec + 1e-9 * stamp.nanosec
@@ -69,7 +74,7 @@ class FakeArm(Node):
         if not self.marker_on:
             self.qual.publish(Float64MultiArray(data=[t, float('nan'), float('nan')]))
             return
-        p, R = fk(self.q)
+        p, R = fk(self.link)
         m = PoseStamped()
         m.header.stamp = stamp
         m.pose.position.x, m.pose.position.y, m.pose.position.z = (float(v) for v in p)

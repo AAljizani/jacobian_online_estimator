@@ -14,17 +14,19 @@ jacobian_estimator_node:
   ros__parameters:
     estimator: "broyden"        # "broyden" or "kalman"
     initial_jacobian_file: ""   # yaml with jacobian: [30 values, row by row], or send it on initial_jacobian
-    gate_delta_rad: 0.0262      # 1.5 deg on the norm of measured dq. Provisional (DECISIONS.md), waits for the backlash floor
+    gate_delta_rad: 0.0262      # 1.5 deg on the norm of measured dq. Decided 2026-12-05 from the backlash test and rest noise (DECISIONS.md)
     max_jump_m: 0.02            # provisional, pose change from the last good frame that counts as a jump
     max_jump_rad: 0.2618        # provisional, 15 deg
     max_joint_gap_s: 0.1        # joint states at 50 per s are 0.02 s apart
-    broyden_alpha: 1.0          # provisional, same as the September sim
-    kalman_p0: [1.0e-2, 1.0e-2, 1.0e-2, 1.0e-2, 1.0e-2, 1.0e-2]  # per row of J, (m/rad)^2. Provisional, same as the sim
-    kalman_q: [1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5]   # per row, added every update. Provisional, same as the sim
-    # std of each part of dx (m, m, m, rad, rad, rad, before L). Provisional: sqrt(2) times the
-    # 30 s at rest std from 2026-12-04 (dx is the difference of two noisy poses). Leaves out
-    # backlash, timing and the change of J over a move, so it is probably too small
-    dx_noise_std: [7.6e-6, 1.30e-5, 7.14e-5, 1.456e-3, 1.217e-3, 2.25e-4]
+    broyden_alpha: 1.0          # decided 2026-12-05 for the main batch, plain Broyden
+    # P0 decided 2026-12-05: J0 error per entry from the pilot has variance 1.18e-4, and the
+    # pilot replay gives NIS 6.01 with it (analysis/tune_kalman_noise.py)
+    kalman_p0: [1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4]  # per row of J, (m/rad)^2
+    kalman_q: [1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5]   # per row, added every update. Kept 2026-12-05, the pilot can't pin it down
+    # std of each part of dx (m, m, m, rad, rad, rad, before L). Decided 2026-12-05: what one
+    # least squares J leaves unexplained over the 83 pilot updates (analysis/tune_kalman_noise.py).
+    # It includes camera noise during motion, joint and frame timing and stick-slip
+    dx_noise_std: [4.893e-4, 6.451e-4, 4.310e-4, 8.108e-3, 7.707e-3, 1.325e-3]
 
 joint_interface_node:
   ros__parameters:
@@ -62,7 +64,7 @@ visual_servo_controller_node:
     reach_rot_rad: 0.0524       # 3 deg, provisional
     marker_timeout_s: 0.3       # marker loss watchdog (Trello card)
     joint_timeout_s: 0.2
-    dither_amplitude_rad: [0.0, 0.0, 0.0, 0.0, 0.0]  # off until the backlash floor is measured
+    dither_amplitude_rad: [0.0, 0.0, 0.0, 0.0, 0.0]  # off in the main batch, decided 2026-12-05 (DECISIONS.md)
     dither_period_s: 4.0
     explore_step_rad: 0.1745    # 10 deg test moves, the sim found 10 better than 4. Provisional
     explore_frames: 20          # frames averaged at each stop

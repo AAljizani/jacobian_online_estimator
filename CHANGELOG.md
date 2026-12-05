@@ -3,6 +3,15 @@
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
 ## Dec 5
+- The trial logger now writes the home folder as ~ anywhere in the metadata, also inside the saved command line, and in its saved message. Trial data from before this fix isn't in the repo yet.
+- Added the tools for the main batch: make_sequence_order.py (target sequences and the trial order), prepare_batch.py (J0, target poses and a probe Jacobian at every target), run_sequence_batch.py (6 targets in a row per trial) and analysis/sequence_batch.py (the analysis plan as code). Checked the 6 targets on the arm, the marker was seen in every frame at all of them.
+- Measured the Kalman noise settings from the pilot trials (analysis/tune_kalman_noise.py) and put them in config/params.yaml. The noise on the measured motion is 6 to 64 times bigger than the old values from the marker at rest. P0 is now 1e-4 (DECISIONS.md).
+- Decided the main batch design and analysis plan (DECISIONS.md): 6 targets in a row per trial, prediction error as the main measure, a probe Jacobian at every target, 1.5 degree gate and no dither.
+- Recorded 60 s at rest with torque on at the start pose (scripts/record_rest.py, which sends no commands). Marker noise is under 0.04 mm and 0.13 degrees, and no encoder reading changed. analysis/marker_noise.py can read a trial folder now.
+- Measured the backlash floor on every joint with the camera (scripts/backlash_test.py, analysis/backlash_floor.py, data/raw/backlash/). The gripper marker moves as soon as the encoder does, so there is no play between the servo shaft and the link that the camera can see. After a reversal the goal has to go 0.4 to 1.4 degrees past the shaft before it moves, and about 3 degrees for the elbow in one direction.
+- The batch runner quotes the notes it passes to the trial logger, so notes with brackets or colons don't stop the logger from starting.
+- The made up arm in the tests can have play between the servo shaft and the link.
+- Added analysis/batch_error_plot.py, which plots the task error of every trial in a batch.
 - Added scripts for running a batch of trials: make_trial_order.py (shuffled, interleaved order from a recorded seed), make_j0.py (test moves once, J0 saved to a file), check_targets.py (checks the marker stays in view at each target) and run_batch.py (runs the whole order in one bringup with cooldown, a shared J0 and a 30 s limit). Also scripts/demo.py, which runs the demo one step at a time.
 - The estimator kind can be switched while the estimator node runs, so a batch doesn't need a relaunch (that would cut torque and drop the arm).
 - Fixed three problems in the trial logger: it said it was recording before it really was, a node that was slow to answer had its parameters left out, and the first changed file in the metadata lost its first letter.

@@ -179,3 +179,15 @@ def test_logger_refuses_an_existing_trial(ros, tmp_path):
         make_logger(tmp_path, 'test_002')
     with pytest.raises(ValueError):
         make_logger(tmp_path, '../escape')
+
+
+def test_hide_home_inside_command_line_arguments():
+    from jacobian_online_estimator.trial_logger_node import hide_home
+    home = os.path.expanduser('~')
+    meta = {'command_line': ['-p', f'output_dir:={home}/repo/data', f'{home}/x'],
+            'path': home, 'other': f'{home}2/not_home', 'n': 3}
+    out = hide_home(meta)
+    assert out['command_line'] == ['-p', 'output_dir:=~/repo/data', '~/x']
+    assert out['path'] == '~'
+    assert out['other'] == f'{home}2/not_home'
+    assert out['n'] == 3

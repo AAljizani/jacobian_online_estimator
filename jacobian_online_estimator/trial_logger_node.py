@@ -126,7 +126,9 @@ def hide_home(value):
     """Write the home folder as ~ in every string, so trial files don't show the user name."""
     home = os.path.expanduser('~')
     if isinstance(value, str):
-        return '~' + value[len(home):] if value.startswith(home + os.sep) else value
+        # anywhere in the string, since the command line has it after output_dir:= and so on
+        value = value.replace(home + os.sep, '~' + os.sep)
+        return '~' if value == home else value
     if isinstance(value, dict):
         return {k: hide_home(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
@@ -408,7 +410,7 @@ class TrialLoggerNode(Node):
         for name in os.listdir(self.dir):
             path = os.path.join(self.dir, name)
             os.chmod(path, os.stat(path).st_mode & ~(stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH))
-        print(f'trial {self.trial_id} saved to {self.dir}: '
+        print(f'trial {self.trial_id} saved to {hide_home(self.dir)}: '
               + ', '.join(f'{k} {v}' for k, v in self.counts.items()), flush=True)
 
 
