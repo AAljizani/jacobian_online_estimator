@@ -34,6 +34,10 @@ Subscribes:
                          estimator over from this J (and P0 for Kalman), for example after
                          the controller's test moves
 
+The estimator parameter can be changed while the node runs (ros2 param set), so one bringup
+can run a whole batch with both kinds. The change drops the current estimate, and the new kind
+starts at the next initial_jacobian. No other parameter can change while running.
+
 Publishes:
   jacobian               std_msgs/Float64MultiArray, J (6x5) as 30 values row by row, after
                          every update. Latched (transient local), so a node that starts later
@@ -57,6 +61,7 @@ on the same data, but only one of them should feed the controller.
 """
 from geometry_msgs.msg import PoseStamped
 import numpy as np
+from rcl_interfaces.msg import SetParametersResult
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
@@ -138,6 +143,7 @@ class JacobianEstimatorNode(Node):
                                max_jump_rad=optional(p('max_jump_rad').value))
         self.sync = SampleSync(max_joint_gap=p('max_joint_gap_s').value)
         self.est = None
+        self.add_on_set_parameters_callback(self.on_set_parameters)
 
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.j_pub = self.create_publisher(Float64MultiArray, 'jacobian', latched)
@@ -153,6 +159,25 @@ class JacobianEstimatorNode(Node):
             self.start(load_jacobian_file(path), f'file {path}')
         else:
             self.get_logger().warn('no initial_jacobian_file, waiting for initial_jacobian')
+
+    def on_set_parameters(self, params):
+        """
+        Let the estimator kind change while the node runs (one bringup for a whole batch).
+
+        The current estimate is dropped, and the new kind starts at the next initial_jacobian.
+        So a trial never mixes the two kinds. Other parameters can't change while running.
+        """
+        for prm in params:
+            if prm.name != 'estimator':
+                return SetParametersResult(successful=False,
+                                           reason=f'{prm.name} only takes effect at startup')
+            if prm.value not in ('broyden', 'kalman'):
+                return SetParametersResult(successful=False,
+                                           reason="estimator has to be 'broyden' or 'kalman'")
+        for prm in params:
+            self.kind, self.est = prm.value, None
+            self.get_logger().info(f'estimator set to {self.kind}, waiting for initial_jacobian')
+        return SetParametersResult(successful=True)
 
     def start(self, J0, where):
         if self.kind == 'broyden':

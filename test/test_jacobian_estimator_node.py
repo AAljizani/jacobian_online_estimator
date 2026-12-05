@@ -31,7 +31,8 @@ skipped.
 from arm_model import fk, L, Q0, rel_err, rot, true_J
 from builtin_interfaces.msg import Time
 from geometry_msgs.msg import PoseStamped
-from jacobian_online_estimator.estimators import REASONS
+from jacobian_online_estimator.estimators import (
+    BroydenEstimator, KalmanJacobianEstimator, REASONS)
 from jacobian_online_estimator.jacobian_estimator_node import (JacobianEstimatorNode,
                                                                STEP_FIELDS)
 from jacobian_online_estimator.pose_math import quat_from_matrix
@@ -217,6 +218,26 @@ def test_node_waits_for_initial_jacobian_and_restarts_on_it(ros, tmp_path):
     np.testing.assert_allclose(feed.J, J0)
     wiggle(feed, 2.0, rng, t0=200.0)
     assert feed.reasons()[0] == 'start' and 'none' in feed.reasons()
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_estimator_kind_changes_at_the_next_initial_jacobian(ros, tmp_path):
+    # a batch runs in one bringup (cutting torque between trials would drop the arm)
+    node = make_node(tmp_path, 'broyden')
+    feed = Feeder(node)
+    J0 = true_J(Q0)
+    feed.init.publish(Float64MultiArray(data=[float(v) for v in J0.reshape(-1)]))
+    feed.spin(0.3)
+    assert isinstance(node.est, BroydenEstimator)
+    assert node.set_parameters([Parameter('estimator', value='kalman')])[0].successful
+    assert node.est is None  # never a trial with half of each kind
+    feed.init.publish(Float64MultiArray(data=[float(v) for v in J0.reshape(-1)]))
+    feed.spin(0.3)
+    assert isinstance(node.est, KalmanJacobianEstimator)
+    assert not node.set_parameters([Parameter('estimator', value='other')])[0].successful
+    assert not node.set_parameters([Parameter('gate_delta_rad', value=0.01)])[0].successful
+    assert node.kind == 'kalman' and isinstance(node.est, KalmanJacobianEstimator)
     node.destroy_node()
     feed.io.destroy_node()
 

@@ -1,0 +1,70 @@
+# Copyright 2026 Abdullah Aljizani
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+
+"""Trial order: same seed same order, every pair once per block, no long runs, no replacing."""
+import csv
+
+from jacobian_online_estimator.trial_order import longest_run, make_order, rows, write
+import pytest
+
+TARGETS = [[8.0, -6, 5, 7, 10], [-6.0, 4, -5, -6, -10], [5.0, 5, -5, 8, -8]]
+ESTS = ['broyden', 'kalman']
+
+
+def test_same_seed_same_order():
+    assert make_order(ESTS, TARGETS, 3, 42) == make_order(ESTS, TARGETS, 3, 42)
+    assert make_order(ESTS, TARGETS, 3, 42) != make_order(ESTS, TARGETS, 3, 43)
+
+
+@pytest.mark.parametrize('seed', range(20))
+def test_every_pair_once_per_block_and_short_runs(seed):
+    order = make_order(ESTS, TARGETS, 3, seed)
+    assert len(order) == 18
+    for block in (1, 2, 3):
+        pairs = sorted((e, t) for b, e, t in order if b == block)
+        assert pairs == sorted((e, t) for e in ESTS for t in (1, 2, 3))
+    assert [b for b, _, _ in order] == sorted(b for b, _, _ in order)  # blocks in order
+    assert longest_run([e for _, e, _ in order]) <= 2
+
+
+def test_impossible_run_limit_is_refused():
+    with pytest.raises(ValueError):
+        make_order(['broyden'], TARGETS, 1, 0, max_run=2)
+
+
+def test_longest_run():
+    assert longest_run([]) == 0
+    assert longest_run(['a', 'a', 'b', 'a', 'a', 'a']) == 3
+
+
+def test_rows_and_write(tmp_path):
+    order = make_order(ESTS, TARGETS, 1, 7)
+    table = rows(order, TARGETS, 'pilot1', 7, '20261205')
+    assert table[0]['trial_id'] == f'20261205_pilot1_001_{order[0][1]}_t{order[0][2]}'
+    t = order[0][2]
+    assert [table[0][f'offset{i}_deg'] for i in range(1, 6)] == TARGETS[t - 1]
+    assert table[0]['condition'] == 'static_target'
+    path = tmp_path / 'o.csv'
+    write(str(path), table)
+    with open(path) as f:
+        back = list(csv.DictReader(f))
+    assert [r['trial_id'] for r in back] == [r['trial_id'] for r in table]
+    with pytest.raises(FileExistsError):
+        write(str(path), table)

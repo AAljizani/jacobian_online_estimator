@@ -3,6 +3,10 @@
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
 ## Dec 5
+- Added scripts for running a batch of trials: make_trial_order.py (shuffled, interleaved order from a recorded seed), make_j0.py (test moves once, J0 saved to a file), check_targets.py (checks the marker stays in view at each target) and run_batch.py (runs the whole order in one bringup with cooldown, a shared J0 and a 30 s limit). Also scripts/demo.py, which runs the demo one step at a time.
+- The estimator kind can be switched while the estimator node runs, so a batch doesn't need a relaunch (that would cut torque and drop the arm).
+- Fixed three problems in the trial logger: it said it was recording before it really was, a node that was slow to answer had its parameters left out, and the first changed file in the metadata lost its first letter.
+- Decided the pilot batch protocol (DECISIONS.md).
 - First closed loop runs on the real arm, one with Broyden and one with Kalman (data/raw/trials/20261205_*).
 - Fixed the launch file ignoring estimator:=kalman. The node's own section in params.yaml won over the launch argument, so live_01 and live_02 really ran Broyden even though their folders say kalman.
 - A goto now ends when the joints stop moving, not only when they reach the goal. The elbow holds 2 to 3 degrees short against gravity. Off by up to 5 degrees counts as done, more than that stops.

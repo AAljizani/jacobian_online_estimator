@@ -22,7 +22,9 @@
 """
 Records one trial: everything the other nodes publish, plus what is needed to repeat it.
 
-Start one logger per trial, and stop it with Ctrl-C when the trial is over:
+Start one logger per trial, wait for its 'recording trial' line (it prints it after it has
+asked every node for its parameters, which can take a few seconds), then run the trial. Stop
+it with Ctrl-C when the trial is over:
 
     ros2 run jacobian_online_estimator trial_logger --ros-args
         -p trial_id:=pilot_001 -p condition:=static_target -p seed:=12
@@ -46,7 +48,9 @@ It writes a new folder <output_dir>/<trial_id>/ (and refuses if it already exist
   metadata.yaml             trial id, condition, seed, operator, notes, start and end time,
                             git commit and whether the code had changes not committed, sha256
                             of the calibration and intrinsics files, every parameter of every
-                            node that answered, software versions, first and last servo
+                            node that answered, topics it wasn't connected to every
+                            publisher of when the trial started (should be empty),
+                            software versions, first and last servo
                             temperatures, message counts, and the sha256 of every file above
 
 Times: 'stamp' is the time in the message header (capture time for camera frames), 'recv' is
@@ -64,6 +68,7 @@ import re
 import stat
 import subprocess
 import sys
+import time
 
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import PoseStamped
@@ -106,10 +111,13 @@ def param_value(v):
 def git_info(repo):
     def run(*args):
         r = subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True)
-        return r.stdout.strip() if r.returncode == 0 else None
+        return r.stdout if r.returncode == 0 else None
     commit = run('rev-parse', 'HEAD')
+    commit = commit.strip() if commit is not None else None
+    # porcelain lines are 'XY path', and X can be a space, so the text can't be stripped
+    # before cutting the first 3 characters (until 2026-12-05 the first file lost a letter)
     status = run('status', '--porcelain')
-    changed = [ln[3:] for ln in status.splitlines()] if status else []
+    changed = [ln[3:] for ln in status.splitlines() if ln.strip()] if status else []
     return {'repo': repo, 'commit': commit, 'uncommitted_changes': bool(changed),
             'changed_files': changed}
 
@@ -152,6 +160,7 @@ class TrialLoggerNode(Node):
         d('intrinsics_file', '')
         d('record_params_from', DEFAULT_NODES)
         d('param_timeout_s', 2.0)
+        d('match_timeout_s', 5.0)
         p = lambda name: self.get_parameter(name).value  # noqa: E731
 
         self.trial_id = p('trial_id')
@@ -171,6 +180,7 @@ class TrialLoggerNode(Node):
                                                                'camera_intrinsics.yaml')}
         self.nodes = list(p('record_params_from'))
         self.param_timeout = p('param_timeout_s')
+        self.match_timeout = p('match_timeout_s')
         self.info = {k: p(k) for k in ('trial_id', 'condition', 'seed', 'operator', 'notes')}
         self.joint_names = None
         self.temps = {'first': None, 'last': None}
@@ -192,7 +202,10 @@ class TrialLoggerNode(Node):
         self.files['events'] = self.events
 
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-        sub = self.create_subscription
+        self.subs = {}
+
+        def sub(msg_type, topic, callback, qos):
+            self.subs[topic] = self.create_subscription(msg_type, topic, callback, qos)
         sub(Float64MultiArray, 'estimator_step', lambda m: self.row(
             'estimator_step', [self.now()] + list(m.data)), 1000)
         sub(Float64MultiArray, 'controller_step', lambda m: self.row(
@@ -210,7 +223,6 @@ class TrialLoggerNode(Node):
         sub(String, 'camera_events', lambda m: self.event('camera', m.data), 100)
         self.create_timer(1.0, self.flush)
         self.start_time = datetime.now().astimezone().isoformat(timespec='seconds')
-        self.get_logger().info(f'recording trial {self.trial_id} to {self.dir}')
 
     # writing
 
@@ -320,16 +332,44 @@ class TrialLoggerNode(Node):
     def start(self):
         """Ask every node for its parameters and write the first metadata file."""
         self.params = {}
-        for n in self.nodes:
+        # a node that doesn't answer gets asked once more after the others: a logger that just
+        # started may not have found every node yet (2026-12-05, mostly the first node asked)
+        for n in self.nodes + self.nodes:
+            if isinstance(self.params.get(n), dict):
+                continue
             got = self.fetch_params(n)
             self.params[n] = got if got is not None else 'did not answer'
-            if got is None:
+        for n in self.nodes:
+            if not isinstance(self.params[n], dict):
                 self.get_logger().warn(f'{n} did not answer, its parameters are not recorded')
         self.git = git_info(self.repo)
         if self.git['uncommitted_changes']:
             self.get_logger().warn('the code has changes that are not committed, the commit '
                                    'hash alone will not reproduce this trial')
+        self.unmatched = self.wait_for_publishers()
+        if self.unmatched:
+            self.get_logger().warn(f'not connected to every publisher of {self.unmatched}')
         self.write_metadata(final=False)
+        # only now: while it waits for a node's parameter service it doesn't take messages,
+        # and a new logger can take seconds to connect to every topic, so a trial started
+        # before this line can lose data (found 2026-12-05: one trial had no controller_step)
+        got = sum(isinstance(v, dict) for v in self.params.values())
+        self.get_logger().info(f'recording trial {self.trial_id} to {self.dir} (parameters '
+                               f'from {got} of {len(self.nodes)} nodes)')
+
+    def wait_for_publishers(self):
+        """
+        Take messages until every topic is connected to all the publishers the graph shows.
+
+        Returns the topics still missing a publisher after match_timeout_s.
+        """
+        end = time.time() + self.match_timeout
+        while True:
+            missing = sorted(t for t, s in self.subs.items()
+                             if s.get_publisher_count() < self.count_publishers(t))
+            if not missing or time.time() > end:
+                return missing
+            rclpy.spin_once(self, timeout_sec=0.05)
 
     def write_metadata(self, final):
         meta = {
@@ -342,6 +382,7 @@ class TrialLoggerNode(Node):
             'input_files': {k: {'path': v, 'sha256': sha256(v) if os.path.exists(v) else None}
                             for k, v in self.files_in.items()},
             'parameters': self.params,
+            'topics_not_connected_at_start': getattr(self, 'unmatched', None),
             'software': versions(),
             'command_line': sys.argv,
             'servo_temperatures_c': self.temps,

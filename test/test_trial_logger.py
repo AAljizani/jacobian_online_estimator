@@ -29,6 +29,7 @@ parameters, git commit and checksums, and the files are read-only.
 import csv
 import hashlib
 import os
+import subprocess
 import threading
 import time
 
@@ -37,7 +38,7 @@ from fake_arm_node import FakeArm, send_target
 from geometry_msgs.msg import PoseStamped
 from jacobian_online_estimator.jacobian_estimator_node import (
     JacobianEstimatorNode, STEP_FIELDS as EST_FIELDS)
-from jacobian_online_estimator.trial_logger_node import TrialLoggerNode
+from jacobian_online_estimator.trial_logger_node import git_info, TrialLoggerNode
 from jacobian_online_estimator.visual_servo_controller_node import VisualServoControllerNode
 import numpy as np
 import pytest
@@ -152,6 +153,24 @@ def test_logger_records_a_trial(ros, tmp_path):
     assert meta['servo_temperatures_c']['last']['shoulder_pan'] == 31.0
     for n, digest in meta['files'].items():
         assert hashlib.sha256((d / n).read_bytes()).hexdigest() == digest
+
+
+def test_git_info_keeps_whole_file_names(tmp_path):
+    # 'git status --porcelain' starts with ' M' for a changed file. Stripping the whole text
+    # cut the first letter off the first file (config/params.yaml became onfig/params.yaml)
+    def git(*args):
+        subprocess.run(['git', '-C', str(tmp_path), '-c', 'user.name=t', '-c',
+                        'user.email=t@t', *args], check=True, capture_output=True)
+    git('init', '-q')
+    for name in ('alpha.txt', 'beta.txt'):
+        (tmp_path / name).write_text('1')
+    git('add', '.')
+    git('commit', '-q', '-m', 'one')
+    (tmp_path / 'alpha.txt').write_text('2')
+    (tmp_path / 'gamma.txt').write_text('new')
+    info = git_info(str(tmp_path))
+    assert info['changed_files'] == ['alpha.txt', 'gamma.txt']
+    assert info['uncommitted_changes'] and len(info['commit']) == 40
 
 
 def test_logger_refuses_an_existing_trial(ros, tmp_path):
