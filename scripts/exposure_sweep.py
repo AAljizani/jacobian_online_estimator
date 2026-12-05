@@ -1,4 +1,26 @@
 #!/usr/bin/env python3
+
+# Copyright 2026 Abdullah Aljizani
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+
+
 # Exposure sweep for the camera. Read only for the arm: it only uses the camera.
 #
 # For each setting it drops some frames so the camera settles, then grabs frames and measures,
@@ -12,6 +34,8 @@
 #   corners.csv   every detected corner in every frame, so the summary can be recomputed
 #   frame_<setting>.png   the first frame of each setting, rotated 180 like the pipeline
 #
+# It starts with an auto exposure pass so the camera's hidden gain is in the same state as
+# every other program leaves it (see jacobian_online_estimator/camera_settings.py).
 # The arm has to stay still the whole time. At the end the camera is left on --final.
 #
 # Run with the system Python, nothing else using the camera:
@@ -21,10 +45,14 @@ import argparse
 import csv
 import os
 import subprocess
+import sys
 import time
 
 import cv2
 import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from jacobian_online_estimator.camera_settings import lock_exposure  # noqa: E402, I100
 
 # exposure in units of 100 us. 0 means auto exposure
 DEFAULT_SETTINGS = [0, 10, 20, 30, 40, 50, 60, 80, 100]
@@ -60,6 +88,9 @@ def main():
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 800)
     if not cap.isOpened():
         raise SystemExit('could not open the camera')
+
+    # put the camera's hidden gain in its usual state first (see camera_settings.py)
+    lock_exposure(cap, device)
 
     aruco = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
     params = cv2.aruco.DetectorParameters_create()

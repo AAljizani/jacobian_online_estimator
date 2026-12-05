@@ -1,4 +1,26 @@
 #!/usr/bin/env python3
+
+# Copyright 2026 Abdullah Aljizani
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+
+
 # Live view of the camera, rotated 180 degrees like the rest of the pipeline.
 # Draws a center crosshair and horizontal guide lines for leveling the camera,
 # and shows the ArUco markers it finds (DICT_4X4_50) with their size in pixels.
@@ -8,8 +30,9 @@
 #   g          guide lines on / off
 #   s          save the current frame (no overlay) to --out
 #
-# It locks the exposure when it opens the camera (auto exposure off, 8 ms, gain 0 by default),
-# because the camera forgets its settings every time it is unplugged.
+# It locks the exposure when it opens the camera (an auto exposure pass, then manual 8 ms, gain 0
+# by default), because the camera forgets its settings every time it is unplugged. See
+# jacobian_online_estimator/camera_settings.py for why the auto pass is needed.
 #
 # Run with the system Python (the lerobot env has headless OpenCV, no windows):
 #   /usr/bin/python3 scripts/camera_view.py
@@ -18,10 +41,14 @@ import argparse
 from datetime import datetime
 import os
 import subprocess
+import sys
 import time
 
 import cv2
 import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from jacobian_online_estimator.camera_settings import lock_exposure  # noqa: E402, I100
 
 
 def main():
@@ -35,17 +62,20 @@ def main():
     ap.add_argument('--gain', type=int, default=0)
     args = ap.parse_args()
 
+    device = f'/dev/video{args.device}'
+
     def open_camera():
         cap = cv2.VideoCapture(args.device, cv2.CAP_V4L2)
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
+        if not cap.isOpened():
+            return cap
         if args.exposure > 0:
-            ctrls = f'auto_exposure=1,exposure_time_absolute={args.exposure},gain={args.gain}'
+            lock_exposure(cap, device, args.exposure, args.gain)
         else:
-            ctrls = f'auto_exposure=3,gain={args.gain}'
-        subprocess.run(['v4l2-ctl', '-d', f'/dev/video{args.device}', f'--set-ctrl={ctrls}'],
-                       check=False)
+            subprocess.run(['v4l2-ctl', '-d', device,
+                            f'--set-ctrl=auto_exposure=3,gain={args.gain}'], check=False)
         return cap
 
     cap = open_camera()
