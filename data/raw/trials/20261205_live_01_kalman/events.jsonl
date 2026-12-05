@@ -1,0 +1,5 @@
+{"recv": 1796499406.2473202, "source": "controller_state", "text": "stopped: joint goal not reached in 15.0 s"}
+{"recv": 1796499424.9611883, "source": "controller_state", "text": "exploring: explore service"}
+{"recv": 1796499424.9614334, "source": "controller", "t": 1796499424.9610386, "event": "state", "state": "exploring", "reason": "explore service"}
+{"recv": 1796499430.0621777, "source": "controller", "t": 1796499430.0617344, "event": "state", "state": "stopped", "reason": "stop 0 of 11 did not settle with the marker in view within 5.0 s"}
+{"recv": 1796499430.062231, "source": "controller_state", "text": "stopped: stop 0 of 11 did not settle with the marker in view within 5.0 s"}
