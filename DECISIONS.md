@@ -193,3 +193,29 @@ Decision: The joint interface node talks to the STS3215 servos with our own smal
 Why: We want to release this as a ROS 2 package, so everything it needs has to install through rosdep. pyserial does (python3-serial). LeRobot only lives in our conda env, and mixing a conda env into ROS 2 is fragile anyway, since it has a different numpy than ROS. so_arm_100_hardware isn't released on the ROS buildfarm, and it handles calibration its own way, so its angles wouldn't match our locked calibration without more work. The Feetech protocol is simple, and the register addresses were checked against the table LeRobot uses. If we want ros2_control later, the same driver code can sit inside a plugin.
 
 The node also refuses to start if the homing offsets stored in the servos don't match the calibration file. That way it catches it if the arm ever gets calibrated again by accident.
+
+## 2026-12-04 - Camera intrinsics from 65 ChArUco images
+
+Decision: The camera intrinsics in use are data/derived/intrinsics_mjpg_65img.yaml, calibrated from all 65 ChArUco images in data/raw/2026-12-03_intrinsics/mjpg. The reprojection error is 0.44 px and fx is 903.6 px.
+
+Why: The first 40 images had a lower error (0.27 px) but the board was never tilted more than 22 degrees, so the focal length was only known to about 2 px. We took 25 more images with the board tilted up to 72 degrees. With all 65 the focal length is known to about 0.8 px. We also tested each calibration on images it was not made from. All of them did about the same on both groups of images, so the higher error with 65 images comes from the new images being a bit noisier, not from a worse calibration. The images are MJPG because that is what the camera runs at 100 fps.
+
+## 2026-12-04 - How the Kalman estimator is set up
+
+Decision: The Kalman estimator treats the 30 entries of J (row by row) as the state and models them as a random walk. Q gets added to P once every time an update is accepted, not per second. The covariance update uses the Joseph form, P = (I - KH) P_minus (I - KH)^T + K R K^T, and then P is made symmetric again. Both estimators log the innovation, and the Kalman one also logs NIS, so we can check if Q and R fit the data.
+
+Why: Updates only happen when the arm has moved more than the gate since the last one, so the time between updates depends on how fast the arm is moving. If Q was per second, a slow move would make the filter forget more than a fast move over the same distance. Per update ties the forgetting to the moves themselves. The Joseph form gives the same answer as the simple formula, but it can't lose positive definiteness from rounding. NIS should average about 6 if Q and R are right, which gives us a way to tune R from real data.
+
+We also found the right citation. Our notes called this "Piepmeier style", but Piepmeier, McMurray and Lipkin (1999, 2004) use recursive least squares with a forgetting factor. The Kalman filter on the Jacobian entries is from Qian and Su (ICRA 2002). Piepmeier's method is a special case of the Kalman filter, and so is Broyden with alpha = 1 (P = I, R = 0). We checked both in the tests.
+
+## 2026-12-04 - When the estimators skip an update
+
+Decision: Both estimators go through the same gate. It only updates when the measured joint motion since the last accepted update is at least delta (1.5 deg for now). It skips and logs the reason when there's no gripper marker, when the marker reading is bad (reprojection error or ambiguity over the limit), when the set of gripper markers used changes, when the pose jumps, or when joint data is missing. After a marker switch or a pose jump it starts counting from that frame again, so no update ever spans the bad frame. Each camera frame is paired with the joint angles at the moment the frame was taken.
+
+Why: Dividing by a tiny dq is what makes Broyden blow up, and the encoder can't see backlash, so the gate uses measured motion and not commanded motion. A switch between the two gripper markers or a flipped pose would look like a real move of a few mm or degrees, and the estimator would learn something wrong from it. Using the same gate for both estimators keeps the comparison fair.
+
+## 2026-12-04 - How the controller turns dq into a servo goal
+
+Decision: The servo goal is the last goal plus dq_cmd, kept within 5 deg of where the joint really is (command_mode integrate). The controller uses a damped pseudo-inverse where the damping only turns on when the smallest singular value of J gets small, and if a step is too big the whole step gets scaled down instead of clipping each joint.
+
+Why: Our servos don't move for a goal that's only 3 to 5 counts away (it depends on the joint, see data/deadband/). Near the target the steps get smaller than that, and with goal = q + dq the joints just stop. With integrate the small steps add up until they get past the deadband, and it doesn't need to know the deadband. On a made up arm with our measured deadband, integrate reached the target in every run. The plain goal missed by up to 2.5 mm past the 5 mm line at gain 0.2 (analysis/fake_arm_study.py, made up arm, not hardware). Scaling the whole step keeps its direction, so the arm moves the way the control law asked and the estimator learns from the move that was planned.

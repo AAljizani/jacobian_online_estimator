@@ -2,9 +2,25 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Dec 4
+- Added the Broyden and Kalman estimators, the update gate and the code that pairs each camera frame with the joint angles at that moment (jacobian_online_estimator/estimators/). The Kalman one logs NIS so we can tell if Q and R fit.
+- Added the estimator node. It runs either estimator, chosen by a parameter, and publishes J and one log row per frame.
+- Added the visual servo controller node with test moves for the starting Jacobian, damping near singular poses, a marker loss watchdog and three ways to turn dq into a servo goal (integrate is the one we use).
+- Added the trial logger. It saves everything from one trial in its own folder with the settings, git commit and checksums, and makes the files read-only.
+- The launch file now loads config/params.yaml for every node. Before, none of them did.
+- Added a made up arm with our measured deadband, encoder steps, backlash and camera noise for the tests, and analysis/fake_arm_study.py, which prints how the code does on it.
+- Worked out the deadband per joint from the Nov 2 data (analysis/deadband_per_joint.py): 3 to 5 counts depending on the joint.
+- Added scripts/goto_pose.py to send the arm to a pose saved with the PS5 controller.
+- Rewrote the README with the real status and the steps for a trial. All lint tests pass now (222 tests).
+- Added scripts/capture_charuco.py. It takes a ChArUco board picture by itself whenever all 48 corners are found and the board is held still, so nobody has to be at the keyboard.
+- Calibrated the camera from 65 ChArUco images (analysis/calibrate_intrinsics.py). The reprojection error is 0.44 px. analysis/check_intrinsics.py tests a calibration on images it wasn't made from.
+- The exposure lock now writes the camera controls one at a time. Writing them all in one command was making the camera stop sending frames.
+
 ## Dec 3
 - Added scripts/exposure_sweep.py. It tries a list of exposure and gain settings and saves marker brightness, corner jitter and every detected corner for each one.
 - Rechecked the camera exposure after the lamp was moved and aimed at the arm. It stays at manual, 8 ms, gain 0. Aiming the lamp at the arm cut the gripper marker jitter from about 0.11 px to 0.04 px. The sweeps are in data/raw/.
+- Found that the camera comes back from a reconnect with a hidden gain set high, so the image was twice as bright at the same exposure. Locking the exposure now runs auto exposure for about a second first, then switches to manual (jacobian_online_estimator/camera_settings.py). All the camera scripts use it.
+- The rig check now prints the brightness of the fixed markers and how many times the camera dropped off USB since the PC started.
 
 ## Dec 2
 - Added the servo driver node (joint_interface_node). It publishes joint angles at 50 Hz and servo temperatures at 1 Hz, takes joint commands, and turns torque on and off through a service. It talks to the servos with our own pyserial driver (see DECISIONS.md).

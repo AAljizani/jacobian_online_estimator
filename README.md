@@ -16,49 +16,101 @@ We don't know yet which one works better. That's what the project is trying to f
 
 ## Setup
 
-We use an SO-101 follower arm, which has 5 joints plus a gripper and uses 12V STS3215 servos. The camera is an Arducam OV9281 global shutter USB camera. It sits level and straight ahead of the arm and tracks one ArUco marker that is on the arm. We track the marker's full pose (position and rotation), so the Jacobian we estimate is 6x5.
+We use an SO-101 follower arm, which has 5 joints plus a gripper and uses 12V STS3215 servos. The camera is an Arducam OV9281 global shutter USB camera. It sits level and straight ahead of the arm. The gripper has ArUco markers on it (ID 1 on the front, ID 11 on the side), and there are fixed markers around the rig (IDs 2, 3 and 4) that the rig check uses to notice if something moved. We track the gripper's full pose (position and rotation), so the Jacobian we estimate is 6x5: 6 rows for the pose and 5 columns for the arm joints. The gripper joint is not part of it.
 
-Software: Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, OpenCV, KDL, and colcon.
+Software: Ubuntu 24.04, ROS 2 Jazzy, Python 3.12, OpenCV, numpy, scipy and colcon.
 
 ## Status
 
-We are in Phase 1 (simulation). Both estimators run in a MuJoCo sim, and the SO-101 model runs in Gazebo with ArUco detection working. The arm hasn't arrived yet. The ROS 2 node files below are still placeholders, and the sim code is outside this repo for now. See CHANGELOG.md for what we've done and DECISIONS.md for why.
+Working on the real hardware:
+- joint_interface_node reads all 6 joints at 50 Hz and takes joint goals, with torque only turned on by a service call
+- the camera is calibrated (intrinsics from 65 ChArUco images) and the exposure is locked the same way every time
+- aruco_pose_node publishes the gripper pose at about 100 per second
+
+Written and tested, but not run on the real arm yet:
+- the Broyden and Kalman estimators and the estimator node
+- the visual servo controller node
+- the trial logger
+
+These are tested against made up arms in the test folder, one ideal and one with deadband, encoder steps, backlash and camera noise. Those tests show the code does what it should. They don't show how the real arm will behave. The first live run is next. The September simulation work is outside this repo for now. See CHANGELOG.md for what we've done and DECISIONS.md for why.
 
 ## Package layout
 
 ```
 jacobian_online_estimator/
-├── joint_interface_node.py          # talks to the arm's servos, reads and sends joint angles
-├── aruco_pose_node.py               # finds the ArUco marker in the camera image and gets its pose
-├── jacobian_estimator_node.py       # runs Broyden or Kalman to update the Jacobian
+├── joint_interface_node.py          # talks to the servos, publishes joint angles, takes joint goals
+├── aruco_pose_node.py               # finds the markers in the camera image and publishes the gripper pose
+├── jacobian_estimator_node.py       # runs Broyden or Kalman and publishes the Jacobian estimate
+├── visual_servo_controller_node.py  # turns the pose error into joint goals with the estimated Jacobian
+├── trial_logger_node.py             # records one trial to a folder of csv files plus metadata
 ├── estimators/
-│   ├── broyden.py                   # the Broyden update
-│   └── kalman.py                    # the Kalman filter update
-└── visual_servo_controller_node.py  # turns the error into joint commands to move the arm
+│   ├── broyden.py                   # the Broyden rank-1 update
+│   ├── kalman.py                    # the Kalman filter on the 30 entries of J
+│   ├── gate.py                      # decides when an update is allowed and why not
+│   ├── sync.py                      # matches each camera frame with the joint angles at that time
+│   └── initial.py                   # starting Jacobian from test moves
+├── control.py                       # the control law (damped pseudo-inverse, step limit, dither)
+├── exploration.py                   # the test moves for the starting Jacobian
+├── marker_pose.py                   # marker detection and pose
+├── pose_math.py                     # rotation vectors, quaternions, pose differences
+├── camera_settings.py               # opening the camera and locking the exposure
+├── feetech_bus.py                   # our small driver for the servo bus
+└── joint_calibration.py             # turns servo counts into radians with the locked calibration
+config/params.yaml                   # every setting for every node
+launch/bringup.launch.py             # starts the four main nodes
+scripts/                             # rig check, teleop, calibration capture and other tools
+analysis/                            # scripts that turn raw data into results
+test/                                # unit tests, node tests and the made up arms
 ```
 
-## Build (once ROS 2 Jazzy is set up)
+## Topics
 
-Put this repo inside the src folder of your ROS 2 workspace. Then run these from the workspace folder itself, not from inside the repo:
+- joint_states (sensor_msgs/JointState): measured joints in radians, from joint_interface_node
+- joint_commands (sensor_msgs/JointState): joint goals, from the controller
+- gripper_pose (geometry_msgs/PoseStamped): gripper pose in the camera frame, stamped with the frame capture time
+- gripper_pose_quality (std_msgs/Float64MultiArray): for every frame, the stamp, reprojection error, pose ambiguity and the marker ids used
+- jacobian (std_msgs/Float64MultiArray): the 6x5 estimate as 30 values row by row, latched
+- initial_jacobian (std_msgs/Float64MultiArray): a starting J for the estimator, sent by the controller after the test moves
+- estimator_step and controller_step (std_msgs/Float64MultiArray): one row per frame or per control tick for the logger. The column names are STEP_FIELDS in each node
+- controller_state and controller_events (std_msgs/String): state changes and events
+- servo_temperatures (std_msgs/Float64MultiArray) and camera_events (std_msgs/String)
+
+Services: enable_torque (std_srvs/SetBool) on joint_interface_node, and explore, start, stop and set_target_here (std_srvs/Trigger) on the controller. The controller also listens on target_pose and goto_joints.
+
+## Build and test
+
+We build from the repo folder itself:
 
 ```bash
-colcon build --packages-select jacobian_online_estimator
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
 source install/setup.bash
-ros2 launch jacobian_online_estimator bringup.launch.py
+colcon test
+colcon test-result --verbose
 ```
 
-## Project phases
+The tests include flake8, pep257 and copyright checks. Some tests start real nodes and take about a minute.
 
-1. Simulation: get both estimators working in MuJoCo and Gazebo and compare them to the KDL Jacobian
-2. Hardware setup: get the arm and camera talking to ROS 2
-3. Running it live: close the loop and control the real arm in 3D using the camera
-4. Analysis and writing the report
+## Running a trial
+
+Every setting is in config/params.yaml. The ones marked provisional still have to be settled before the comparison trials. Moving the arm always takes two separate steps: torque has to be turned on, and then the controller has to be asked to do something. Someone has to be at the arm with a hand near the stop.
+
+1. Start everything (pick the estimator here): `ros2 launch jacobian_online_estimator bringup.launch.py estimator:=kalman`
+2. Start the logger for this trial, from the repo folder (it writes to data/raw/trials under the folder it starts in): `ros2 run jacobian_online_estimator trial_logger --ros-args -p trial_id:=<name> -p condition:=<condition> -p seed:=<seed>`
+3. Turn torque on: `ros2 service call /enable_torque std_srvs/srv/SetBool "{data: true}"`
+4. Go to a start pose saved with the PS5 teleop: `/usr/bin/python3 scripts/goto_pose.py data/poses/<file>.csv --row <n>` (use `--list` first to see them)
+5. Test moves for the starting Jacobian: `ros2 service call /explore std_srvs/srv/Trigger`
+6. Pick a target: go to another saved pose, `ros2 service call /set_target_here std_srvs/srv/Trigger`, then go back to the start pose
+7. Servo to the target: `ros2 service call /start std_srvs/srv/Trigger`
+8. Stop the logger with Ctrl+C. The trial folder ends up in data/raw/trials and its files are made read-only
+
+## Safety stop
+
+- `ros2 service call /stop std_srvs/srv/Trigger` stops the controller and the arm holds where it is
+- `ros2 service call /enable_torque std_srvs/srv/SetBool "{data: false}"` cuts torque. The arm goes limp, so keep a hand under it
+- The controller stops by itself if it doesn't see a good gripper pose for 0.3 s, and the joint interface cuts torque if a servo reaches 60 C
+- Without ROS running, `python scripts/read_joints.py --hold` holds the arm in place, and Enter or Ctrl+C cuts torque on every joint
 
 ## License
 
 MIT, see LICENSE.
-
-## Safety stop
-Run `python scripts/read_joints.py --hold` to hold the arm in place.
-Press Enter or Ctrl+C to cut torque on every joint. The arm goes limp, so keep a hand under it.
-Any script that moves the arm cuts torque the same way when it exits.
