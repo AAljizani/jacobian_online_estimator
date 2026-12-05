@@ -2,7 +2,15 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Dec 5
+- The trial logger writes the home folder as ~ in the metadata, so trial folders don't show the user name when they get pushed.
+
 ## Dec 4
+- Added the marker pose node (aruco_pose_node). It publishes the gripper pose at 100 per second, stamped with the time the frame was taken. It fixes two OpenCV 4.6 problems: finding the same marker twice, and a mirrored pose when the marker faces the camera head on.
+- Added code to solve the two gripper markers together as one set, and to calibrate the offset between them. Not calibrated on the rig yet.
+- Recorded the gripper pose at rest for 30 s as a first look at the noise: under 0.06 mm and 0.06 degrees on every axis (data/raw/2026-12-04_marker_noise/).
+- Added scripts/camera_soak.py to test the camera for a long time. 10 minutes of lock cycles and 10 minutes of streaming had no failures. Moved the camera to a USB port on the back of the PC.
+- Saved the brightness reference for the rig check (config/rig_reference.json). The rig check now flags black frames.
 - Added the Broyden and Kalman estimators, the update gate and the code that pairs each camera frame with the joint angles at that moment (jacobian_online_estimator/estimators/). The Kalman one logs NIS so we can tell if Q and R fit.
 - Added the estimator node. It runs either estimator, chosen by a parameter, and publishes J and one log row per frame.
 - Added the visual servo controller node with test moves for the starting Jacobian, damping near singular poses, a marker loss watchdog and three ways to turn dq into a servo goal (integrate is the one we use).
@@ -17,12 +25,15 @@ This file is a list of what we got done and when. For why we did things a certai
 - The exposure lock now writes the camera controls one at a time. Writing them all in one command was making the camera stop sending frames.
 
 ## Dec 3
+- Replaced all the markers with new prints: ID 1 and ID 11 on the gripper, ID 12 on the shoulder, ID 4 standing on the table, and ID 2 and ID 3 on the wall.
 - Added scripts/exposure_sweep.py. It tries a list of exposure and gain settings and saves marker brightness, corner jitter and every detected corner for each one.
 - Rechecked the camera exposure after the lamp was moved and aimed at the arm. It stays at manual, 8 ms, gain 0. Aiming the lamp at the arm cut the gripper marker jitter from about 0.11 px to 0.04 px. The sweeps are in data/raw/.
 - Found that the camera comes back from a reconnect with a hidden gain set high, so the image was twice as bright at the same exposure. Locking the exposure now runs auto exposure for about a second first, then switches to manual (jacobian_online_estimator/camera_settings.py). All the camera scripts use it.
 - The rig check now prints the brightness of the fixed markers and how many times the camera dropped off USB since the PC started.
 
 ## Dec 2
+- Moved the camera about 50 percent closer to the arm and added two markers on the wall. The gripper marker went from about 55 px to 124 px wide in the image.
+- Found that the reference marker was on the part that turns with shoulder_pan, so it couldn't be used as a fixed reference.
 - Added the servo driver node (joint_interface_node). It publishes joint angles at 50 Hz and servo temperatures at 1 Hz, takes joint commands, and turns torque on and off through a service. It talks to the servos with our own pyserial driver (see DECISIONS.md).
 - Added unit tests for the driver and the angle conversion. The angle test checks against the joint angles LeRobot saved in data/poses/.
 - Tested the node on the arm: torque on with no jump, slow 2 degree wrist moves, and Ctrl+C cutting torque.
