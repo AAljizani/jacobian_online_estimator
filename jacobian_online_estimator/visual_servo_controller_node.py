@@ -46,6 +46,11 @@ control.py). The plain q + dq_cmd can stall short of the target because of the s
 
 Watchdogs: in servoing, no good gripper pose for marker_timeout_s (0.3 s) stops the loop and
 holds the arm where it is. In any moving state, no joint states for joint_timeout_s stops too.
+If the controller itself was paused (a tick more than two periods late), the inputs look old
+only because their callbacks are still queued behind the timer. Then the tick holds the arm
+and waits for a joint state (and a pose, when the pose is used) that came in after the pause,
+for up to joint_timeout_s, before the watchdogs judge anything. The pause is logged as a
+controller_stall event. A servo driver that really stopped still trips the watchdog.
 A gripper pose only counts as good if its quality message (matched by stamp) has reprojection
 error and ambiguity under the limits.
 
@@ -115,6 +120,8 @@ class VisualServoControllerNode(Node):
         d('deadband_rad', [0.004602, 0.00767, 0.00767, 0.004602, 0.00767])
         d('goto_tolerance_rad', 0.0175)
         d('goto_timeout_s', 15.0)
+        d('goto_settle_s', 0.5)
+        d('goto_max_error_rad', 0.0873)
         p = lambda name: self.get_parameter(name).value  # noqa: E731
 
         self.names = list(p('joint_names'))
@@ -133,6 +140,8 @@ class VisualServoControllerNode(Node):
         self.explore_step = p('explore_step_rad')
         self.explore_frames, self.explore_timeout = p('explore_frames'), p('explore_timeout_s')
         self.goto_tol, self.goto_timeout = p('goto_tolerance_rad'), p('goto_timeout_s')
+        self.goto_settle, self.goto_max_error = p('goto_settle_s'), p('goto_max_error_rad')
+        self.still_q, self.still_t = None, None
         self.period = 1.0 / p('control_rate_hz')
         self.mode = p('command_mode')
         if self.mode not in COMMAND_MODES:
@@ -152,6 +161,8 @@ class VisualServoControllerNode(Node):
         self.task = None                   # Exploration, Settle or goto goal
         self.task_t0 = None
         self.goal = None
+        self.last_tick = None              # when the last tick ran, to see controller pauses
+        self.resume_t = None               # when the last pause ended
 
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.cmd_pub = self.create_publisher(JointState, 'joint_commands', 10)
@@ -241,6 +252,7 @@ class VisualServoControllerNode(Node):
             self.get_logger().error('goto_joints ignored, no joint states')
             return
         self.task, self.task_t0, self.goal = goal, self.now(), self.q.copy()
+        self.still_q, self.still_t = None, None
         self.set_state('moving', 'goto_joints')
 
     # services
@@ -302,6 +314,15 @@ class VisualServoControllerNode(Node):
         self.task = None
         self.set_state('stopped', reason)
 
+    def waiting_after_stall(self, t):
+        """Check if a pause just ended and the inputs haven't caught up yet (hold the arm)."""
+        if self.resume_t is None or t - self.resume_t > self.joint_timeout:
+            return False
+        times = [self.q_time]
+        if self.state in ('exploring', 'servoing'):
+            times.append(self.pose_time)
+        return any(x is None or x < self.resume_t for x in times)
+
     def joints_fresh(self):
         return self.q_time is not None and self.now() - self.q_time <= self.joint_timeout
 
@@ -315,14 +336,36 @@ class VisualServoControllerNode(Node):
 
     def tick(self):
         t = self.now()
+        if self.last_tick is not None and t - self.last_tick > 2.0 * self.period:
+            # 2026-12-05 the whole controller process paused 0.37 s while joint states kept
+            # coming. The tick ran before the queued joint states and stopped the trial
+            self.resume_t = t
+            self.event('controller_stall', gap_s=t - self.last_tick, state=self.state)
+            self.get_logger().warning(
+                f'controller paused {t - self.last_tick:.3f} s (state {self.state})')
+        self.last_tick = t
+        if self.state in ('moving', 'exploring', 'servoing') and self.waiting_after_stall(t):
+            return
         if self.state in ('moving', 'exploring', 'servoing') and not self.joints_fresh():
             self.stop('no joint states')
             return
         if self.state == 'moving':
             self.goal = ramp(self.goal, self.task, self.max_step)
             self.send(self.goal)
-            if np.max(np.abs(self.q - self.task)) <= self.goto_tol:
+            err = self.q - self.task
+            if np.max(np.abs(err)) <= self.goto_tol:
                 self.set_state('idle', 'reached the joint goal')
+            elif self.goto_settled(t):
+                # a joint holding against gravity can stop short of its goal (2026-12-05:
+                # elbow_flex 3.2 deg short). A start pose doesn't need to be exact, so accept
+                # it when the joints have stopped, and say how far off each one is
+                off = ', '.join(f'{n} {np.degrees(e):+.1f}' for n, e in zip(self.names, err)
+                                if abs(e) > self.goto_tol)
+                self.event('goto_settled', error_deg=np.degrees(err).tolist())
+                if np.max(np.abs(err)) <= self.goto_max_error:
+                    self.set_state('idle', f'joints stopped short of the goal: {off} deg')
+                else:
+                    self.stop(f'joints stopped too far from the goal: {off} deg')
             elif t - self.task_t0 > self.goto_timeout:
                 self.stop(f'joint goal not reached in {self.goto_timeout} s')
         elif self.state == 'exploring':
@@ -339,6 +382,15 @@ class VisualServoControllerNode(Node):
                 self.stop('could not capture a still target with the marker in view')
         elif self.state in ('servoing', 'reached'):
             self.tick_servo(t)
+
+    def goto_settled(self, t):
+        """Check the goal is at the target and no joint moved 0.2 deg for goto_settle_s."""
+        if not np.allclose(self.goal, self.task):
+            return False
+        if self.still_q is None or np.max(np.abs(self.q - self.still_q)) > np.radians(0.2):
+            self.still_q, self.still_t = self.q.copy(), t
+            return False
+        return t - self.still_t >= self.goto_settle
 
     def tick_explore(self, t):
         pose = self.pose if self.marker_fresh() else (None, None)

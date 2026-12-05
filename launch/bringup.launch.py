@@ -32,12 +32,14 @@ estimator overrides the one in the params file, so a trial order can switch betw
 and Kalman without editing the file. Whatever is used gets recorded by the logger.
 """
 import os
+import tempfile
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+import yaml
 
 
 def nodes(context):
@@ -45,7 +47,17 @@ def nodes(context):
     estimator = LaunchConfiguration('estimator').perform(context)
     if estimator not in ('', 'broyden', 'kalman'):
         raise ValueError(f"estimator has to be broyden or kalman, got '{estimator}'")
-    override = [{'estimator': estimator}] if estimator else []
+    # The override has to be written under the node's own name. A plain dict here would end up
+    # under /** in a temporary file, and ROS lets the node's own section in params.yaml win over
+    # /**, so the override was ignored (found on the arm 2026-12-05)
+    override = []
+    if estimator:
+        f = tempfile.NamedTemporaryFile('w', prefix='observo_estimator_', suffix='.yaml',
+                                        delete=False)
+        yaml.safe_dump({'jacobian_estimator_node': {'ros__parameters': {'estimator': estimator}}},
+                       f)
+        f.close()
+        override = [f.name]
 
     def node(executable, extra=()):
         return Node(package='jacobian_online_estimator', executable=executable,

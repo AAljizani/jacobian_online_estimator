@@ -53,7 +53,9 @@ visual_servo_controller_node:
   ros__parameters:
     proportional_gain: 0.2      # lambda. Provisional, low for the first live run (the sim used 0.5)
     control_rate_hz: 10.0       # provisional
-    max_step_rad: [0.0349, 0.0349, 0.0349, 0.0349, 0.0349]  # 2 deg per step, so 20 deg/s at 10 Hz. Provisional
+    # 1 deg per step, so 10 deg/s at 10 Hz, for goto moves, test moves and servoing. Lowered
+    # from 2 deg for the first live runs (2026-12-05). Provisional
+    max_step_rad: [0.0175, 0.0175, 0.0175, 0.0175, 0.0175]
     sigma_threshold: 0.02       # damping starts when the smallest singular value of J is under this (m/rad). Provisional
     mu_max: 0.02                # damping at sigma_min = 0. Provisional, the sim used a fixed 0.02
     reach_pos_m: 0.005          # provisional
@@ -75,6 +77,10 @@ visual_servo_controller_node:
     deadband_rad: [0.004602, 0.00767, 0.00767, 0.004602, 0.00767]
     goto_tolerance_rad: 0.0175  # 1 deg
     goto_timeout_s: 15.0
+    # if the joints stop short of the goal (holding against gravity), goto still ends when
+    # nothing moved 0.2 deg for goto_settle_s, unless a joint is more than goto_max_error_rad off
+    goto_settle_s: 0.5
+    goto_max_error_rad: 0.0873  # 5 deg
 
 # started once per trial with ros2 run (not in bringup), trial_id and the rest on the command line
 trial_logger:

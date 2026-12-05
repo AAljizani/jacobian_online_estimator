@@ -31,6 +31,7 @@ import time
 from arm_model import fk
 from geometry_msgs.msg import PoseStamped
 from jacobian_online_estimator.pose_math import quat_from_matrix
+import numpy as np
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray, Header
@@ -43,6 +44,8 @@ class FakeArm(Node):
         super().__init__('fake_arm')
         self.q, self.goal, self.tau = q0.copy(), q0.copy(), tau
         self.marker_on, self.commands, self.k = True, 0, 0
+        self.joints_on = True  # False: stop publishing joint states, like a dead driver
+        self.sag = np.zeros(len(q0))  # how far each joint stays short of its goal (gravity)
         self.js = self.create_publisher(JointState, 'joint_states', 100)
         self.pose = self.create_publisher(PoseStamped, 'gripper_pose', 100)
         self.qual = self.create_publisher(Float64MultiArray, 'gripper_pose_quality', 100)
@@ -55,11 +58,11 @@ class FakeArm(Node):
             self.goal[NAMES.index(n)] = v
 
     def step(self):
-        self.q += (self.goal - self.q) * min(1.0, 0.01 / self.tau)
+        self.q += (self.goal - self.sag - self.q) * min(1.0, 0.01 / self.tau)
         now = self.get_clock().now()
         stamp = now.to_msg()
         t = stamp.sec + 1e-9 * stamp.nanosec
-        if self.k % 2 == 0:
+        if self.k % 2 == 0 and self.joints_on:
             self.js.publish(JointState(header=Header(stamp=stamp), name=NAMES,
                                        position=[float(v) for v in self.q]))
         self.k += 1

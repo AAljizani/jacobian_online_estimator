@@ -55,7 +55,7 @@ def loop():
     rclpy.init()
     nodes = {}
 
-    def build(estimator):
+    def build(estimator, ctl_alone=False):
         common = [Parameter('rotation_length_m', value=L)]
         nodes['arm'] = FakeArm(Q0)
         nodes['est'] = JacobianEstimatorNode(parameter_overrides=common + [
@@ -69,11 +69,17 @@ def loop():
         nodes['io'] = rclpy.create_node('tester')
         # one thread, like each node spinning in its own process. rclpy's multi threaded
         # executor delivered only 21 of 150 joint states in 3 s here, with gaps up to 0.7 s
+        # ctl_alone puts the controller in its own executor, so the others keep going while
+        # it is paused
         ex = SingleThreadedExecutor()
-        for n in nodes.values():
-            ex.add_node(n)
-        threading.Thread(target=ex.spin, daemon=True).start()
-        nodes['ex'] = ex
+        executors = [ex]
+        if ctl_alone:
+            executors.append(SingleThreadedExecutor())
+        for k, n in nodes.items():
+            (executors[-1] if k == 'ctl' else ex).add_node(n)
+        for e in executors:
+            threading.Thread(target=e.spin, daemon=True).start()
+        nodes['executors'] = executors
         io = nodes['io']
         io.states, io.steps = [], []
         io.create_subscription(String, 'controller_state', lambda m: io.states.append(m.data),
@@ -85,7 +91,8 @@ def loop():
         return nodes
 
     yield build
-    nodes['ex'].shutdown()
+    for e in nodes['executors']:
+        e.shutdown()
     for k in ('arm', 'est', 'ctl', 'io'):
         nodes[k].destroy_node()
     rclpy.shutdown()
@@ -171,6 +178,61 @@ def test_stop_service_and_goto(loop):
     sent = arm.commands
     time.sleep(0.3)
     assert arm.commands == sent
+
+
+@pytest.mark.parametrize('sag_deg, expected', [
+    (3.0, 'idle: joints stopped short of the goal: elbow_flex -3.0 deg'),
+    (8.0, 'stopped: joints stopped too far from the goal: elbow_flex -8.0 deg')])
+def test_goto_ends_when_a_joint_stops_short(loop, sag_deg, expected):
+    # the elbow held 3.2 deg short on the real arm (2026-12-05), goto has to end anyway
+    n = loop('broyden')
+    io, arm = n['io'], n['arm']
+    arm.sag[2] = np.radians(sag_deg)
+    goto = io.create_publisher(JointState, 'goto_joints', 10)
+    time.sleep(0.3)
+    goto.publish(JointState(name=NAMES, position=[float(v) for v in Q0 + np.radians(5.0)]))
+    assert wait_state(io, expected, 8.0), io.states[-3:]
+
+
+def pause_controller_once(ctl, seconds):
+    """
+    Make the controller's next tick wait first, like the process stalling.
+
+    The tick then runs before the joint states that came in meanwhile, as on 2026-12-05.
+    """
+    timer = next(iter(ctl.timers))
+    tick = timer.callback
+
+    def paused():
+        timer.callback = tick
+        time.sleep(seconds)
+        tick()
+    timer.callback = paused
+
+
+@pytest.mark.parametrize('joints_stop', [False, True])
+def test_controller_pause_holds_instead_of_stopping(loop, joints_stop):
+    # 2026-12-05 live_03: the controller paused 0.374 s and stopped with no joint states,
+    # while the servo driver kept publishing
+    n = loop('broyden', ctl_alone=True)
+    io, arm = n['io'], n['arm']
+    events = []
+    io.create_subscription(String, 'controller_events', lambda m: events.append(m.data), 100)
+    goto = io.create_publisher(JointState, 'goto_joints', 10)
+    time.sleep(0.3)
+    q_goal = Q0 + np.radians([30.0, -20, 20, 20, 30])
+    goto.publish(JointState(name=NAMES, position=[float(v) for v in q_goal]))
+    assert wait_state(io, 'moving', 2.0)
+    time.sleep(0.1)
+    if joints_stop:
+        arm.joints_on = False  # a dead servo driver still has to trip the watchdog
+    pause_controller_once(n['ctl'], 0.4)
+    if joints_stop:
+        assert wait_state(io, 'stopped: no joint states', 3.0), io.states[-3:]
+    else:
+        assert wait_state(io, 'idle: reached the joint goal', 10.0), io.states[-3:]
+        assert not any(s.startswith('stopped') for s in io.states)
+    assert any('controller_stall' in e for e in events)
 
 
 def test_pose_and_quality_pair_in_either_order():

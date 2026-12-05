@@ -169,17 +169,25 @@ class ArucoPoseNode(Node):
                                         f'{self.size}. Stopping', once=True)
                 break
             poses, gripper = self.estimator.detect_with_set(gray, self.gripper_set)
-            for i, pose in poses.items():
-                self.marker_pubs[i].publish(self.pose_msg(pose, stamp))
-            stamp_s = stamp.sec + 1e-9 * stamp.nanosec
-            if gripper is not None:
-                self.gripper_pub.publish(self.pose_msg(gripper, stamp))
-                self.quality_pub.publish(Float64MultiArray(
-                    data=[stamp_s, gripper['reproj_px'], gripper['ambiguity']]
-                    + [float(i) for i in gripper['ids']]))
-            else:
-                self.quality_pub.publish(Float64MultiArray(data=[stamp_s, NAN, NAN]))
+            try:
+                self.publish(poses, gripper, stamp)
+            except Exception:
+                if rclpy.ok():
+                    raise
+                break  # Ctrl-C shut ROS down while this frame was being handled
         cap.release()
+
+    def publish(self, poses, gripper, stamp):
+        for i, pose in poses.items():
+            self.marker_pubs[i].publish(self.pose_msg(pose, stamp))
+        stamp_s = stamp.sec + 1e-9 * stamp.nanosec
+        if gripper is not None:
+            self.gripper_pub.publish(self.pose_msg(gripper, stamp))
+            self.quality_pub.publish(Float64MultiArray(
+                data=[stamp_s, gripper['reproj_px'], gripper['ambiguity']]
+                + [float(i) for i in gripper['ids']]))
+        else:
+            self.quality_pub.publish(Float64MultiArray(data=[stamp_s, NAN, NAN]))
 
     @staticmethod
     def pose_msg(pose, stamp):

@@ -3,6 +3,17 @@
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
 ## Dec 5
+- First closed loop runs on the real arm, one with Broyden and one with Kalman (data/raw/trials/20261205_*).
+- Fixed the launch file ignoring estimator:=kalman. The node's own section in params.yaml won over the launch argument, so live_01 and live_02 really ran Broyden even though their folders say kalman.
+- A goto now ends when the joints stop moving, not only when they reach the goal. The elbow holds 2 to 3 degrees short against gravity. Off by up to 5 degrees counts as done, more than that stops.
+- The controller holds the arm after it gets paused, instead of stopping with "no joint states". This happened once in live_03 (a 0.37 s pause). Each pause is logged as a controller_stall event.
+- Servo goals step at most 1 degree per joint per tick for the first live runs (was 2).
+- scripts/goto_pose.py takes --offset-deg to go a little away from a saved pose, used to make targets.
+- The marker pose node exits cleanly on Ctrl-C.
+- Added analysis/replay_trial.py (runs both estimators again on a saved trial with other settings) and analysis/joint_flicker.py (checks the encoders at rest).
+- Tests now run in their own ROS domain, so they can't send commands to the real arm when the bringup is running.
+- Saved a new brightness reference for the rig check after the fixed markers moved.
+- package.xml lists v4l-utils, which the camera code needs.
 - The trial logger writes the home folder as ~ in the metadata, so trial folders don't show the user name when they get pushed.
 
 ## Dec 4
