@@ -28,7 +28,11 @@
 #
 # Each trial, in order:
 #   1. cooldown: wait until --cooldown-s (60) since the last trial ended and every servo reads
-#      --max-start-temp (40 C) or less
+#      --max-start-temp (40 C) or less. If a servo is still hotter when the time is up, torque
+#      goes off (the operator holds the arm and presses Enter) until every servo reads
+#      --resume-temp (36 C) or less, then torque goes back on and the arm goes to the start pose.
+#      With --rest-torque-off (run_sequence_batch.py and run_robustness.py turn it on by default)
+#      the arm rests with torque off for the whole wait, with no prompts
 #   2. set the estimator kind for this trial (the estimator drops its J until step 5)
 #   3. start a trial logger (trial_id, condition and seed from the order file)
 #   4. go to the start pose, go to start plus the target offsets, save that marker pose as the
@@ -117,19 +121,90 @@ class Logger:
             self.lines[-2:])
 
 
-def cooldown(c, last_end, wait_s, max_temp):
-    """Wait for the cooldown time and for every servo to be at max_temp or less."""
+SERVOS = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll', 'gripper']
+
+
+def hottest(temps):
+    """Text naming the hottest servo, like 'elbow_flex 43 C'."""
+    i = max(range(len(temps)), key=lambda k: temps[k])
+    name = SERVOS[i] if i < len(SERVOS) else f'servo {i + 1}'
+    return f'{name} {temps[i]:.0f} C'
+
+
+def cooldown(c, last_end, wait_s, max_temp, resume_temp=None, start_deg=None, ask=input,
+             sleep=time.sleep, now=time.time, rest_off=False):
+    """
+    Wait for the cooldown time and for every servo to be at max_temp or less.
+
+    Holding the start pose with torque on doesn't cool the arm (on Dec 7 the elbow went from 41
+    to 49 C while it waited), because the elbow carries the arm's weight there. With rest_off the
+    arm rests with torque off for the whole wait, with no prompts, and if a servo is still over
+    max_temp when the time is up it stays off until every servo is at resume_temp or less. The
+    start pose is within about 1 deg of where the arm rests with torque off, so it barely moves.
+    Without rest_off but with resume_temp, a servo still over max_temp when the time is up makes
+    it ask the operator to hold the arm and turn torque off until resume_temp. Either way torque
+    goes back on and the arm goes to start_deg before it returns. Returns the hottest
+    temperature at the end and a note of what happened ('' if torque stayed on).
+    """
     shown = 0.0
+    if rest_off and last_end is not None:
+        return _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now)
     while True:
-        left = last_end + wait_s - time.time() if last_end else 0.0
+        left = last_end + wait_s - now() if last_end else 0.0
         temps = c.temps
         if temps is not None and left <= 0 and max(temps) <= max_temp:
-            return max(temps)
-        if time.time() - shown > 10:
-            shown = time.time()
+            return max(temps), ''
+        if temps is not None and left <= 0 and resume_temp is not None:
+            break
+        if now() - shown > 10:
+            shown = now()
             t = 'no temperatures yet' if temps is None else f'hottest servo {max(temps):.0f} C'
             print(f'    cooldown: {max(left, 0):.0f} s left, {t}', flush=True)
-        time.sleep(0.5)
+        sleep(0.5)
+    hot = hottest(c.temps)
+    ask(f'    {hot}, over {max_temp:.0f} C. Torque off to cool. Hand on the arm, Enter ')
+    t_off = now()
+    print(f'    {c.torque_off()}', flush=True)
+    _wait_cool(c, resume_temp, sleep, now)
+    cool = hottest(c.temps)
+    ask(f'    cooled to {cool}. Torque on and back to the start pose. Hand near the stop, Enter ')
+    print(f'    {c.torque_on()}', flush=True)
+    if start_deg is not None:
+        c.goto(start_deg)
+    note = f'torque off cooldown {now() - t_off:.0f} s, {hot} to {cool}'
+    print(f'    {note}', flush=True)
+    return max(c.temps), note
+
+
+def _wait_cool(c, limit, sleep, now):
+    shown = now()
+    while c.temps is None or max(c.temps) > limit:
+        if now() - shown > 30:
+            shown = now()
+            print(f'    cooling with torque off, {hottest(c.temps)}, waiting for {limit:.0f} C',
+                  flush=True)
+        sleep(1.0)
+
+
+def _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now):
+    t_off = now()
+    hot = hottest(c.temps) if c.temps is not None else 'no temperatures yet'
+    print(f'    resting with torque off: {c.torque_off()}', flush=True)
+    shown = now()
+    while c.temps is None or now() < last_end + wait_s:
+        if now() - shown > 10:
+            shown = now()
+            print(f'    cooldown: {max(last_end + wait_s - now(), 0):.0f} s left', flush=True)
+        sleep(0.5)
+    if max(c.temps) > max_temp:
+        _wait_cool(c, max_temp if resume_temp is None else resume_temp, sleep, now)
+    cool = hottest(c.temps)
+    print(f'    {c.torque_on()}', flush=True)
+    if start_deg is not None:
+        c.goto(start_deg)
+    note = f'rested with torque off {now() - t_off:.0f} s, {hot} to {cool}'
+    print(f'    {note}', flush=True)
+    return max(c.temps), note
 
 
 def run_trial(c, row, j0, args, repo, j0_note):
@@ -229,6 +304,8 @@ def main():
     ap.add_argument('--start-deg', type=float, nargs=5, default=START_DEG, metavar='DEG')
     ap.add_argument('--cooldown-s', type=float, default=60.0)
     ap.add_argument('--max-start-temp', type=float, default=40.0)
+    ap.add_argument('--resume-temp', type=float, default=36.0,
+                    help='after a torque off cooldown, start again at this or less')
     ap.add_argument('--limit-s', type=float, default=30.0)
     ap.add_argument('--trials-dir', default=os.path.join(repo, 'data', 'raw', 'trials'))
     ap.add_argument('--log-dir', default=os.path.join(repo, 'data', 'raw', 'batches'))
@@ -258,16 +335,18 @@ def main():
         c.goto(args.start_deg)
         for row in todo:
             print(f'\n{row["order"]}/{len(order)} {row["trial_id"]}', flush=True)
-            temp = cooldown(c, last_end, args.cooldown_s, args.max_start_temp)
+            temp, note = cooldown(c, last_end, args.cooldown_s, args.max_start_temp,
+                                  args.resume_temp, args.start_deg)
             print(f'    starting, hottest servo {temp:.0f} C', flush=True)
-            log = run_trial(c, row, j0, args, repo, j0_note)
+            log = run_trial(c, row, j0, args, repo,
+                            j0_note + (f' cooldown: {note}' if note else ''))
             last_end = time.time()
             print(f'    {log["outcome"]}: {log["result"]}')
             if log['outcome'] != 'reached':
                 input('    trial failed (kept, not run again). Check the rig, then Enter ')
         print('\nbatch done')
     except KeyboardInterrupt:
-        print('\nCtrl-C, stopped. The arm is holding with torque on.')
+        print('\nCtrl-C, stopped. Torque stays as it was, check it before letting go of the arm.')
         sys.exit(1)
     except RuntimeError as err:
         print(f'\nbatch stopped: {err}')

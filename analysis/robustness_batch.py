@@ -184,7 +184,9 @@ def figure(stem, traces):
         ax.set_xlabel(label)
         ax.set_title(kind.replace('_', ' '))
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=8)
+        handles, names = ax.get_legend_handles_labels()
+        order = sorted(range(len(names)), key=lambda i: KINDS.index(names[i]))
+        ax.legend([handles[i] for i in order], [names[i] for i in order], fontsize=8)
     axes[0].set_ylabel('position error (mm)')
     fig.tight_layout()
     for ext in ('pdf', 'png'):

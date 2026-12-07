@@ -7,6 +7,9 @@ This file is a list of what we got done and when. For why we did things a certai
 - Added the robustness tools: make_robustness_order.py and run_robustness.py run target change and disturbance trials, and analysis/robustness_batch.py measures recovery. Added goto_deg.py to move the arm through joint poses given in degrees, used to get to the near singular start pose for sg1.
 - Added analysis/staleness.py, which compares each column of the estimated J with the model J at the first and last update of every trial.
 - Planned the mj1, rb1 and sg1 batches (DECISIONS.md).
+- The sequence and robustness runners rest the arm with torque off between trials, and if a servo is over 40 C they wait with torque off until 36 C. Holding the start pose with torque on puts the arm's weight on the elbow, and it heated from 41 to 49 C while waiting during wj1.
+- Added analysis/singularity_map.py, which finds near singular poses from the calibrated model with the marker facing the camera. It replaced a first search that got the facing direction wrong, so the sg1 start pose changed.
+- Fixed analysis/model_batch.py counting only 1 update per trial (it looked for the wrong reason code).
 
 ## Dec 6
 - Added jacobian_online_estimator/calibrated_model.py and analysis/export_model.py. The calibrated model (camera to base, gripper to each marker, joint zero offsets) is saved as data/derived/model/20261206_cube1_pooled_model.yaml and as a URDF with the offsets put into the joint origins and fixed links for the camera and markers. The model J is 7 to 10 percent from the J measured at the main1 start and targets.

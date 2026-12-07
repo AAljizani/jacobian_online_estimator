@@ -140,6 +140,12 @@ class ControllerClient:
             raise RuntimeError(f'torque: {r.message}')
         return r.message
 
+    def torque_off(self):
+        r = self.call(SetBool, 'enable_torque', SetBool.Request(data=False))
+        if not r.success:
+            raise RuntimeError(f'torque: {r.message}')
+        return r.message
+
     def wait_done(self, since, timeout, show_error=False, guard=None):
         """
         Wait for the controller to finish what it started after state number since.

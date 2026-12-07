@@ -58,6 +58,7 @@ import yaml  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from jacobian_online_estimator.calibrated_model import CalibratedModel  # noqa: E402, I100
+from jacobian_online_estimator.estimators.gate import REASONS  # noqa: E402
 from replay_trial import read_csv  # noqa: E402
 from sequence_batch import legs_of, write_csv  # noqa: E402
 
@@ -83,7 +84,7 @@ def iqr(values):
 def analyse_trial(trial, row, model):
     h, steps = read_csv(os.path.join(trial, 'estimator_step.csv'))
     col = {n: i for i, n in enumerate(h)}
-    start = np.flatnonzero(steps[:, col['reason']] == 0)  # REASONS[0] is 'start'
+    start = np.flatnonzero(steps[:, col['reason']] == REASONS.index('start'))
     steps = steps[start[-1]:] if start.size else steps
     fired = steps[steps[:, col['fired']] == 1]
     eps = fired[:, col['eps']]

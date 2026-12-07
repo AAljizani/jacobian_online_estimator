@@ -184,6 +184,10 @@ def main():
     ap.add_argument('--operator', required=True)
     ap.add_argument('--cooldown-s', type=float, default=60.0)
     ap.add_argument('--max-start-temp', type=float, default=40.0)
+    ap.add_argument('--resume-temp', type=float, default=36.0,
+                    help='after a torque off cooldown, start again at this or less')
+    ap.add_argument('--hold-between', action='store_true',
+                    help='hold the start pose with torque on between trials (as before Dec 7)')
     ap.add_argument('--leg-limit-s', type=float, default=15.0)
     ap.add_argument('--hold-s', type=float, default=1.0)
     ap.add_argument('--trial-limit-s', type=float, default=60.0)
@@ -229,16 +233,19 @@ def main():
         for row in todo:
             print(f'\n{row["order"]}/{len(order)} {row["trial_id"]}  {row["targets"]}',
                   flush=True)
-            temp = cooldown(c, last_end, args.cooldown_s, args.max_start_temp)
+            temp, note = cooldown(c, last_end, args.cooldown_s, args.max_start_temp,
+                                  args.resume_temp, prep['start_deg'],
+                                  rest_off=not args.hold_between)
             print(f'    starting, hottest servo {temp:.0f} C', flush=True)
-            log = run_trial(c, row, prep, args, repo, prep_note)
+            log = run_trial(c, row, prep, args, repo,
+                            prep_note + (f' cooldown: {note}' if note else ''))
             last_end = time.time()
             print(f'    {log["outcome"]}, {log["legs_reached"]} legs reached', flush=True)
             if log['outcome'] == 'failed':
                 input('    trial failed (kept, not run again). Check the rig, then Enter ')
         print('\nbatch done')
     except KeyboardInterrupt:
-        print('\nCtrl-C, stopped. The arm is holding with torque on.')
+        print('\nCtrl-C, stopped. Torque stays as it was, check it before letting go of the arm.')
         sys.exit(1)
     except RuntimeError as err:
         print(f'\nbatch stopped: {err}')
