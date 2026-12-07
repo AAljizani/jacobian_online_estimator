@@ -110,8 +110,8 @@ def leg_path(trial, t0, t1, bin_s=0.1):
     Return the path ratio and the largest distance from the straight line (mm).
 
     The path is the gripper position in the camera frame between t0 and t1. The ratio is its
-    length over the straight distance. Positions are averaged in bin_s bins first, so the camera noise between frames doesn't
-    add to the length.
+    length over the straight distance. Positions are averaged in bin_s bins first, so the camera
+    noise between frames doesn't add to the length.
     """
     _, gp = read_csv(os.path.join(trial, 'gripper_pose.csv'))
     w = gp[(gp[:, 1] >= t0) & (gp[:, 1] <= t1)]

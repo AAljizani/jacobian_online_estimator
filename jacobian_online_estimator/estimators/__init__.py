@@ -22,12 +22,14 @@
 The two Jacobian estimators and the gate that decides when they update.
 
 Both estimators have the same interface: prediction_error(dq, dx) and update(dq, dx), which
-returns the new J (6x5). No ROS in here.
+returns the new J (6x5). ModelJacobian has the same interface but takes J from the calibrated
+model and never learns, for comparing against them. No ROS in here.
 """
 from .broyden import BroydenEstimator
 from .gate import GateResult, REASONS, UpdateGate
 from .initial import jacobian_from_moves
 from .kalman import as_covariance, KalmanJacobianEstimator, per_row
+from .model import ModelJacobian
 
 __all__ = ['BroydenEstimator', 'GateResult', 'REASONS', 'UpdateGate', 'jacobian_from_moves',
-           'as_covariance', 'KalmanJacobianEstimator', 'per_row']
+           'as_covariance', 'KalmanJacobianEstimator', 'per_row', 'ModelJacobian']

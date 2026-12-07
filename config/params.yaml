@@ -12,7 +12,10 @@
 
 jacobian_estimator_node:
   ros__parameters:
-    estimator: "broyden"        # "broyden" or "kalman"
+    estimator: "broyden"        # "broyden", "kalman", or "model" (J from the calibrated model, never learns)
+    model_file: ""              # empty means the installed config/calibrated_model.yaml (analysis/export_model.py --config)
+    urdf_file: ""               # empty means the installed urdf/so101_new_calib.urdf
+    model_hold_s: 0.3           # model only: how long the J0 that was sent stays before the model J takes over
     initial_jacobian_file: ""   # yaml with jacobian: [30 values, row by row], or send it on initial_jacobian
     gate_delta_rad: 0.0262      # 1.5 deg on the norm of measured dq. Decided 2026-12-05 from the backlash test and rest noise (DECISIONS.md)
     max_jump_m: 0.02            # provisional, pose change from the last good frame that counts as a jump

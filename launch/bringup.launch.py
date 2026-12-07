@@ -45,8 +45,8 @@ import yaml
 def nodes(context):
     params = LaunchConfiguration('params_file').perform(context)
     estimator = LaunchConfiguration('estimator').perform(context)
-    if estimator not in ('', 'broyden', 'kalman'):
-        raise ValueError(f"estimator has to be broyden or kalman, got '{estimator}'")
+    if estimator not in ('', 'broyden', 'kalman', 'model'):
+        raise ValueError(f"estimator has to be broyden, kalman or model, got '{estimator}'")
     # The override has to be written under the node's own name. A plain dict here would end up
     # under /** in a temporary file, and ROS lets the node's own section in params.yaml win over
     # /**, so the override was ignored (found on the arm 2026-12-05)

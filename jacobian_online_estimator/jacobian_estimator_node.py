@@ -22,6 +22,13 @@
 """
 Runs one Jacobian estimator (Broyden or Kalman) while the arm moves.
 
+A third kind, model, takes J from the calibrated model (calibrated_model.py, model_file) at the
+current joint angles and never learns, to test whether the model J alone is good enough
+(DECISIONS.md 2026-12-06). It starts like the others from initial_jacobian and publishes that J
+unchanged for model_hold_s, so the client sees the J0 it sent. After that it publishes the model
+J at the joint angles of every frame. Its prediction error uses the model J at the middle of
+the gated move.
+
 For every camera frame: match it with the joint angles at its capture time (estimators/sync),
 run it through the gate (estimators/gate), and when the gate lets it through, compute the
 prediction error with the current J and then update J.
@@ -59,6 +66,9 @@ or from the initial_jacobian topic. Until there is one the node ignores the fram
 warns. Two of these nodes can run side by side with different names (one Broyden, one Kalman)
 on the same data, but only one of them should feed the controller.
 """
+import os
+
+from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import PoseStamped
 import numpy as np
 from rcl_interfaces.msg import SetParametersResult
@@ -69,8 +79,9 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray
 import yaml
 
-from .estimators import (BroydenEstimator, KalmanJacobianEstimator, per_row, REASONS,
-                         UpdateGate)
+from .calibrated_model import CalibratedModel
+from .estimators import (BroydenEstimator, KalmanJacobianEstimator, ModelJacobian, per_row,
+                         REASONS, UpdateGate)
 from .estimators.sync import SampleSync
 from .pose_math import matrix_from_quat
 
@@ -81,6 +92,7 @@ STEP_FIELDS = (['stamp', 'fired', 'reason', 'dq_norm', 'eps', 'sigma_min', 'trac
                + [f'innov{i}' for i in range(1, 7)] + ['nis']
                + [f'var_r{r}c{c}' for r in range(1, 7) for c in range(1, 6)])
 NAN = float('nan')
+KINDS = ('broyden', 'kalman', 'model')
 
 
 def stamp_s(stamp):
@@ -119,11 +131,14 @@ class JacobianEstimatorNode(Node):
         d('kalman_p0', [1e-2] * 6)
         d('kalman_q', [1e-5] * 6)
         d('dx_noise_std', [7.6e-6, 1.30e-5, 7.14e-5, 1.456e-3, 1.217e-3, 2.25e-4])
+        d('model_file', '')
+        d('urdf_file', '')
+        d('model_hold_s', 0.3)
         p = self.get_parameter
 
         self.kind = p('estimator').value
-        if self.kind not in ('broyden', 'kalman'):
-            raise ValueError(f"estimator has to be 'broyden' or 'kalman', got {self.kind}")
+        if self.kind not in KINDS:
+            raise ValueError(f'estimator has to be one of {KINDS}, got {self.kind}')
         self.joint_names = list(p('joint_names').value)
         if len(self.joint_names) != 5:
             raise ValueError('joint_names needs the 5 arm joints (not the gripper)')
@@ -143,6 +158,11 @@ class JacobianEstimatorNode(Node):
                                max_jump_rad=optional(p('max_jump_rad').value))
         self.sync = SampleSync(max_joint_gap=p('max_joint_gap_s').value)
         self.est = None
+        self.model = None
+        self.model_hold_s = p('model_hold_s').value
+        self.model_free_at = 0.0
+        if self.kind == 'model':
+            self.load_model()
         self.add_on_set_parameters_callback(self.on_set_parameters)
 
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -171,17 +191,38 @@ class JacobianEstimatorNode(Node):
             if prm.name != 'estimator':
                 return SetParametersResult(successful=False,
                                            reason=f'{prm.name} only takes effect at startup')
-            if prm.value not in ('broyden', 'kalman'):
+            if prm.value not in KINDS:
                 return SetParametersResult(successful=False,
-                                           reason="estimator has to be 'broyden' or 'kalman'")
+                                           reason=f'estimator has to be one of {KINDS}')
+            if prm.value == 'model':
+                try:
+                    self.load_model()
+                except (OSError, ValueError, KeyError) as err:
+                    return SetParametersResult(successful=False,
+                                               reason=f'model not loaded: {err}')
         for prm in params:
             self.kind, self.est = prm.value, None
             self.get_logger().info(f'estimator set to {self.kind}, waiting for initial_jacobian')
         return SetParametersResult(successful=True)
 
+    def load_model(self):
+        """Load the calibrated model once (the installed config/calibrated_model.yaml if empty)."""
+        if self.model is not None:
+            return
+        share = get_package_share_directory('jacobian_online_estimator')
+        path = (self.get_parameter('model_file').value
+                or os.path.join(share, 'config', 'calibrated_model.yaml'))
+        urdf = (self.get_parameter('urdf_file').value
+                or os.path.join(share, 'urdf', 'so101_new_calib.urdf'))
+        self.model = CalibratedModel.load(path, urdf)
+        self.get_logger().info(f'calibrated model from {path}')
+
     def start(self, J0, where):
         if self.kind == 'broyden':
             self.est = BroydenEstimator(J0, alpha=self.alpha)
+        elif self.kind == 'model':
+            self.est = ModelJacobian(self.model, J0)
+            self.model_free_at = self.get_clock().now().nanoseconds * 1e-9 + self.model_hold_s
         else:
             self.est = KalmanJacobianEstimator(J0, P0=self.p0, Q=self.q, R=self.R)
         self.gate.reset()
@@ -230,7 +271,15 @@ class JacobianEstimatorNode(Node):
             else:
                 r = self.gate.step(s.q, s.p, s.R, s.ids, s.reproj_px, s.ambiguity)
             eps = NAN
-            if r.fired:
+            if self.kind == 'model':
+                if r.fired:
+                    eps = self.est.prediction_error(r.dq, r.dx, s.q)
+                    self.est.update(r.dq, r.dx, s.q)
+                if (s.q is not None
+                        and self.get_clock().now().nanoseconds * 1e-9 >= self.model_free_at):
+                    self.est.set_q(s.q)
+                    self.publish_jacobian()
+            elif r.fired:
                 eps = self.est.prediction_error(r.dq, r.dx)
                 self.est.update(r.dq, r.dx)
                 self.publish_jacobian()

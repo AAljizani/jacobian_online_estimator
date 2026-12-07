@@ -2,6 +2,12 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Dec 7
+- Added a third estimator kind called model (estimators/model.py). It gives J from the calibrated model at the joints of every frame and never learns, so it can run in a batch next to Broyden and Kalman. setup.py now installs the model file and the URDF so the running node can find them. Added analysis/model_batch.py for the mj1 batch.
+- Added the robustness tools: make_robustness_order.py and run_robustness.py run target change and disturbance trials, and analysis/robustness_batch.py measures recovery. Added goto_deg.py to move the arm through joint poses given in degrees, used to get to the near singular start pose for sg1.
+- Added analysis/staleness.py, which compares each column of the estimated J with the model J at the first and last update of every trial.
+- Planned the mj1, rb1 and sg1 batches (DECISIONS.md).
+
 ## Dec 6
 - Added jacobian_online_estimator/calibrated_model.py and analysis/export_model.py. The calibrated model (camera to base, gripper to each marker, joint zero offsets) is saved as data/derived/model/20261206_cube1_pooled_model.yaml and as a URDF with the offsets put into the joint origins and fixed links for the camera and markers. The model J is 7 to 10 percent from the J measured at the main1 start and targets.
 - Added analysis/sim_validation.py and analysis/mujoco_jacobians.py. The package J matches KDL and finite differences at 200 random poses, and MuJoCo once the URDF's rounded right angles are made exact. Both estimators run on the calibrated model in sim with the KDL J as the truth. The September sim (outside the repo) reproduces its two saved runs exactly.

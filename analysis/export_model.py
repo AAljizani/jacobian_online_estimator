@@ -28,7 +28,10 @@
 #   data/derived/model/<name>_calibrated.urdf  the URDF with the offsets folded into the joint
 #                                              origins, plus fixed camera and marker links
 #
-#   /usr/bin/python3 analysis/export_model.py [--solution S] [--prep P] [--name N]
+#   /usr/bin/python3 analysis/export_model.py [--solution S] [--prep P] [--name N] [--config]
+#
+# --config also copies the model yaml to config/calibrated_model.yaml, the file the estimator
+# node's model kind loads once the package is built (like config/gripper_board.yaml).
 #
 # Checks, all printed and saved in the yaml:
 # - the calibrated URDF read back gives the same gripper_link pose as the URDF with offsets,
@@ -40,6 +43,7 @@
 import argparse
 import hashlib
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -105,6 +109,8 @@ def main():
     ap.add_argument('--solution', default=SOLUTION, help='hand-eye solution yaml, repo relative')
     ap.add_argument('--prep', default=PREP, help='batch prep yaml with J0 and probe J')
     ap.add_argument('--name', default=None, help='output name, from the solution if not given')
+    ap.add_argument('--config', action='store_true',
+                    help='also copy the model yaml to config/calibrated_model.yaml')
     args = ap.parse_args()
     name = args.name or os.path.basename(args.solution).replace('_solution.yaml', '')
     model = CalibratedModel.from_solution(os.path.join(REPO, args.solution))
@@ -141,6 +147,10 @@ def main():
         print(f'  target {k}: model J vs probe J {t["model_vs_probe"]:.3f}, '
               f'J0 vs probe J {t["j0_vs_probe"]:.3f}')
     print(f'wrote {yaml_rel} and {urdf_rel}')
+    if args.config:
+        shutil.copyfile(os.path.join(REPO, yaml_rel),
+                        os.path.join(REPO, 'config', 'calibrated_model.yaml'))
+        print('copied it to config/calibrated_model.yaml, rebuild the package to use it')
 
 
 if __name__ == '__main__':

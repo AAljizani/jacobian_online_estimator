@@ -268,3 +268,87 @@ def test_node_logs_growing_wrist_roll_variance(ros, tmp_path):
     assert np.all(last[:, :4] < first[:, :4])  # the joints that moved got more certain
     node.destroy_node()
     feed.io.destroy_node()
+
+
+def model_node(tmp_path, hold_s):
+    from jacobian_online_estimator.calibrated_model import CalibratedModel
+    from jacobian_online_estimator.kinematics import DEFAULT_URDF, transform
+    from jacobian_online_estimator.pose_math import matrix_from_rotvec
+    X = transform(matrix_from_rotvec([1.2, -1.1, 1.3]), [0.02, 0.2, 0.58])
+    Y = {1: transform(matrix_from_rotvec([2.0, 0.3, -0.4]), [0.011, 0.003, -0.126])}
+    model = CalibratedModel(X, Y, np.radians([0, 0.4, -7.0, -1.2, 0]), L)
+    path = tmp_path / 'model.yaml'
+    model.save(str(path))
+    model = CalibratedModel.load(str(path))  # the node sees X and Y rounded the same way
+    params = [Parameter('estimator', value='model'), Parameter('rotation_length_m', value=L),
+              Parameter('model_file', value=str(path)),
+              Parameter('urdf_file', value=DEFAULT_URDF),
+              Parameter('model_hold_s', value=hold_s)]
+    return model, JacobianEstimatorNode(parameter_overrides=params)
+
+
+def feed_model(feed, model, seconds, rng):
+    q0 = np.radians([3.6, -92.0, 78.0, 33.0, 3.6])
+    q_from, q_to = q0, q0 + rng.uniform(-np.radians(4), np.radians(4), 5)
+    for k in range(int(seconds * 100)):
+        t = 100.0 + 0.01 * k
+        if k % 50 == 0 and k:
+            q_from, q_to = q_to, q0 + rng.uniform(-np.radians(4), np.radians(4), 5)
+        q = q_from + (k % 50) / 50 * (q_to - q_from)
+        if k % 2 == 0:
+            feed.joints(t, q)
+        T = model.marker_pose(q)
+        feed.frame(t, T[:3, 3], T[:3, :3])
+        feed.spin(n=3)
+    feed.joints(100.0 + seconds + 0.01, q)
+    feed.spin(0.5)
+    return q
+
+
+def test_model_kind_publishes_the_model_J(ros, tmp_path):
+    rng = np.random.default_rng(22)
+    model, node = model_node(tmp_path, 0.0)
+    feed = Feeder(node)
+    J0 = np.full((6, 5), 0.01)
+    feed.init.publish(Float64MultiArray(data=[float(v) for v in J0.reshape(-1)]))
+    feed.spin(0.3)
+    q = feed_model(feed, model, 4.0, rng)
+    assert rel_err(feed.J, model.jacobian(q)) < 1e-3  # last frame, a joint state behind
+    s = np.array(feed.steps)
+    fired = s[:, STEP_FIELDS.index('fired')] == 1
+    assert fired.sum() > 10
+    eps = s[fired, STEP_FIELDS.index('eps')]
+    dx = s[fired, STEP_FIELDS.index('dx1'):STEP_FIELDS.index('dx6') + 1]
+    # the model is the truth here, so only the curvature over a move is left
+    assert np.all(eps < 0.02 * np.linalg.norm(dx, axis=1))
+    assert np.all(np.isnan(s[:, STEP_FIELDS.index('nis')]))
+    assert np.all(np.isnan(s[:, STEP_FIELDS.index('trace_P')]))
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_model_kind_holds_the_J0_that_was_sent(ros, tmp_path):
+    rng = np.random.default_rng(23)
+    model, node = model_node(tmp_path, 100.0)
+    feed = Feeder(node)
+    J0 = np.full((6, 5), 0.01)
+    feed.init.publish(Float64MultiArray(data=[float(v) for v in J0.reshape(-1)]))
+    feed.spin(0.3)
+    feed_model(feed, model, 1.0, rng)
+    np.testing.assert_array_equal(feed.J, J0)
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_estimator_can_switch_to_model(ros, tmp_path):
+    from jacobian_online_estimator.kinematics import DEFAULT_URDF
+    model, node = model_node(tmp_path, 0.0)
+    node.destroy_node()
+    path = str(tmp_path / 'model.yaml')
+    node = JacobianEstimatorNode(parameter_overrides=[
+        Parameter('estimator', value='broyden'), Parameter('model_file', value=path),
+        Parameter('urdf_file', value=DEFAULT_URDF)])
+    assert node.set_parameters([Parameter('estimator', value='model')])[0].successful
+    assert node.kind == 'model' and node.model is not None
+    assert not node.set_parameters([Parameter('estimator', value='other')])[0].successful
+    node.destroy_node()

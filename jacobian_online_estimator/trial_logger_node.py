@@ -185,7 +185,8 @@ class TrialLoggerNode(Node):
                                                                  'observo_follower.json'),
             'intrinsics': p('intrinsics_file') or os.path.join(share, 'config',
                                                                'camera_intrinsics.yaml'),
-            'gripper_board': os.path.join(share, 'config', 'gripper_board.yaml')}
+            'gripper_board': os.path.join(share, 'config', 'gripper_board.yaml'),
+            'calibrated_model': os.path.join(share, 'config', 'calibrated_model.yaml')}
         self.nodes = list(p('record_params_from'))
         self.param_timeout = p('param_timeout_s')
         self.match_timeout = p('match_timeout_s')
