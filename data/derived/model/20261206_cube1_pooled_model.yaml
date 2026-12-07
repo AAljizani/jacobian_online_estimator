@@ -1,0 +1,47 @@
+# Calibrated model of the arm, made by analysis/export_model.py. Load it with
+# jacobian_online_estimator.calibrated_model.CalibratedModel.load(). X maps base_link to
+# the camera frame, Y maps each marker frame to gripper_link, 4x4 in m. Offsets are
+# added to the servo angles before the URDF. rotation_length_m is L in the J rows.
+joints: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll]
+rotation_length_m: 0.05
+offsets_rad: [0.0, 0.00665144977935039, -0.12237026984507843, -0.020310396505458014, 0.0]
+offsets_deg: [0.0, 0.3811, -7.0113, -1.1637, 0.0]
+X_camera_from_base:
+- [0.012652274, 0.999919073, -0.001329561, 0.016514069]
+- [-0.052932118, -0.000658038, -0.998597896, 0.195222218]
+- [-0.998517957, 0.012704911, 0.052919508, 0.5805704]
+- [0.0, 0.0, 0.0, 1.0]
+Y_gripper_link_to_marker:
+  1:
+  - [-0.124532284, 0.986965699, 0.101933405, 0.011303652]
+  - [0.991257951, 0.119241392, 0.056472686, 0.002556211]
+  - [0.043581924, 0.108074971, -0.993187, -0.126334903]
+  - [0.0, 0.0, 0.0, 1.0]
+  7:
+  - [-0.123411867, 0.987326568, -0.099778554, -0.003312947]
+  - [0.032301847, 0.104490685, 0.994001151, 0.031175378]
+  - [0.991829674, 0.119448507, -0.044787862, -0.102071758]
+  - [0.0, 0.0, 0.0, 1.0]
+  8:
+  - [0.119802639, 0.990431118, 0.068509323, 0.005045073]
+  - [-0.033090342, 0.072951535, -0.996786388, -0.028642982]
+  - [-0.992246117, 0.117150643, 0.041513491, -0.104695914]
+  - [0.0, 0.0, 0.0, 1.0]
+name: 20261206_cube1_pooled
+sources: {solution: data/derived/handeye/20261206_cube1_pooled_solution.yaml, solution_sha256: 56da135bd359960161a3ec14060e7909a6b6ba71821de056bd5c88863beb39a1,
+  urdf: urdf/so101_new_calib.urdf, urdf_sha256: 3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c}
+calibrated_urdf: data/derived/model/20261206_cube1_pooled_calibrated.urdf
+calibrated_urdf_sha256: 7c3cc1cebd0abda116915e70acd265ce521bec50f2e2978bc0f3a16dda377286
+checks:
+  urdf: {poses: 200, seed: 20261207, gripper_link_max_abs: 1.6209256159527285e-14, camera_to_marker_max_abs: 5.140184777818746e-09}
+  jacobian:
+    prep_file: data/raw/sequences/20261205_main1_prep.yaml
+    prep_sha256: d4e847463c776977360ad03afe78f30e91b4ec779ba37161b538aee537c8102d
+    model_vs_j0_at_start: 0.0758
+    targets:
+      A: {model_vs_probe: 0.0931, j0_vs_probe: 0.1232}
+      B: {model_vs_probe: 0.0878, j0_vs_probe: 0.0723}
+      C: {model_vs_probe: 0.0955, j0_vs_probe: 0.1403}
+      D: {model_vs_probe: 0.0915, j0_vs_probe: 0.0628}
+      E: {model_vs_probe: 0.0696, j0_vs_probe: 0.0766}
+      F: {model_vs_probe: 0.0857, j0_vs_probe: 0.0767}
