@@ -22,8 +22,9 @@ rosbag2_*/
 *.mp4
 *.mov
 
-# Raw files saved before the logger wrote the home folder as ~. They stay local and
-# analysis/redact_home.py writes clean copies to data/derived/redacted/.
+# Raw files saved before the logger wrote the home folder as ~ in the middle of a string
+# too (b5d6c77). They stay local and analysis/redact_home.py writes clean copies to
+# data/derived/redacted/.
 data/raw/batches/20261205_pilot1_seed1656228771_log.csv
 data/raw/backlash/20261205_backlash_rig1/metadata.yaml
 data/raw/trials/20261205_rest_torque_on_start/metadata.yaml
