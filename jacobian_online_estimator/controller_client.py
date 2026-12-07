@@ -174,6 +174,13 @@ class ControllerClient:
 
     def goto(self, deg, timeout=25.0):
         """Send a joint goal in degrees (5 arm joints) and wait. Raises unless it ends idle."""
+        # a new client's first goal can be lost if it goes out before the controller has
+        # connected to this publisher (seen on Dec 7: the controller never got it, timeout)
+        end = time.time() + 5.0
+        while self.goto_pub.get_subscription_count() == 0 and time.time() < end:
+            time.sleep(0.02)
+        if self.goto_pub.get_subscription_count() == 0:
+            raise RuntimeError('goto: the controller is not subscribed to goto_joints')
         since = len(self.states)
         self.goto_pub.publish(JointState(name=NAMES, position=[math.radians(v) for v in deg]))
         result = self.wait_done(since, timeout)
