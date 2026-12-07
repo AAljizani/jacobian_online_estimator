@@ -208,20 +208,27 @@ class MarkerSet:
     markers: dict of id to (size m, T_G_M 4x4), the pose of each marker in the set's frame G.
     The frame G is the frame of the first marker (ID 1 on the gripper), so a set with one
     marker gives the same pose as that marker alone.
+
+    max_marker_px: with two or more markers in view, a marker whose own corners are off by
+    more than this (RMS px) under the joint solution is dropped and the set is solved again
+    without it. A marker seen almost edge on has badly placed corners, and on the arm one such
+    marker pulled the joint solution 14 to 21 mm off (board check 2026-12-06). None never
+    drops a marker.
     """
 
-    def __init__(self, markers):
+    def __init__(self, markers, max_marker_px=None):
         if not markers:
             raise ValueError('a marker set needs at least one marker')
         self.markers = {int(i): (float(s), np.asarray(T, float)) for i, (s, T) in
                         markers.items()}
+        self.max_marker_px = max_marker_px
 
     @classmethod
     def single(cls, marker_id, size):
         return cls({marker_id: (size, np.eye(4))})
 
     @classmethod
-    def from_yaml(cls, path):
+    def from_yaml(cls, path, max_marker_px=None):
         """
         Read a set written by analysis/calibrate_gripper_board.py.
 
@@ -233,22 +240,44 @@ class MarkerSet:
         for i, m in d['markers'].items():
             R = cv2.Rodrigues(np.array(m['rotvec'], float))[0]
             markers[int(i)] = (m['size_m'], to_matrix(R, np.array(m['t'], float)))
-        return cls(markers)
+        return cls(markers, max_marker_px)
 
     def solve(self, corners, K, dist):
         """
         Pose of the set from {id: 4x2 image corners}. Uses every marker of the set in view.
 
-        Returns a pose dict with 'ids' (the markers used, sorted) or None if none is in view.
+        Returns a pose dict with 'ids' (the markers used, sorted), 'marker_px' (RMS error of
+        each used marker's own corners) and 'dropped' (markers in view left out, see
+        max_marker_px), or None if none is in view.
         """
         used = sorted(i for i in self.markers if i in corners)
-        if not used:
-            return None
-        pose = solve_rigid([(marker_corners_3d(self.markers[i][0]), self.markers[i][1],
-                             corners[i]) for i in used], K, dist)
-        if pose is not None:
-            pose['ids'] = used
-        return pose
+        dropped = []
+        while used:
+            pose = solve_rigid([(marker_corners_3d(self.markers[i][0]), self.markers[i][1],
+                                 corners[i]) for i in used], K, dist)
+            if pose is None:
+                return None
+            per = self.marker_errors(pose, used, corners, K, dist)
+            worst = max(used, key=lambda i: per[i])
+            if (self.max_marker_px is None or len(used) < 2
+                    or per[worst] <= self.max_marker_px):
+                pose.update({'ids': used, 'marker_px': per, 'dropped': sorted(dropped)})
+                return pose
+            used = [i for i in used if i != worst]
+            dropped.append(worst)
+        return None
+
+    def marker_errors(self, pose, ids, corners, K, dist):
+        """RMS reprojection error (px) of each marker's corners under a pose of the set."""
+        T_C_G = to_matrix(pose['R'], pose['t'])
+        out = {}
+        for i in ids:
+            size, T_G_M = self.markers[i]
+            T = T_C_G @ T_G_M
+            proj, _ = cv2.projectPoints(marker_corners_3d(size), cv2.Rodrigues(T[:3, :3])[0],
+                                        T[:3, 3], K, dist)
+            out[i] = float(np.sqrt(((proj.reshape(-1, 2) - corners[i]) ** 2).sum(1).mean()))
+        return out
 
 
 def pick_one_per_id(corners, ids):

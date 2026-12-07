@@ -25,7 +25,7 @@ import math
 import os
 
 from jacobian_online_estimator.joint_calibration import load_calibration
-from jacobian_online_estimator.joint_interface_node import clamp_goal
+from jacobian_online_estimator.joint_interface_node import clamp_goal, ramp_goal
 import pytest
 
 CALIB = os.path.join(os.path.dirname(__file__), '..', 'config', 'observo_follower.json')
@@ -83,3 +83,13 @@ def test_clamp_goal():
     assert clamp_goal(-0.5, 0.0, -1.0, 1.0, 0.2) == -0.2
     # past a limit: held at the limit, even if the lead would allow more
     assert clamp_goal(1.5, 0.95, -1.0, 1.0, 0.2) == 1.0
+
+
+def test_ramp_goal():
+    # a 1 deg step over 0.1 s, written every 20 ms, is five even steps that end on the target
+    step = math.radians(1.0)
+    goals = [ramp_goal(0.0, step, t, 0.1) for t in (0.02, 0.04, 0.06, 0.08, 0.10)]
+    assert goals == pytest.approx([step * k / 5 for k in range(1, 6)])
+    assert ramp_goal(0.0, step, 0.25, 0.1) == step  # late ticks stay on the target
+    assert ramp_goal(0.3, step, -0.01, 0.1) == 0.3  # a tick before the start stays put
+    assert ramp_goal(0.0, step, 0.0, 0.0) == step  # no smoothing jumps straight there

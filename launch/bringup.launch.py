@@ -58,12 +58,23 @@ def nodes(context):
                        f)
         f.close()
         override = [f.name]
+    # servo loads are off in params.yaml, the reach limit test turns them on with load_rate_hz:=5.
+    # smooth_time_s:=0 brings back the old jump to every goal, for the before and after test
+    joint_params = {k: float(v) for k in ('load_rate_hz', 'smooth_time_s')
+                    if (v := LaunchConfiguration(k).perform(context))}
+    joint_override = []
+    if joint_params:
+        f = tempfile.NamedTemporaryFile('w', prefix='observo_joint_', suffix='.yaml',
+                                        delete=False)
+        yaml.safe_dump({'joint_interface_node': {'ros__parameters': joint_params}}, f)
+        f.close()
+        joint_override = [f.name]
 
     def node(executable, extra=()):
         return Node(package='jacobian_online_estimator', executable=executable,
                     name=executable, parameters=[params, *extra], output='screen')
 
-    return [node('joint_interface_node'),
+    return [node('joint_interface_node', joint_override),
             node('aruco_pose_node'),
             node('jacobian_estimator_node', override),
             node('visual_servo_controller_node')]
@@ -77,5 +88,10 @@ def generate_launch_description():
                               description='parameter file for all nodes'),
         DeclareLaunchArgument('estimator', default_value='',
                               description='broyden or kalman, empty keeps the params file'),
+        DeclareLaunchArgument('smooth_time_s', default_value='',
+                              description='goal slide time in s, empty keeps the params file'),
+        DeclareLaunchArgument('load_rate_hz', default_value='',
+                              description='servo load reads per second, empty keeps the '
+                              'params file (off)'),
         OpaqueFunction(function=nodes),
     ])

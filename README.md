@@ -16,7 +16,7 @@ We don't know yet which one works better. That's what the project is trying to f
 
 ## Setup
 
-We use an SO-101 follower arm, which has 5 joints plus a gripper and uses 12V STS3215 servos. The camera is an Arducam OV9281 global shutter USB camera. It sits level and straight ahead of the arm. The gripper has ArUco markers on it (ID 1 on the front, ID 11 on the side), and there are fixed markers around the rig (IDs 2, 3 and 4) that the rig check uses to notice if something moved. We track the gripper's full pose (position and rotation), so the Jacobian we estimate is 6x5: 6 rows for the pose and 5 columns for the arm joints. The gripper joint is not part of it.
+We use an SO-101 follower arm, which has 5 joints plus a gripper and uses 12V STS3215 servos. The camera is an Arducam OV9281 global shutter USB camera. It sits level and straight ahead of the arm. The gripper has ArUco markers on it (ID 1 on the front, ID 7 and ID 8 on the right and left edges of ID 1's plate, and ID 11 on the right side of the wrist). ID 1, 7 and 8 are solved together as one rigid board, so the gripper stays measured when shoulder_pan turns about 85 degrees either way, and there are fixed markers around the rig (IDs 2, 3 and 4) that the rig check uses to notice if something moved. We track the gripper's full pose (position and rotation), so the Jacobian we estimate is 6x5: 6 rows for the pose and 5 columns for the arm joints. The gripper joint is not part of it.
 
 Software: Ubuntu 24.04, ROS 2 Jazzy, Python 3.12, OpenCV, numpy, scipy and colcon.
 
@@ -25,7 +25,7 @@ Software: Ubuntu 24.04, ROS 2 Jazzy, Python 3.12, OpenCV, numpy, scipy and colco
 Working on the real hardware:
 - joint_interface_node reads all 6 joints at 50 Hz and takes joint goals, with torque only turned on by a service call
 - the camera is calibrated (intrinsics from 65 ChArUco images) and the exposure is locked the same way every time
-- aruco_pose_node publishes the gripper pose at about 100 per second
+- aruco_pose_node publishes the gripper pose at about 100 per second, from the board of ID 1, 7 and 8
 
 Written and tested, but not run on the real arm yet:
 - the Broyden and Kalman estimators and the estimator node
@@ -69,6 +69,8 @@ test/                                # unit tests, node tests and the made up ar
 - joint_commands (sensor_msgs/JointState): joint goals, from the controller
 - gripper_pose (geometry_msgs/PoseStamped): gripper pose in the camera frame, stamped with the frame capture time
 - gripper_pose_quality (std_msgs/Float64MultiArray): for every frame, the stamp, reprojection error, pose ambiguity and the marker ids used
+- gripper_marker_corners (std_msgs/Float64MultiArray): the image corners of every gripper marker in view, so the board layout can be fitted again from any trial
+- marker_<id>/pose (geometry_msgs/PoseStamped): the pose of each marker on its own
 - jacobian (std_msgs/Float64MultiArray): the 6x5 estimate as 30 values row by row, latched
 - initial_jacobian (std_msgs/Float64MultiArray): a starting J for the estimator, sent by the controller after the test moves
 - estimator_step and controller_step (std_msgs/Float64MultiArray): one row per frame or per control tick for the logger. The column names are STEP_FIELDS in each node

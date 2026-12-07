@@ -35,7 +35,7 @@ setup(
             ['launch/bringup.launch.py', 'launch/joint_interface.launch.py']),
         ('share/' + package_name + '/config',
             ['config/params.yaml', 'config/observo_follower.json',
-             'config/camera_intrinsics.yaml']),
+             'config/camera_intrinsics.yaml', 'config/gripper_board.yaml']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

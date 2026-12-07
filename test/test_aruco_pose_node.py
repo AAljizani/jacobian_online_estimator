@@ -25,6 +25,7 @@ Runs aruco_pose_node with a fake camera that serves rendered frames.
 Checks what the node publishes: the gripper pose against the true pose, the stamp coming from
 the frame capture time, the quality message, and the camera events when a read fails.
 """
+import os
 import time
 
 import cv2
@@ -84,7 +85,7 @@ def ros(tmp_path):
     rclpy.shutdown()
 
 
-def run_node(monkeypatch, intrinsics, fail_at=None, seconds=1.5):
+def run_node(monkeypatch, intrinsics, fail_at=None, seconds=1.5, extra=()):
     cams = []
 
     def fake_open(index, fourcc='MJPG'):
@@ -94,10 +95,10 @@ def run_node(monkeypatch, intrinsics, fail_at=None, seconds=1.5):
 
     monkeypatch.setattr(node_mod, 'open_camera', fake_open)
     monkeypatch.setattr(node_mod, 'lock_exposure', lambda cap, dev: True)
-    params = [Parameter('intrinsics_file', value=intrinsics)]
+    params = [Parameter('intrinsics_file', value=intrinsics), *extra]
     node = node_mod.ArucoPoseNode(parameter_overrides=params)
     sub = rclpy.create_node('test_listener')
-    got = {'pose': [], 'quality': [], 'events': [], 'recv': []}
+    got = {'pose': [], 'quality': [], 'events': [], 'recv': [], 'corners': []}
 
     def on_pose(m):
         got['pose'].append(m)
@@ -108,6 +109,8 @@ def run_node(monkeypatch, intrinsics, fail_at=None, seconds=1.5):
                             lambda m: got['quality'].append(m), 100)
     sub.create_subscription(String, 'camera_events', lambda m: got['events'].append(m.data),
                             100)
+    sub.create_subscription(Float64MultiArray, 'gripper_marker_corners',
+                            lambda m: got['corners'].append(list(m.data)), 100)
     end = time.time() + seconds
     while time.time() < end:
         rclpy.spin_once(sub, timeout_sec=0.05)
@@ -135,6 +138,35 @@ def test_publishes_true_pose(monkeypatch, ros):
     qual = matched[-1]
     assert qual[1] < 0.5 and 0.0 <= qual[2] <= 1.0 and qual[3:] == [1.0]
     assert got['events'][:1] == ['started']
+
+
+def test_gripper_board_with_only_id1_in_view(monkeypatch, ros):
+    # the board file from the repo: with only ID 1 in view the pose is the ID 1 pose
+    board = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         'config', 'gripper_board.yaml')
+    extra = [Parameter('marker_ids', value=[1, 7, 8]),
+             Parameter('marker_sizes_m', value=[0.05, 0.03, 0.03]),
+             Parameter('use_gripper_board', value=True),
+             Parameter('gripper_board_file', value=board)]
+    got, _ = run_node(monkeypatch, ros, extra=extra)
+    m = got['pose'][-1]
+    p = np.array([m.pose.position.x, m.pose.position.y, m.pose.position.z])
+    assert np.linalg.norm(p - T_TRUE) < 0.002
+    assert list(got['quality'][-1].data)[3:] == [1.0]
+    # raw corners of the gripper markers in view: stamp, then id 1 and its 8 values
+    c = got['corners'][-1]
+    assert len(c) == 10 and c[1] == 1.0 and all(0 < v < 1280 for v in c[2:])
+
+
+def test_gripper_board_size_mismatch_is_refused(monkeypatch, ros):
+    board = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         'config', 'gripper_board.yaml')
+    extra = [Parameter('marker_ids', value=[1, 7, 8]),
+             Parameter('marker_sizes_m', value=[0.05, 0.025, 0.03]),
+             Parameter('use_gripper_board', value=True),
+             Parameter('gripper_board_file', value=board)]
+    with pytest.raises(ValueError):
+        run_node(monkeypatch, ros, extra=extra, seconds=0.1)
 
 
 def test_stamp_is_capture_time(monkeypatch, ros):

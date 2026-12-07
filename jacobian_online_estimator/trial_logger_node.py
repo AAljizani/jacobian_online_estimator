@@ -41,13 +41,18 @@ It writes a new folder <output_dir>/<trial_id>/ (and refuses if it already exist
   joint_commands.csv        the goals the controller sent (rad)
   gripper_pose.csv          gripper pose from the camera (m, quaternion x y z w)
   gripper_pose_quality.csv  reprojection error, ambiguity and marker ids for every frame
+  gripper_marker_corners.csv  image corners (px) of every gripper marker in view, one row per
+                            frame and marker, only when the pose node sends them
   servo_temperatures.csv    temperatures (C), about once a second
+  servo_loads.csv           servo loads (percent of max torque, signed), only when the joint
+                            interface has load_rate_hz over 0
   jacobian.csv              J (30 values row by row) every time the estimator publishes it
   events.jsonl              controller events, controller state changes and camera events,
                             one JSON object per line
   metadata.yaml             trial id, condition, seed, operator, notes, start and end time,
                             git commit and whether the code had changes not committed, sha256
-                            of the calibration and intrinsics files, every parameter of every
+                            of the calibration, intrinsics and installed gripper board files,
+                            every parameter of every
                             node that answered, topics it wasn't connected to every
                             publisher of when the trial started (should be empty),
                             software versions, first and last servo
@@ -179,7 +184,8 @@ class TrialLoggerNode(Node):
             'calibration': p('calibration_file') or os.path.join(share, 'config',
                                                                  'observo_follower.json'),
             'intrinsics': p('intrinsics_file') or os.path.join(share, 'config',
-                                                               'camera_intrinsics.yaml')}
+                                                               'camera_intrinsics.yaml'),
+            'gripper_board': os.path.join(share, 'config', 'gripper_board.yaml')}
         self.nodes = list(p('record_params_from'))
         self.param_timeout = p('param_timeout_s')
         self.match_timeout = p('match_timeout_s')
@@ -216,9 +222,11 @@ class TrialLoggerNode(Node):
             'jacobian', [self.now()] + list(m.data)), latched)
         sub(PoseStamped, 'gripper_pose', self.on_pose, 1000)
         sub(Float64MultiArray, 'gripper_pose_quality', self.on_quality, 1000)
+        sub(Float64MultiArray, 'gripper_marker_corners', self.on_corners, 1000)
         sub(JointState, 'joint_states', self.on_joints, 1000)
         sub(JointState, 'joint_commands', self.on_commands, 1000)
         sub(Float64MultiArray, 'servo_temperatures', self.on_temps, 100)
+        sub(Float64MultiArray, 'servo_loads', self.on_loads, 100)
         sub(String, 'controller_events', lambda m: self.event('controller', m.data), 1000)
         sub(String, 'controller_state', lambda m: self.event('controller_state', m.data),
             latched)
@@ -286,6 +294,17 @@ class TrialLoggerNode(Node):
             self.row('gripper_pose_quality', [d[0], self.now(), d[1], d[2],
                                               ' '.join(str(int(i)) for i in d[3:])])
 
+    def on_corners(self, m):
+        d = list(m.data)
+        if 'gripper_marker_corners' not in self.writers:
+            if self.finished:
+                return
+            self.table('gripper_marker_corners',
+                       ['stamp', 'recv', 'id'] + [f'{a}{k}' for k in range(4) for a in 'xy'])
+        recv = self.now()
+        for k in range(1, len(d) - 8, 9):
+            self.row('gripper_marker_corners', [d[0], recv] + d[k:k + 9])
+
     def on_joints(self, m):
         self.joint_names = list(m.name)
         self.row('joint_states', [self.stamp(m), self.now()] + list(m.position),
@@ -305,6 +324,17 @@ class TrialLoggerNode(Node):
             self.temps['first'] = values
         self.row('servo_temperatures', [self.now()] + list(m.data),
                  header=['recv'] + names)
+
+    def on_loads(self, m):
+        # the file only gets made once loads come in, so trials without them look the same
+        if self.finished:
+            return
+        if 'servo_loads' not in self.writers:
+            self.table('servo_loads', None)
+        names = self.joint_names or [f'servo{i + 1}' for i in range(len(m.data))]
+        if len(names) != len(m.data):
+            names = [f'servo{i + 1}' for i in range(len(m.data))]
+        self.row('servo_loads', [self.now()] + list(m.data), header=['recv'] + names)
 
     # metadata
 

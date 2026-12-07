@@ -108,6 +108,8 @@ def main():
     ap.add_argument('--operator', required=True)
     ap.add_argument('--captures-only', action='store_true')
     ap.add_argument('--compare', help='a prep yaml to compare the captures to')
+    ap.add_argument('--suffix', default='',
+                    help='added to the name for a repeat, 2 gives <batch>_end2')
     ap.add_argument('--out-dir', default=os.path.join(repo, 'data', 'raw', 'sequences'))
     ap.add_argument('--trials-dir', default=os.path.join(repo, 'data', 'raw', 'trials'))
     args = ap.parse_args()
@@ -115,7 +117,7 @@ def main():
         plan = yaml.safe_load(f)
     start = [float(v) for v in plan['start_deg']]
     kind = 'end' if args.captures_only else 'prep'
-    name = f'{datetime.now():%Y%m%d}_{plan["batch"]}_{kind}'
+    name = f'{datetime.now():%Y%m%d}_{plan["batch"]}_{kind}{args.suffix}'
     path = os.path.join(args.out_dir, f'{name}.yaml')
     if os.path.exists(path) or os.path.exists(os.path.join(args.trials_dir, name)):
         sys.exit(f'{name} already exists, it is never replaced')

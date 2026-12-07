@@ -154,3 +154,29 @@ def calibrate_set(views, ref_id, sizes, K, dist):
     return {'offsets': offs, 'rms_px': float(np.sqrt((r ** 2).sum(1).mean())),
             'per_view_px': per_view, 'initial': init, 'single_spread': spread,
             'views_used': len(used)}
+
+
+def set_from_handeye(Ys, sizes, ref_id=1):
+    """
+    Marker set from a hand-eye fit with one marker transform per marker.
+
+    Ys: {id: Y} with Y the pose of the marker in gripper_link (4x4), as analysis/cube_solve.py
+    gives them. sizes: {id: black square side m}. The set's frame is the frame of ref_id, so
+    each marker's pose in the set is T_ref_M = Y_ref^-1 Y_M, and ref_id itself is exactly the
+    identity. This is the other way to get the layout: from where the arm model says each
+    marker is, instead of from images with two markers in view.
+    """
+    Y_ref_inv = invert(np.asarray(Ys[ref_id], float))
+    markers = {}
+    for i, Y in Ys.items():
+        T = np.eye(4) if int(i) == ref_id else Y_ref_inv @ np.asarray(Y, float)
+        markers[int(i)] = (float(sizes[int(i)]), T)
+    return MarkerSet(markers)
+
+
+def set_to_dict(marker_set):
+    """Turn a set into the dict MarkerSet.from_yaml reads: {id: {size_m, rotvec, t}} of T_G_M."""
+    return {int(i): {'size_m': float(s),
+                     'rotvec': [round(float(v), 9) for v in rotvec_from_matrix(T[:3, :3])],
+                     't': [round(float(v), 9) for v in T[:3, 3]]}
+            for i, (s, T) in sorted(marker_set.markers.items())}

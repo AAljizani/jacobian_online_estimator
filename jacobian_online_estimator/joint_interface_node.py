@@ -34,11 +34,20 @@ Publishes:
   commanded angles (see DECISIONS.md, 2026-09-08).
 - servo_temperatures (std_msgs/Float64MultiArray): temperature of each servo
   in C, same order as joint_states.
+- servo_loads (std_msgs/Float64MultiArray): load of each servo in percent of
+  its maximum torque, signed by direction, same order as joint_states. Only
+  when load_rate_hz is over 0. Off by default, so trials read the bus the same
+  way as before it was added (the reach limit test turns it on).
 
 Subscribes:
 - joint_commands (sensor_msgs/JointState): goal positions in radians, matched
   by joint name. Joints not named keep their last goal. Ignored while torque
-  is off.
+  is off. With smooth_time_s over 0 the servos don't get the new goal in one
+  jump. The goal slides there in a straight line over smooth_time_s, written
+  every joint read (50 Hz), so a 1 deg step every 0.1 s becomes five 0.2 deg
+  steps. With acceleration and speed left at 0 in the servos, every goal is a
+  full speed start and a hard stop, and the 1 deg steps shook the arm at the
+  10 Hz command rate (reach1, 2026-12-06).
 
 Services:
 - enable_torque (std_srvs/SetBool): true sets every goal to where the joint is
@@ -56,6 +65,7 @@ Safety:
 import math
 import os
 import signal
+import time
 
 from ament_index_python.packages import get_package_share_directory
 from jacobian_online_estimator.feetech_bus import BusError
@@ -68,6 +78,13 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray
 from std_msgs.msg import MultiArrayDimension
 from std_srvs.srv import SetBool
+
+
+def ramp_goal(start, target, elapsed, duration):
+    """Point on the straight line from start to target, elapsed s into a duration s slide."""
+    if duration <= 0 or elapsed >= duration:
+        return target
+    return start + (target - start) * max(elapsed, 0.0) / duration
 
 
 def clamp_goal(target, present, lo, hi, max_lead):
@@ -85,6 +102,8 @@ class JointInterfaceNode(Node):
         self.declare_parameter('calibration_file', '')
         self.declare_parameter('publish_rate_hz', 50.0)
         self.declare_parameter('temperature_rate_hz', 1.0)
+        self.declare_parameter('load_rate_hz', 0.0)
+        self.declare_parameter('smooth_time_s', 0.0)
         self.declare_parameter('temp_warn_c', 50.0)
         self.declare_parameter('temp_stop_c', 60.0)
         self.declare_parameter('limit_margin_rad', math.radians(3.0))
@@ -105,6 +124,7 @@ class JointInterfaceNode(Node):
         self.temp_warn = p('temp_warn_c').value
         self.temp_stop = p('temp_stop_c').value
         self.max_failures = p('max_read_failures').value
+        self.smooth = float(p('smooth_time_s').value)
 
         self.bus = open_bus(p('port').value, p('baudrate').value)
         missing = [n for n in self.names if not self.bus.ping(self.joints[n].id)]
@@ -115,7 +135,9 @@ class JointInterfaceNode(Node):
             self._check_homing_offsets(calib_path)
 
         self.present = None  # last measured angles, {name: rad}
-        self.goal = {}  # current goal angles, {name: rad}
+        self.goal = {}  # goal angles last written to the servos, {name: rad}
+        self.target = {}  # where the goals are sliding to, {name: rad}
+        self.ramp_from, self.ramp_t0 = {}, None  # start of the current slide
         self.torque_on = False  # True only after this node turned torque on
         self.too_hot = False
         self.failures = 0
@@ -128,6 +150,10 @@ class JointInterfaceNode(Node):
         self.create_service(SetBool, 'enable_torque', self.on_enable_torque)
         self.create_timer(1.0 / p('publish_rate_hz').value, self.read_joints)
         self.create_timer(1.0 / p('temperature_rate_hz').value, self.read_temperatures)
+        self.load_pub = None
+        if p('load_rate_hz').value > 0:
+            self.load_pub = self.create_publisher(Float64MultiArray, 'servo_loads', 10)
+            self.create_timer(1.0 / p('load_rate_hz').value, self.read_loads)
 
         self.get_logger().info(
             f'connected to {len(self.ids)} servos on {p("port").value}, '
@@ -164,6 +190,36 @@ class JointInterfaceNode(Node):
         msg.name = self.names
         msg.position = [self.present[n] for n in self.names]
         self.state_pub.publish(msg)
+        if self.torque_on and self.ramp_t0 is not None:
+            self.advance_goals()
+
+    def advance_goals(self):
+        elapsed = time.monotonic() - self.ramp_t0
+        done = elapsed >= self.smooth
+        for n, tgt in self.target.items():
+            lo, hi = self.limits[n]
+            g = ramp_goal(self.ramp_from[n], tgt, elapsed, self.smooth)
+            self.goal[n] = clamp_goal(g, self.present[n], lo, hi, self.max_lead)
+            done = done and self.goal[n] == tgt
+        try:
+            self.write_goals()
+        except BusError as e:
+            self.get_logger().warn(f'goal write failed: {e}', throttle_duration_sec=1.0)
+        if done:  # held back by the lead limit keeps it going, so the goal follows the joint
+            self.ramp_t0 = None
+
+    def read_loads(self):
+        # Present_Load is in 0.1 percent of the maximum torque, with the sign for direction
+        try:
+            loads = self.bus.sync_read('Present_Load', self.ids)
+        except BusError as e:
+            self.get_logger().warn(f'load read failed: {e}', throttle_duration_sec=5.0)
+            return
+        values = [loads[i] / 10.0 for i in self.ids]
+        msg = Float64MultiArray()
+        msg.layout.dim = [MultiArrayDimension(label='joint', size=len(values), stride=len(values))]
+        msg.data = values
+        self.load_pub.publish(msg)
 
     def read_temperatures(self):
         try:
@@ -203,8 +259,14 @@ class JointInterfaceNode(Node):
             if not math.isfinite(target):
                 continue
             lo, hi = self.limits[name]
-            self.goal[name] = clamp_goal(target, self.present[name], lo, hi, self.max_lead)
-        self.write_goals()
+            if self.smooth > 0:
+                self.target[name] = min(max(target, lo), hi)
+            else:
+                self.goal[name] = clamp_goal(target, self.present[name], lo, hi, self.max_lead)
+        if self.smooth > 0:
+            self.ramp_from, self.ramp_t0 = dict(self.goal), time.monotonic()
+        else:
+            self.write_goals()
 
     def write_goals(self):
         values = {self.joints[n].id: self.joints[n].rad_to_raw(self.goal[n]) for n in self.names}
@@ -230,6 +292,7 @@ class JointInterfaceNode(Node):
             # goal = where the arm is right now, then torque on, so nothing jumps
             raw = self.bus.sync_read('Present_Position', self.ids)
             self.goal = {n: self.joints[n].raw_to_rad(raw[self.joints[n].id]) for n in self.names}
+            self.target, self.ramp_t0 = dict(self.goal), None
             self.bus.sync_write('Goal_Position', {i: raw[i] for i in self.ids})
             self.bus.sync_write('Torque_Enable', {i: 1 for i in self.ids})
             self.torque_on = True

@@ -25,8 +25,10 @@ Reads the fixed camera, finds the ArUco markers, and publishes their poses.
 Publishes, all in the camera frame (frame_id camera_optical, x right, y down, z forward in the
 rotated image):
   gripper_pose           geometry_msgs/PoseStamped  pose of the gripper, in the frame of the
-                         gripper marker (ID 1). With a gripper board file it is solved from
-                         every gripper marker in view (ID 1 and ID 11), otherwise from ID 1
+                         gripper marker (ID 1). With the gripper board on it is solved from
+                         every glued gripper marker in view (ID 1 and the side markers ID 7
+                         and ID 8) as one rigid piece, otherwise from ID 1 alone. With only
+                         ID 1 in view both ways give the same pose
   gripper_pose_quality   std_msgs/Float64MultiArray, sent for every frame: [frame stamp s,
                          reprojection error px, ambiguity 0 to 1, then the ids of the markers
                          used]. When the gripper wasn't found it is [stamp, NaN, NaN]. The
@@ -34,6 +36,10 @@ rotated image):
                          matched. Ambiguity close to 1 means the rotation could have flipped.
                          The ids show when the pose switched from one marker to another, so
                          the estimator can skip that step
+  gripper_marker_corners std_msgs/Float64MultiArray, every frame with a gripper marker:
+                         [frame stamp s, then for each gripper marker in view its id and its
+                         4 image corners x0 y0 x1 y1 x2 y2 x3 y3 in px (rotated image)]. Raw
+                         detections, so the board layout can be fitted again from any trial
   marker_<id>/pose       geometry_msgs/PoseStamped  every marker in marker_ids
   camera_events          std_msgs/String            "started", "relocked" and "stalled"
                          events, so a trial can be flagged when the camera was reset
@@ -78,8 +84,13 @@ class ArucoPoseNode(Node):
         self.declare_parameter('marker_sizes_m', [0.050, 0.025, 0.025, 0.040, 0.040, 0.040])
         self.declare_parameter('gripper_marker_id', 1)
         # pose of each gripper marker in the frame of ID 1, from
-        # analysis/calibrate_gripper_board.py. Empty means ID 1 alone
+        # analysis/calibrate_gripper_board.py. Off means ID 1 alone. An empty file name means
+        # the installed config/gripper_board.yaml
+        self.declare_parameter('use_gripper_board', False)
         self.declare_parameter('gripper_board_file', '')
+        # with two or more gripper markers in view, drop one whose corners are off by more
+        # than this (RMS px) and solve again (MarkerSet). 0 never drops one
+        self.declare_parameter('board_max_marker_px', 0.0)
         p = self.get_parameter
 
         path = p('intrinsics_file').value or os.path.join(
@@ -93,9 +104,14 @@ class ArucoPoseNode(Node):
         if self.gripper_id not in ids:
             raise ValueError(f'gripper_marker_id {self.gripper_id} is not in marker_ids')
         self.estimator = MarkerPoseEstimator(K, dist, dict(zip(ids, sizes)))
-        board = p('gripper_board_file').value
+        board = ''
+        if p('use_gripper_board').value:
+            board = p('gripper_board_file').value or os.path.join(
+                get_package_share_directory('jacobian_online_estimator'), 'config',
+                'gripper_board.yaml')
         if board:
-            self.gripper_set = MarkerSet.from_yaml(board)
+            self.gripper_set = MarkerSet.from_yaml(
+                board, float(p('board_max_marker_px').value) or None)
             for i, (size, _) in self.gripper_set.markers.items():
                 if i not in self.estimator.sizes or abs(self.estimator.sizes[i] - size) > 1e-6:
                     raise ValueError(f'marker {i} in {board} is {size} m, marker_sizes_m says '
@@ -111,6 +127,8 @@ class ArucoPoseNode(Node):
 
         self.gripper_pub = self.create_publisher(PoseStamped, 'gripper_pose', 10)
         self.quality_pub = self.create_publisher(Float64MultiArray, 'gripper_pose_quality', 10)
+        self.corners_pub = self.create_publisher(Float64MultiArray, 'gripper_marker_corners',
+                                                 10)
         self.marker_pubs = {i: self.create_publisher(PoseStamped, f'marker_{i}/pose', 10)
                             for i in ids}
         self.event_pub = self.create_publisher(String, 'camera_events', 10)
@@ -181,6 +199,12 @@ class ArucoPoseNode(Node):
         for i, pose in poses.items():
             self.marker_pubs[i].publish(self.pose_msg(pose, stamp))
         stamp_s = stamp.sec + 1e-9 * stamp.nanosec
+        seen = [i for i in sorted(self.gripper_set.markers) if i in poses]
+        if seen:
+            data = [stamp_s]
+            for i in seen:
+                data += [float(i)] + [float(v) for v in np.asarray(poses[i]['corners']).ravel()]
+            self.corners_pub.publish(Float64MultiArray(data=data))
         if gripper is not None:
             self.gripper_pub.publish(self.pose_msg(gripper, stamp))
             self.quality_pub.publish(Float64MultiArray(

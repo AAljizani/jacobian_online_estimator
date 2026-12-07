@@ -35,6 +35,10 @@ joint_interface_node:
     calibration_file: ""        # empty means the installed config/observo_follower.json
     publish_rate_hz: 50.0
     temperature_rate_hz: 1.0
+    load_rate_hz: 0.0           # servo_loads off. The reach limit test turns it on at launch
+    # goals slide to each new command over this time instead of jumping (2026-12-06). Same as
+    # the 0.1 s control period, so a 1 deg step becomes five 0.2 deg steps at 50 Hz. 0 jumps
+    smooth_time_s: 0.1
     temp_warn_c: 50.0
     temp_stop_c: 60.0
     limit_margin_rad: 0.0524    # 3 deg inside the calibrated range, same as the PS5 teleop
@@ -47,9 +51,20 @@ aruco_pose_node:
     device: 0
     intrinsics_file: ""         # empty means the installed config/camera_intrinsics.yaml
     rotate_180: true            # camera is mounted upside down, intrinsics are for rotated images
-    marker_ids: [1, 11, 12, 2, 3, 4]
-    marker_sizes_m: [0.050, 0.025, 0.025, 0.040, 0.040, 0.040]  # black square, measured
+    # 7 and 8 sit at 90 deg on the right and left edges of ID 1's plate (2026-12-06). They only
+    # face the camera when shoulder_pan turns far. ID 11 is on wrist_link, not the gripper
+    marker_ids: [1, 7, 8, 11, 12, 2, 3, 4]
+    marker_sizes_m: [0.050, 0.030, 0.030, 0.025, 0.025, 0.040, 0.040, 0.040]  # black square, measured
     gripper_marker_id: 1
+    # gripper pose from ID 1, 7 and 8 solved together as one rigid piece, in ID 1's frame.
+    # Layout in config/gripper_board.yaml (analysis/calibrate_gripper_board.py, from the pooled
+    # hand-eye fit). false goes back to ID 1 alone
+    use_gripper_board: true
+    gripper_board_file: ""      # empty means the installed config/gripper_board.yaml
+    # with two or more gripper markers in view, a marker whose own corners are off by more than
+    # this under the joint solve is dropped and the rest solved again. Provisional: a nearly
+    # edge on ID 1 gave 5 to 6 px in the 2026-12-06 board check, good views under 2 px
+    board_max_marker_px: 3.0
 
 visual_servo_controller_node:
   ros__parameters:

@@ -1,0 +1,29 @@
+# gripper board, made by analysis/calibrate_gripper_board.py. Pose of each marker in the frame of marker 1: rotvec (rad) and t (m). size_m is the black square side
+method: image corners (board_calibration.calibrate_set)
+source: [data/raw/trials/20261206_board_layout1/gripper_marker_corners.csv]
+source_sha256: [46ff76c5ceb644934bb1bb123e83518d69a1416f76fdd81a36a443fdf906bf2a]
+views: 32
+views_used: 32
+rms_px: 0.1682
+view_px_median: 0.1601
+view_px_max: 0.2408
+max_move_px: 0.5
+min_frames: 30
+min_side_ratio: 0.3
+against_handeye_layout:
+  7: [0.499, 0.523]
+  8: [1.133, 0.458]
+frame: marker 1
+markers:
+  1:
+    size_m: 0.05
+    rotvec: [0.0, 0.0, 0.0]
+    t: [0.0, 0.0, 0.0]
+  7:
+    size_m: 0.03
+    rotvec: [-0.02133254, 1.486565296, 0.009516036]
+    t: [0.03098342, -0.00876275, -0.023766317]
+  8:
+    size_m: 0.03
+    rotvec: [0.035036228, -1.660488598, 0.037107738]
+    t: [-0.028895475, -0.00860639, -0.024193021]

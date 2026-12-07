@@ -191,3 +191,25 @@ def test_hide_home_inside_command_line_arguments():
     assert out['path'] == '~'
     assert out['other'] == f'{home}2/not_home'
     assert out['n'] == 3
+
+
+def test_logger_records_gripper_corners(ros, tmp_path):
+    io = rclpy.create_node('corner_tester')
+    pub = io.create_publisher(Float64MultiArray, 'gripper_marker_corners', 10)
+    log = make_logger(tmp_path, 'test_corners')
+    log.start()
+    ex = spin_in_thread([log, io])
+    time.sleep(0.5)
+    c1 = [float(v) for v in range(8)]
+    c7 = [float(v) for v in range(10, 18)]
+    pub.publish(Float64MultiArray(data=[12.5, 1.0] + c1 + [7.0] + c7))
+    time.sleep(0.5)
+    ex.shutdown()
+    log.finish()
+    for n in (log, io):
+        n.destroy_node()
+    header, rows = read_csv(tmp_path / 'test_corners' / 'gripper_marker_corners.csv')
+    assert header == ['stamp', 'recv', 'id', 'x0', 'y0', 'x1', 'y1', 'x2', 'y2', 'x3', 'y3']
+    assert len(rows) == 2
+    assert [float(rows[0][2])] + [float(v) for v in rows[0][3:]] == [1.0] + c1
+    assert float(rows[1][2]) == 7.0 and float(rows[1][0]) == 12.5

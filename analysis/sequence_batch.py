@@ -37,7 +37,8 @@
 #   the reached state), updates fired, how far each J column moved during the leg (relative to
 #   its J0 norm), and the J error against the probe J of that target at the end of the leg
 #   (Frobenius, relative to the probe J).
-# - flags for the exclusion rules: a gap over 0.5 s in the gripper pose quality (camera drop),
+# - flags for the exclusion rules: a gap over 0.5 s in the gripper pose quality camera stamps
+#   from the first leg on (camera drop),
 #   a controller_stall over 0.5 s, the wrong estimator kind in the metadata. A flag is only a
 #   flag: a trial is left out only if it is listed in --exclusions (trial_id,reason), which is
 #   decided with Abdullah.
@@ -167,7 +168,10 @@ def analyse_trial(trial, row, prep):
             lr['j_err_probe'] = round(float(np.linalg.norm(Jb - P) / np.linalg.norm(P)), 4)
         leg_rows.append(lr)
     kind = d['params'].get('estimator')
-    gaps = np.diff(gq[:, 1]) if len(gq) > 1 else np.array([0.0])
+    # camera stamps from the first leg on. Receive times aren't used, because the first
+    # frames after the logger subscribes come in late as a burst (main1, 2026-12-05).
+    seen = gq[gq[:, 1] >= legs[0][0], 0] if legs else gq[:, 0]
+    gaps = np.diff(seen) if len(seen) > 1 else np.array([0.0])
     flags = []
     if gaps.max() > 0.5:
         flags.append(f'camera gap {gaps.max():.2f} s')
