@@ -1,0 +1,218 @@
+# cube capture pose plan, made by scripts/plan_cube_poses.py. Angles in deg, joints in the order shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll
+name: cube1
+made: '2026-12-06T19:08:02'
+seed: 414797397
+solution_file: data/derived/handeye/20261206_he1_solution.yaml
+he1_plan_file: data/handeye/20261206_he1_plan.yaml
+start_deg: [3.21, -91.65, 78.24, 34.02, 3.21]
+settings:
+  seed: null
+  n_fit: 36
+  n_overlap: 3
+  n_test_side: 2
+  candidates: 4000
+  pan_range: 90.0
+  range: [25, 25, 25, 30]
+  side_offset: 0.03
+  side_back: 0.015
+  max_tilt: 45.0
+  overlap_tilt: 55.0
+  margin_px: 60.0
+  min_tip_z: 0.05
+  max_reach: 0.33
+  rotation_length: 0.05
+face_guess:
+  id1:
+  - [-0.121791991, 0.987969078, 0.09530903, 0.011612845]
+  - [0.991358118, 0.116367421, 0.060561579, 0.003438003]
+  - [0.048742102, 0.101861296, -0.993603786, -0.12442122]
+  - [0.0, 0.0, 0.0, 1.0]
+  plus:
+  - [-0.09530903000000002, 0.987969078, -0.12179199099999999, 0.00652944982]
+  - [-0.060561578999999886, 0.116367421, 0.991358118, 0.032270322855]
+  - [0.993603786, 0.101861296, 0.04874210199999989, -0.10805490015]
+  - [0.0, 0.0, 0.0, 1.0]
+  minus:
+  - [0.09530902999999999, 0.987969078, 0.12179199100000002, 0.01383696928]
+  - [0.06056157900000011, 0.116367421, -0.991358118, -0.027211164224999997]
+  - [-0.993603786, 0.101861296, -0.04874210200000011, -0.11097942627]
+  - [0.0, 0.0, 0.0, 1.0]
+left_out: {limits: 1642, table: 183, reach: 0, nothing seen: 197}
+kept_candidates: 1978
+poses:
+- n: 1
+  role: he1_test
+  goal_deg: [10.02, -86.32, 71.06, 29.37, 8.42]
+  expected_faces_tilt_deg: {id1: 9.8}
+- n: 2
+  role: he1_test
+  goal_deg: [7.96, -87.88, 82.13, 28.06, -6.43]
+  expected_faces_tilt_deg: {id1: 13.1}
+- n: 3
+  role: he1_test
+  goal_deg: [-6.69, -86.91, 90.12, 17.27, -4.69]
+  expected_faces_tilt_deg: {id1: 22.1}
+- n: 4
+  role: he1_test
+  goal_deg: [-5.84, -72.06, 71.15, 30.64, 1.91]
+  expected_faces_tilt_deg: {id1: 27.1}
+- n: 5
+  role: fit
+  goal_deg: [-28.53, -88.49, 91.3, 14.49, 2.4]
+  expected_faces_tilt_deg: {id1: 54.4, minus: 40.4}
+- n: 6
+  role: fit
+  goal_deg: [-11.49, -97.06, 80.8, 9.58, 30.09]
+  expected_faces_tilt_deg: {id1: 42.3}
+- n: 7
+  role: fit
+  goal_deg: [-17.09, -66.66, 67.12, 23.67, 30.51]
+  expected_faces_tilt_deg: {id1: 43.1}
+- n: 8
+  role: fit
+  goal_deg: [-23.58, -98.16, 86.91, 45.12, 12.51]
+  expected_faces_tilt_deg: {id1: 54.1, minus: 43.0}
+- n: 9
+  role: fit
+  goal_deg: [-14.78, -99.79, 87.69, 50.5, 17.3]
+  expected_faces_tilt_deg: {id1: 49.5, minus: 52.2}
+- n: 10
+  role: test
+  goal_deg: [-43.2, -71.18, 62.56, 18.31, -5.7]
+  expected_faces_tilt_deg: {minus: 20.9}
+- n: 11
+  role: fit
+  goal_deg: [-25.34, -77.67, 62.21, 15.49, -25.23]
+  expected_faces_tilt_deg: {id1: 53.6, minus: 42.5}
+- n: 12
+  role: fit
+  goal_deg: [-18.3, -73.6, 59.61, 18.54, -24.93]
+  expected_faces_tilt_deg: {id1: 42.7, minus: 54.3}
+- n: 13
+  role: fit
+  goal_deg: [-21.83, -99.86, 60.87, 57.18, -22.25]
+  expected_faces_tilt_deg: {id1: 36.3}
+- n: 14
+  role: fit
+  goal_deg: [-70.38, -69.41, 81.69, 37.63, -22.42]
+  expected_faces_tilt_deg: {minus: 28.2}
+- n: 15
+  role: fit
+  goal_deg: [-85.93, -74.17, 56.79, 20.24, -25.58]
+  expected_faces_tilt_deg: {minus: 28.7}
+- n: 16
+  role: fit
+  goal_deg: [-75.06, -100.11, 68.49, 10.82, -22.94]
+  expected_faces_tilt_deg: {minus: 16.6}
+- n: 17
+  role: test
+  goal_deg: [-87.09, -95.38, 55.65, 48.54, 7.53]
+  expected_faces_tilt_deg: {minus: 29.1}
+- n: 18
+  role: fit
+  goal_deg: [-86.81, -102.28, 57.74, 51.58, 24.11]
+  expected_faces_tilt_deg: {minus: 41.6}
+- n: 19
+  role: fit
+  goal_deg: [-83.95, -70.37, 75.91, 53.41, 26.18]
+  expected_faces_tilt_deg: {minus: 42.2}
+- n: 20
+  role: fit
+  goal_deg: [-73.68, -68.59, 64.12, 55.58, 32.1]
+  expected_faces_tilt_deg: {minus: 40.0}
+- n: 21
+  role: fit
+  goal_deg: [-86.1, -99.66, 65.47, 13.23, 24.21]
+  expected_faces_tilt_deg: {minus: 41.8}
+- n: 22
+  role: fit
+  goal_deg: [-73.51, -101.55, 71.92, 10.02, 26.51]
+  expected_faces_tilt_deg: {minus: 44.5}
+- n: 23
+  role: fit
+  goal_deg: [-80.16, -67.54, 56.74, 11.14, 26.9]
+  expected_faces_tilt_deg: {minus: 45.0}
+- n: 24
+  role: fit
+  goal_deg: [-79.88, -67.29, 93.83, 11.92, 23.63]
+  expected_faces_tilt_deg: {minus: 34.6}
+- n: 25
+  role: fit
+  goal_deg: [-89.69, -100.84, 77.11, 50.76, -26.33]
+  expected_faces_tilt_deg: {minus: 30.0}
+- n: 26
+  role: fit
+  goal_deg: [27.58, -71.52, 55.26, 44.89, -26.71]
+  expected_faces_tilt_deg: {id1: 42.7, plus: 53.6}
+- n: 27
+  role: fit
+  goal_deg: [36.14, -92.1, 58.68, 37.8, -17.19]
+  expected_faces_tilt_deg: {id1: 53.6, plus: 54.4}
+- n: 28
+  role: fit
+  goal_deg: [37.85, -81.38, 66.53, 46.85, -5.83]
+  expected_faces_tilt_deg: {id1: 54.9, plus: 41.7}
+- n: 29
+  role: fit
+  goal_deg: [34.48, -91.07, 81.75, 25.07, -19.24]
+  expected_faces_tilt_deg: {id1: 50.3, plus: 47.0}
+- n: 30
+  role: test
+  goal_deg: [50.01, -70.54, 75.97, 17.5, -17.56]
+  expected_faces_tilt_deg: {plus: 22.6}
+- n: 31
+  role: test
+  goal_deg: [65.42, -81.59, 62.21, 34.19, 0.08]
+  expected_faces_tilt_deg: {plus: 8.1}
+- n: 32
+  role: fit
+  goal_deg: [87.0, -75.51, 81.73, 53.09, 18.92]
+  expected_faces_tilt_deg: {plus: 26.2}
+- n: 33
+  role: fit
+  goal_deg: [86.85, -71.08, 75.46, 44.62, 32.69]
+  expected_faces_tilt_deg: {plus: 37.5}
+- n: 34
+  role: fit
+  goal_deg: [86.6, -74.02, 64.81, 58.47, 32.96]
+  expected_faces_tilt_deg: {plus: 35.7}
+- n: 35
+  role: fit
+  goal_deg: [57.61, -99.78, 56.05, 19.05, 32.42]
+  expected_faces_tilt_deg: {plus: 13.8}
+- n: 36
+  role: fit
+  goal_deg: [64.83, -102.12, 67.27, 9.31, 33.04]
+  expected_faces_tilt_deg: {plus: 18.0}
+- n: 37
+  role: fit
+  goal_deg: [86.52, -82.73, 56.45, 13.35, 28.63]
+  expected_faces_tilt_deg: {plus: 29.7}
+- n: 38
+  role: fit
+  goal_deg: [88.0, -95.4, 91.83, 52.17, -20.12]
+  expected_faces_tilt_deg: {plus: 23.8}
+- n: 39
+  role: fit
+  goal_deg: [87.27, -97.18, 59.59, 38.93, -25.37]
+  expected_faces_tilt_deg: {plus: 32.3}
+- n: 40
+  role: fit
+  goal_deg: [60.64, -95.04, 65.13, 15.16, -25.94]
+  expected_faces_tilt_deg: {plus: 44.1}
+- n: 41
+  role: fit
+  goal_deg: [72.55, -66.93, 59.34, 13.83, -25.85]
+  expected_faces_tilt_deg: {plus: 31.2}
+- n: 42
+  role: fit
+  goal_deg: [89.56, -68.4, 84.67, 13.52, -20.51]
+  expected_faces_tilt_deg: {plus: 27.3}
+- n: 43
+  role: fit
+  goal_deg: [30.24, -69.06, 61.26, 14.51, 21.71]
+  expected_faces_tilt_deg: {id1: 44.9, plus: 50.6}
+- n: 44
+  role: fit
+  goal_deg: [28.64, -99.88, 55.67, 42.83, 22.77]
+  expected_faces_tilt_deg: {id1: 42.5, plus: 53.6}

@@ -1,0 +1,24 @@
+{"recv": 1796508256.9745083, "source": "controller_state", "text": "reached: error 4.8 mm, 2.4 deg"}
+{"recv": 1796508257.5919313, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796508257.5920868, "source": "controller", "t": 1796508257.5917664, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796508258.9344692, "source": "controller", "t": 1796508258.9342723, "event": "goto_settled", "error_deg": [0.31208791208791153, -0.08791208791209139, 2.615384615384617, 1.1978021978021942, 0.31208791208791153]}
+{"recv": 1796508258.9347134, "source": "controller_state", "text": "idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2 deg"}
+{"recv": 1796508258.9348373, "source": "controller", "t": 1796508258.934639, "event": "state", "state": "idle", "reason": "joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2 deg"}
+{"recv": 1796508258.9375792, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796508258.9377196, "source": "controller", "t": 1796508258.9374886, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796508260.7346234, "source": "controller", "t": 1796508260.7344472, "event": "goto_settled", "error_deg": [0.2461538461538462, -0.1318681318681371, 2.692307692307697, 0.9560439560439558, 0.2901098901098903]}
+{"recv": 1796508260.7350142, "source": "controller_state", "text": "idle: joints stopped short of the goal: elbow_flex +2.7 deg"}
+{"recv": 1796508260.7352457, "source": "controller", "t": 1796508260.734888, "event": "state", "state": "idle", "reason": "joints stopped short of the goal: elbow_flex +2.7 deg"}
+{"recv": 1796508260.7454293, "source": "controller_state", "text": "capturing: set_target_here service"}
+{"recv": 1796508260.7456627, "source": "controller", "t": 1796508260.7452977, "event": "state", "state": "capturing", "reason": "set_target_here service"}
+{"recv": 1796508263.1346576, "source": "set_target_here", "t": 1796508263.1344087, "event": "target", "p": [0.029285514065201683, -0.003577125356346247, 0.32203665669450104], "R": [[0.9958016325289369, -0.018253219265083186, 0.08969910054825031], [-0.014692793431634772, -0.999083851996518, -0.04019425955252158], [0.09035059752917858, 0.038707578925333934, -0.9951575216315552]], "q": [-0.03759170696603172, -1.5381912748345632, 1.3210799876634, 0.4879250128652278, -0.10663769935262057]}
+{"recv": 1796508263.135104, "source": "controller", "t": 1796508263.1349378, "event": "state", "state": "idle", "reason": "target captured"}
+{"recv": 1796508263.1351652, "source": "controller_state", "text": "idle: target captured"}
+{"recv": 1796508263.1540062, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796508263.1541529, "source": "controller", "t": 1796508263.153927, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796508264.234687, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796508264.23483, "source": "controller", "t": 1796508264.2346082, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796508264.7587116, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796508264.7588558, "source": "controller", "t": 1796508264.7586188, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796508266.0347724, "source": "controller_state", "text": "reached: error 4.8 mm, 2.3 deg"}
+{"recv": 1796508266.03498, "source": "controller", "t": 1796508266.0346515, "event": "state", "state": "reached", "reason": "error 4.8 mm, 2.3 deg"}

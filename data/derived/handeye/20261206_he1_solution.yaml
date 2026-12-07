@@ -1,0 +1,52 @@
+# hand-eye and kinematic calibration, made by analysis/handeye_solve.py. Transforms are 4x4 in m. X maps base_link to the camera frame, Y maps the marker frame to gripper_link
+capture_file: data/raw/handeye/20261206_he1_capture.yaml
+rotation_length_m: 0.05
+joints: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll]
+fit_poses: [4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+  25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+test_poses: [1, 2, 3, 11]
+models:
+  with_offsets:
+    X_camera_from_base:
+    - [0.009188538, 0.999957686, -0.000444124, 0.016614425]
+    - [-0.049092074, 7.496e-06, -0.998794257, 0.197198722]
+    - [-0.998751991, 0.009199262, 0.049090065, 0.579471001]
+    - [0.0, 0.0, 0.0, 1.0]
+    Y_gripper_link_to_marker:
+    - [-0.121791991, 0.987969078, 0.09530903, 0.011612845]
+    - [0.991358118, 0.116367421, 0.060561579, 0.003438003]
+    - [0.048742102, 0.101861296, -0.993603786, -0.12442122]
+    - [0.0, 0.0, 0.0, 1.0]
+    offsets_deg: [0.0, 0.2748, -7.036, -1.6659, 0.0]
+    fit_pos_mm_median: 1.5176798448316706
+    fit_pos_mm_max: 2.9719476413748365
+    fit_rot_deg_median: 0.7080320812343996
+    fit_rot_deg_max: 1.363649305606752
+    test_pos_mm_median: 1.2171855877350803
+    test_pos_mm_max: 1.310980872842896
+    test_rot_deg_median: 0.41861770771267953
+    test_rot_deg_max: 0.6367464459320535
+    condition_number: 99.37808465146873
+    offsets_std_deg: [0.4491, 0.3362, 0.2883]
+    offsets_max_abs_corr: [0.6303, 0.5939, 0.4535]
+  without_offsets:
+    X_camera_from_base:
+    - [0.011682811, 0.999909601, 0.006656032, 0.015337027]
+    - [-0.181347861, 0.00866485, -0.983380839, 0.187911215]
+    - [-0.983349615, 0.010281595, 0.181432697, 0.559468361]
+    - [0.0, 0.0, 0.0, 1.0]
+    Y_gripper_link_to_marker:
+    - [-0.123926217, 0.985915262, 0.112309341, 0.012570319]
+    - [0.991272705, 0.117876175, 0.059022305, 0.003080649]
+    - [0.044952396, 0.118643595, -0.991918837, -0.124876117]
+    - [0.0, 0.0, 0.0, 1.0]
+    offsets_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+    fit_pos_mm_median: 3.930453284429964
+    fit_pos_mm_max: 7.461661996668242
+    fit_rot_deg_median: 2.690600445727335
+    fit_rot_deg_max: 3.3066208130724197
+    test_pos_mm_median: 2.1708778686410635
+    test_pos_mm_max: 4.2321617153660265
+    test_rot_deg_median: 1.1050646542307474
+    test_rot_deg_max: 1.595430362361345
+    condition_number: 39.886925693033135

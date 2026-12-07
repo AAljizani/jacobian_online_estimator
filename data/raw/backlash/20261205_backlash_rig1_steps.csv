@@ -1,0 +1,631 @@
+rep,joint,direction,step,goal_offset_deg,t_start,t_end,result
+1,shoulder_pan,1,0,0.0,1796510165.836,1796510166.136,start
+1,shoulder_pan,1,1,0.2,1796510167.539,1796510167.839,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2 deg"
+1,shoulder_pan,1,2,0.4,1796510169.142,1796510169.442,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2 deg"
+1,shoulder_pan,1,3,0.6,1796510170.846,1796510171.146,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2 deg"
+1,shoulder_pan,1,4,0.8,1796510172.550,1796510172.850,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2 deg"
+1,shoulder_pan,1,5,1.0,1796510174.153,1796510174.453,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,6,1.2,1796510175.837,1796510176.137,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,7,1.4,1796510177.541,1796510177.841,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,8,1.6,1796510179.145,1796510179.445,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,9,1.8,1796510180.848,1796510181.148,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,10,2.0,1796510182.552,1796510182.852,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,11,2.2,1796510184.235,1796510184.535,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,12,2.4,1796510185.939,1796510186.239,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,13,2.6,1796510187.645,1796510187.945,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,14,2.8,1796510189.248,1796510189.548,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,15,3.0,1796510190.951,1796510191.251,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,16,3.2,1796510192.535,1796510192.835,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,17,3.4,1796510194.138,1796510194.439,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,18,3.6,1796510195.843,1796510196.143,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,19,3.8,1796510197.446,1796510197.746,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,1,20,4.0,1796510199.049,1796510199.349,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,0,0.0,1796510203.343,1796510203.643,start
+1,shoulder_pan,-1,1,-0.2,1796510205.047,1796510205.347,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,2,-0.4,1796510206.649,1796510206.950,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,3,-0.6,1796510208.253,1796510208.553,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,4,-0.8,1796510209.836,1796510210.136,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,5,-1.0,1796510211.539,1796510211.840,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,6,-1.2,1796510213.143,1796510213.443,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,7,-1.4,1796510214.746,1796510215.046,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,8,-1.6,1796510216.349,1796510216.649,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,9,-1.8,1796510218.053,1796510218.353,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,10,-2.0,1796510219.637,1796510219.937,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,11,-2.2,1796510221.239,1796510221.539,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,12,-2.4,1796510222.843,1796510223.143,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,13,-2.6,1796510224.546,1796510224.846,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,14,-2.8,1796510226.149,1796510226.449,"idle: joints stopped short of the goal: elbow_flex +2.7, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,15,-3.0,1796510227.751,1796510228.051,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,16,-3.2,1796510229.454,1796510229.754,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,17,-3.4,1796510231.137,1796510231.437,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,18,-3.6,1796510232.740,1796510233.040,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,19,-3.8,1796510234.343,1796510234.643,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_pan,-1,20,-4.0,1796510236.045,1796510236.346,"idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1 deg"
+1,shoulder_lift,1,0,0.0,1796510240.236,1796510240.536,start
+1,shoulder_lift,1,1,0.2,1796510241.939,1796510242.239,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,2,0.4,1796510243.542,1796510243.842,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,3,0.6,1796510245.145,1796510245.445,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,4,0.8,1796510246.748,1796510247.048,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,5,1.0,1796510248.451,1796510248.751,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,6,1.2,1796510250.054,1796510250.354,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,7,1.4,1796510251.637,1796510251.937,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,8,1.6,1796510253.240,1796510253.540,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,9,1.8,1796510254.842,1796510255.142,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,10,2.0,1796510256.445,1796510256.745,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,11,2.2,1796510258.149,1796510258.449,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,12,2.4,1796510259.853,1796510260.153,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,13,2.6,1796510261.436,1796510261.736,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,14,2.8,1796510263.039,1796510263.339,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,15,3.0,1796510264.743,1796510265.044,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,16,3.2,1796510266.447,1796510266.747,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,17,3.4,1796510268.151,1796510268.451,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,18,3.6,1796510269.754,1796510270.054,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,19,3.8,1796510271.337,1796510271.637,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,1,20,4.0,1796510273.040,1796510273.340,"idle: joints stopped short of the goal: elbow_flex +2.4, wrist_flex +1.0 deg"
+1,shoulder_lift,-1,0,0.0,1796510277.453,1796510277.753,start
+1,shoulder_lift,-1,1,-0.2,1796510279.136,1796510279.436,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,2,-0.4,1796510280.739,1796510281.039,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,3,-0.6,1796510282.442,1796510282.742,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,4,-0.8,1796510284.145,1796510284.445,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,5,-1.0,1796510285.848,1796510286.148,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,6,-1.2,1796510287.452,1796510287.752,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,7,-1.4,1796510289.055,1796510289.355,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,8,-1.6,1796510290.637,1796510290.937,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,9,-1.8,1796510292.340,1796510292.640,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,10,-2.0,1796510294.043,1796510294.343,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,11,-2.2,1796510295.647,1796510295.947,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,12,-2.4,1796510297.250,1796510297.550,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,13,-2.6,1796510298.854,1796510299.154,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,14,-2.8,1796510300.538,1796510300.838,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,15,-3.0,1796510302.142,1796510302.442,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,16,-3.2,1796510303.745,1796510304.045,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,17,-3.4,1796510305.348,1796510305.648,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,18,-3.6,1796510307.052,1796510307.352,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,19,-3.8,1796510308.655,1796510308.955,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,shoulder_lift,-1,20,-4.0,1796510310.237,1796510310.538,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+1,elbow_flex,1,0,0.0,1796510313.346,1796510313.646,start
+1,elbow_flex,1,1,0.2,1796510315.049,1796510315.349,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+1,elbow_flex,1,2,0.4,1796510316.752,1796510317.052,idle: joints stopped short of the goal: elbow_flex +2.4 deg
+1,elbow_flex,1,3,0.6,1796510318.354,1796510318.655,idle: joints stopped short of the goal: elbow_flex +2.2 deg
+1,elbow_flex,1,4,0.8,1796510319.937,1796510320.237,idle: joints stopped short of the goal: elbow_flex +2.0 deg
+1,elbow_flex,1,5,1.0,1796510321.540,1796510321.840,idle: joints stopped short of the goal: elbow_flex +1.8 deg
+1,elbow_flex,1,6,1.2,1796510323.043,1796510323.343,idle: joints stopped short of the goal: elbow_flex +1.6 deg
+1,elbow_flex,1,7,1.4,1796510324.545,1796510324.845,idle: joints stopped short of the goal: elbow_flex +1.4 deg
+1,elbow_flex,1,8,1.6,1796510326.047,1796510326.347,idle: joints stopped short of the goal: elbow_flex +1.2 deg
+1,elbow_flex,1,9,1.8,1796510326.948,1796510327.248,idle: reached the joint goal
+1,elbow_flex,1,10,2.0,1796510327.848,1796510328.148,idle: reached the joint goal
+1,elbow_flex,1,11,2.2,1796510328.748,1796510329.049,idle: reached the joint goal
+1,elbow_flex,1,12,2.4,1796510329.649,1796510329.949,idle: reached the joint goal
+1,elbow_flex,1,13,2.6,1796510330.549,1796510330.849,idle: reached the joint goal
+1,elbow_flex,1,14,2.8,1796510331.450,1796510331.750,idle: reached the joint goal
+1,elbow_flex,1,15,3.0,1796510332.350,1796510332.650,idle: reached the joint goal
+1,elbow_flex,1,16,3.2,1796510333.251,1796510333.551,idle: reached the joint goal
+1,elbow_flex,1,17,3.4,1796510334.151,1796510334.451,idle: reached the joint goal
+1,elbow_flex,1,18,3.6,1796510335.052,1796510335.352,idle: reached the joint goal
+1,elbow_flex,1,19,3.8,1796510335.953,1796510336.253,idle: reached the joint goal
+1,elbow_flex,1,20,4.0,1796510336.853,1796510337.153,idle: reached the joint goal
+1,elbow_flex,-1,0,0.0,1796510340.242,1796510340.542,start
+1,elbow_flex,-1,1,-0.2,1796510341.143,1796510341.443,idle: reached the joint goal
+1,elbow_flex,-1,2,-0.4,1796510342.043,1796510342.343,idle: reached the joint goal
+1,elbow_flex,-1,3,-0.6,1796510342.944,1796510343.244,idle: reached the joint goal
+1,elbow_flex,-1,4,-0.8,1796510344.446,1796510344.746,idle: joints stopped short of the goal: elbow_flex +1.0 deg
+1,elbow_flex,-1,5,-1.0,1796510346.049,1796510346.349,idle: joints stopped short of the goal: elbow_flex +1.2 deg
+1,elbow_flex,-1,6,-1.2,1796510347.652,1796510347.952,idle: joints stopped short of the goal: elbow_flex +1.4 deg
+1,elbow_flex,-1,7,-1.4,1796510349.235,1796510349.535,idle: joints stopped short of the goal: elbow_flex +1.6 deg
+1,elbow_flex,-1,8,-1.6,1796510350.738,1796510351.038,idle: joints stopped short of the goal: elbow_flex +1.8 deg
+1,elbow_flex,-1,9,-1.8,1796510352.342,1796510352.642,idle: joints stopped short of the goal: elbow_flex +2.0 deg
+1,elbow_flex,-1,10,-2.0,1796510354.045,1796510354.345,idle: joints stopped short of the goal: elbow_flex +2.2 deg
+1,elbow_flex,-1,11,-2.2,1796510355.648,1796510355.948,idle: joints stopped short of the goal: elbow_flex +2.4 deg
+1,elbow_flex,-1,12,-2.4,1796510357.351,1796510357.651,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+1,elbow_flex,-1,13,-2.6,1796510359.055,1796510359.355,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+1,elbow_flex,-1,14,-2.8,1796510360.738,1796510361.038,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+1,elbow_flex,-1,15,-3.0,1796510362.442,1796510362.742,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+1,elbow_flex,-1,16,-3.2,1796510364.045,1796510364.345,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+1,elbow_flex,-1,17,-3.4,1796510365.748,1796510366.048,idle: joints stopped short of the goal: elbow_flex +2.9 deg
+1,elbow_flex,-1,18,-3.6,1796510367.452,1796510367.752,idle: joints stopped short of the goal: elbow_flex +2.7 deg
+1,elbow_flex,-1,19,-3.8,1796510369.055,1796510369.355,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+1,elbow_flex,-1,20,-4.0,1796510370.738,1796510371.038,idle: joints stopped short of the goal: elbow_flex +2.7 deg
+1,wrist_flex,1,0,0.0,1796510373.144,1796510373.444,start
+1,wrist_flex,1,1,0.2,1796510374.045,1796510374.345,idle: reached the joint goal
+1,wrist_flex,1,2,0.4,1796510374.945,1796510375.245,idle: reached the joint goal
+1,wrist_flex,1,3,0.6,1796510375.846,1796510376.146,idle: reached the joint goal
+1,wrist_flex,1,4,0.8,1796510376.746,1796510377.047,idle: reached the joint goal
+1,wrist_flex,1,5,1.0,1796510377.647,1796510377.948,idle: reached the joint goal
+1,wrist_flex,1,6,1.2,1796510378.548,1796510378.848,idle: reached the joint goal
+1,wrist_flex,1,7,1.4,1796510379.449,1796510379.749,idle: reached the joint goal
+1,wrist_flex,1,8,1.6,1796510380.349,1796510380.650,idle: reached the joint goal
+1,wrist_flex,1,9,1.8,1796510381.250,1796510381.550,idle: reached the joint goal
+1,wrist_flex,1,10,2.0,1796510382.151,1796510382.451,idle: reached the joint goal
+1,wrist_flex,1,11,2.2,1796510383.051,1796510383.351,idle: reached the joint goal
+1,wrist_flex,1,12,2.4,1796510383.952,1796510384.252,idle: reached the joint goal
+1,wrist_flex,1,13,2.6,1796510384.853,1796510385.153,idle: reached the joint goal
+1,wrist_flex,1,14,2.8,1796510385.753,1796510386.053,idle: reached the joint goal
+1,wrist_flex,1,15,3.0,1796510386.654,1796510386.954,idle: reached the joint goal
+1,wrist_flex,1,16,3.2,1796510387.554,1796510387.854,idle: reached the joint goal
+1,wrist_flex,1,17,3.4,1796510388.435,1796510388.735,idle: reached the joint goal
+1,wrist_flex,1,18,3.6,1796510389.336,1796510389.636,idle: reached the joint goal
+1,wrist_flex,1,19,3.8,1796510390.236,1796510390.536,idle: reached the joint goal
+1,wrist_flex,1,20,4.0,1796510391.137,1796510391.437,idle: reached the joint goal
+1,wrist_flex,-1,0,0.0,1796510394.347,1796510394.647,start
+1,wrist_flex,-1,1,-0.2,1796510395.247,1796510395.547,idle: reached the joint goal
+1,wrist_flex,-1,2,-0.4,1796510396.148,1796510396.448,idle: reached the joint goal
+1,wrist_flex,-1,3,-0.6,1796510397.049,1796510397.349,idle: reached the joint goal
+1,wrist_flex,-1,4,-0.8,1796510397.949,1796510398.249,idle: reached the joint goal
+1,wrist_flex,-1,5,-1.0,1796510398.850,1796510399.150,idle: reached the joint goal
+1,wrist_flex,-1,6,-1.2,1796510399.750,1796510400.050,idle: reached the joint goal
+1,wrist_flex,-1,7,-1.4,1796510401.253,1796510401.553,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+1,wrist_flex,-1,8,-1.6,1796510402.736,1796510403.036,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+1,wrist_flex,-1,9,-1.8,1796510404.440,1796510404.740,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+1,wrist_flex,-1,10,-2.0,1796510406.044,1796510406.344,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+1,wrist_flex,-1,11,-2.2,1796510407.546,1796510407.846,idle: joints stopped short of the goal: wrist_flex +1.3 deg
+1,wrist_flex,-1,12,-2.4,1796510408.748,1796510409.048,idle: reached the joint goal
+1,wrist_flex,-1,13,-2.6,1796510410.351,1796510410.651,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+1,wrist_flex,-1,14,-2.8,1796510411.653,1796510411.953,idle: reached the joint goal
+1,wrist_flex,-1,15,-3.0,1796510413.135,1796510413.436,idle: joints stopped short of the goal: wrist_flex +1.0 deg
+1,wrist_flex,-1,16,-3.2,1796510414.738,1796510415.038,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+1,wrist_flex,-1,17,-3.4,1796510416.441,1796510416.741,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+1,wrist_flex,-1,18,-3.6,1796510418.045,1796510418.345,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+1,wrist_flex,-1,19,-3.8,1796510419.146,1796510419.446,idle: reached the joint goal
+1,wrist_flex,-1,20,-4.0,1796510420.649,1796510420.949,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+1,wrist_roll,1,0,0.0,1796510422.854,1796510423.154,start
+1,wrist_roll,1,1,0.2,1796510423.755,1796510424.055,idle: reached the joint goal
+1,wrist_roll,1,2,0.4,1796510424.635,1796510424.935,idle: reached the joint goal
+1,wrist_roll,1,3,0.6,1796510425.536,1796510425.836,idle: reached the joint goal
+1,wrist_roll,1,4,0.8,1796510426.436,1796510426.736,idle: reached the joint goal
+1,wrist_roll,1,5,1.0,1796510427.337,1796510427.637,idle: reached the joint goal
+1,wrist_roll,1,6,1.2,1796510428.238,1796510428.538,idle: reached the joint goal
+1,wrist_roll,1,7,1.4,1796510429.138,1796510429.438,idle: reached the joint goal
+1,wrist_roll,1,8,1.6,1796510430.039,1796510430.339,idle: reached the joint goal
+1,wrist_roll,1,9,1.8,1796510430.939,1796510431.240,idle: reached the joint goal
+1,wrist_roll,1,10,2.0,1796510431.840,1796510432.140,idle: reached the joint goal
+1,wrist_roll,1,11,2.2,1796510432.741,1796510433.041,idle: reached the joint goal
+1,wrist_roll,1,12,2.4,1796510433.641,1796510433.941,idle: reached the joint goal
+1,wrist_roll,1,13,2.6,1796510434.542,1796510434.842,idle: reached the joint goal
+1,wrist_roll,1,14,2.8,1796510435.442,1796510435.742,idle: reached the joint goal
+1,wrist_roll,1,15,3.0,1796510436.343,1796510436.643,idle: reached the joint goal
+1,wrist_roll,1,16,3.2,1796510437.244,1796510437.544,idle: reached the joint goal
+1,wrist_roll,1,17,3.4,1796510438.144,1796510438.444,idle: reached the joint goal
+1,wrist_roll,1,18,3.6,1796510439.045,1796510439.345,idle: reached the joint goal
+1,wrist_roll,1,19,3.8,1796510439.945,1796510440.245,idle: reached the joint goal
+1,wrist_roll,1,20,4.0,1796510440.846,1796510441.146,idle: reached the joint goal
+1,wrist_roll,-1,0,0.0,1796510443.052,1796510443.352,start
+1,wrist_roll,-1,1,-0.2,1796510443.952,1796510444.252,idle: reached the joint goal
+1,wrist_roll,-1,2,-0.4,1796510444.853,1796510445.153,idle: reached the joint goal
+1,wrist_roll,-1,3,-0.6,1796510445.753,1796510446.054,idle: reached the joint goal
+1,wrist_roll,-1,4,-0.8,1796510446.654,1796510446.954,idle: reached the joint goal
+1,wrist_roll,-1,5,-1.0,1796510447.555,1796510447.855,idle: reached the joint goal
+1,wrist_roll,-1,6,-1.2,1796510448.435,1796510448.735,idle: reached the joint goal
+1,wrist_roll,-1,7,-1.4,1796510449.336,1796510449.636,idle: reached the joint goal
+1,wrist_roll,-1,8,-1.6,1796510450.236,1796510450.536,idle: reached the joint goal
+1,wrist_roll,-1,9,-1.8,1796510451.137,1796510451.437,idle: reached the joint goal
+1,wrist_roll,-1,10,-2.0,1796510452.037,1796510452.338,idle: reached the joint goal
+1,wrist_roll,-1,11,-2.2,1796510452.938,1796510453.238,idle: reached the joint goal
+1,wrist_roll,-1,12,-2.4,1796510453.839,1796510454.139,idle: reached the joint goal
+1,wrist_roll,-1,13,-2.6,1796510454.739,1796510455.039,idle: reached the joint goal
+1,wrist_roll,-1,14,-2.8,1796510455.640,1796510455.940,idle: reached the joint goal
+1,wrist_roll,-1,15,-3.0,1796510456.541,1796510456.841,idle: reached the joint goal
+1,wrist_roll,-1,16,-3.2,1796510457.441,1796510457.741,idle: reached the joint goal
+1,wrist_roll,-1,17,-3.4,1796510458.342,1796510458.642,idle: reached the joint goal
+1,wrist_roll,-1,18,-3.6,1796510459.243,1796510459.543,idle: reached the joint goal
+1,wrist_roll,-1,19,-3.8,1796510460.143,1796510460.443,idle: reached the joint goal
+1,wrist_roll,-1,20,-4.0,1796510461.044,1796510461.344,idle: reached the joint goal
+2,shoulder_pan,1,0,0.0,1796510463.249,1796510463.549,start
+2,shoulder_pan,1,1,0.2,1796510464.149,1796510464.449,idle: reached the joint goal
+2,shoulder_pan,1,2,0.4,1796510465.050,1796510465.350,idle: reached the joint goal
+2,shoulder_pan,1,3,0.6,1796510465.951,1796510466.251,idle: reached the joint goal
+2,shoulder_pan,1,4,0.8,1796510466.851,1796510467.151,idle: reached the joint goal
+2,shoulder_pan,1,5,1.0,1796510467.752,1796510468.052,idle: reached the joint goal
+2,shoulder_pan,1,6,1.2,1796510468.652,1796510468.952,idle: reached the joint goal
+2,shoulder_pan,1,7,1.4,1796510469.553,1796510469.853,idle: reached the joint goal
+2,shoulder_pan,1,8,1.6,1796510470.454,1796510470.754,idle: reached the joint goal
+2,shoulder_pan,1,9,1.8,1796510471.354,1796510471.654,idle: reached the joint goal
+2,shoulder_pan,1,10,2.0,1796510472.235,1796510472.535,idle: reached the joint goal
+2,shoulder_pan,1,11,2.2,1796510473.136,1796510473.436,idle: reached the joint goal
+2,shoulder_pan,1,12,2.4,1796510474.036,1796510474.336,idle: reached the joint goal
+2,shoulder_pan,1,13,2.6,1796510474.937,1796510475.237,idle: reached the joint goal
+2,shoulder_pan,1,14,2.8,1796510475.837,1796510476.138,idle: reached the joint goal
+2,shoulder_pan,1,15,3.0,1796510476.738,1796510477.038,idle: reached the joint goal
+2,shoulder_pan,1,16,3.2,1796510477.639,1796510477.939,idle: reached the joint goal
+2,shoulder_pan,1,17,3.4,1796510478.539,1796510478.840,idle: reached the joint goal
+2,shoulder_pan,1,18,3.6,1796510479.440,1796510479.740,idle: reached the joint goal
+2,shoulder_pan,1,19,3.8,1796510480.341,1796510480.641,idle: reached the joint goal
+2,shoulder_pan,1,20,4.0,1796510481.241,1796510481.542,idle: reached the joint goal
+2,shoulder_pan,-1,0,0.0,1796510483.648,1796510483.948,start
+2,shoulder_pan,-1,1,-0.2,1796510484.549,1796510484.849,idle: reached the joint goal
+2,shoulder_pan,-1,2,-0.4,1796510485.449,1796510485.749,idle: reached the joint goal
+2,shoulder_pan,-1,3,-0.6,1796510486.350,1796510486.650,idle: reached the joint goal
+2,shoulder_pan,-1,4,-0.8,1796510487.250,1796510487.551,idle: reached the joint goal
+2,shoulder_pan,-1,5,-1.0,1796510488.151,1796510488.451,idle: reached the joint goal
+2,shoulder_pan,-1,6,-1.2,1796510489.052,1796510489.352,idle: reached the joint goal
+2,shoulder_pan,-1,7,-1.4,1796510489.952,1796510490.252,idle: reached the joint goal
+2,shoulder_pan,-1,8,-1.6,1796510490.853,1796510491.153,idle: reached the joint goal
+2,shoulder_pan,-1,9,-1.8,1796510491.753,1796510492.053,idle: reached the joint goal
+2,shoulder_pan,-1,10,-2.0,1796510492.654,1796510492.954,idle: reached the joint goal
+2,shoulder_pan,-1,11,-2.2,1796510493.554,1796510493.854,idle: reached the joint goal
+2,shoulder_pan,-1,12,-2.4,1796510494.435,1796510494.735,idle: reached the joint goal
+2,shoulder_pan,-1,13,-2.6,1796510495.336,1796510495.636,idle: reached the joint goal
+2,shoulder_pan,-1,14,-2.8,1796510496.236,1796510496.536,idle: reached the joint goal
+2,shoulder_pan,-1,15,-3.0,1796510497.137,1796510497.437,idle: reached the joint goal
+2,shoulder_pan,-1,16,-3.2,1796510498.037,1796510498.337,idle: reached the joint goal
+2,shoulder_pan,-1,17,-3.4,1796510498.938,1796510499.238,idle: reached the joint goal
+2,shoulder_pan,-1,18,-3.6,1796510499.838,1796510500.138,idle: reached the joint goal
+2,shoulder_pan,-1,19,-3.8,1796510500.739,1796510501.039,idle: reached the joint goal
+2,shoulder_pan,-1,20,-4.0,1796510501.639,1796510501.939,idle: reached the joint goal
+2,shoulder_lift,1,0,0.0,1796510503.945,1796510504.248,start
+2,shoulder_lift,1,1,0.2,1796510504.848,1796510505.148,idle: reached the joint goal
+2,shoulder_lift,1,2,0.4,1796510505.749,1796510506.049,idle: reached the joint goal
+2,shoulder_lift,1,3,0.6,1796510506.649,1796510506.950,idle: reached the joint goal
+2,shoulder_lift,1,4,0.8,1796510507.550,1796510507.850,idle: reached the joint goal
+2,shoulder_lift,1,5,1.0,1796510508.451,1796510508.751,idle: reached the joint goal
+2,shoulder_lift,1,6,1.2,1796510509.351,1796510509.651,idle: reached the joint goal
+2,shoulder_lift,1,7,1.4,1796510510.252,1796510510.552,idle: reached the joint goal
+2,shoulder_lift,1,8,1.6,1796510511.152,1796510511.453,idle: reached the joint goal
+2,shoulder_lift,1,9,1.8,1796510512.053,1796510512.353,idle: reached the joint goal
+2,shoulder_lift,1,10,2.0,1796510512.954,1796510513.254,idle: reached the joint goal
+2,shoulder_lift,1,11,2.2,1796510513.854,1796510514.154,idle: reached the joint goal
+2,shoulder_lift,1,12,2.4,1796510514.755,1796510515.055,idle: reached the joint goal
+2,shoulder_lift,1,13,2.6,1796510515.636,1796510515.936,idle: reached the joint goal
+2,shoulder_lift,1,14,2.8,1796510516.536,1796510516.836,idle: reached the joint goal
+2,shoulder_lift,1,15,3.0,1796510517.437,1796510517.737,idle: reached the joint goal
+2,shoulder_lift,1,16,3.2,1796510518.338,1796510518.638,idle: reached the joint goal
+2,shoulder_lift,1,17,3.4,1796510519.238,1796510519.538,idle: reached the joint goal
+2,shoulder_lift,1,18,3.6,1796510520.139,1796510520.439,idle: reached the joint goal
+2,shoulder_lift,1,19,3.8,1796510521.039,1796510521.340,idle: reached the joint goal
+2,shoulder_lift,1,20,4.0,1796510521.940,1796510522.240,idle: reached the joint goal
+2,shoulder_lift,-1,0,0.0,1796510524.347,1796510524.647,start
+2,shoulder_lift,-1,1,-0.2,1796510525.247,1796510525.547,idle: reached the joint goal
+2,shoulder_lift,-1,2,-0.4,1796510526.148,1796510526.448,idle: reached the joint goal
+2,shoulder_lift,-1,3,-0.6,1796510527.049,1796510527.349,idle: reached the joint goal
+2,shoulder_lift,-1,4,-0.8,1796510527.949,1796510528.249,idle: reached the joint goal
+2,shoulder_lift,-1,5,-1.0,1796510528.850,1796510529.150,idle: reached the joint goal
+2,shoulder_lift,-1,6,-1.2,1796510529.851,1796510530.151,idle: reached the joint goal
+2,shoulder_lift,-1,7,-1.4,1796510530.752,1796510531.052,idle: reached the joint goal
+2,shoulder_lift,-1,8,-1.6,1796510531.652,1796510531.952,idle: reached the joint goal
+2,shoulder_lift,-1,9,-1.8,1796510532.553,1796510532.853,idle: reached the joint goal
+2,shoulder_lift,-1,10,-2.0,1796510533.454,1796510533.754,idle: reached the joint goal
+2,shoulder_lift,-1,11,-2.2,1796510534.355,1796510534.655,idle: reached the joint goal
+2,shoulder_lift,-1,12,-2.4,1796510535.236,1796510535.536,idle: reached the joint goal
+2,shoulder_lift,-1,13,-2.6,1796510536.136,1796510536.436,idle: reached the joint goal
+2,shoulder_lift,-1,14,-2.8,1796510537.037,1796510537.337,idle: reached the joint goal
+2,shoulder_lift,-1,15,-3.0,1796510537.937,1796510538.237,idle: reached the joint goal
+2,shoulder_lift,-1,16,-3.2,1796510538.838,1796510539.138,idle: reached the joint goal
+2,shoulder_lift,-1,17,-3.4,1796510539.839,1796510540.139,idle: reached the joint goal
+2,shoulder_lift,-1,18,-3.6,1796510540.740,1796510541.040,idle: reached the joint goal
+2,shoulder_lift,-1,19,-3.8,1796510541.640,1796510541.940,idle: reached the joint goal
+2,shoulder_lift,-1,20,-4.0,1796510542.541,1796510542.841,idle: reached the joint goal
+2,elbow_flex,1,0,0.0,1796510545.248,1796510545.548,start
+2,elbow_flex,1,1,0.2,1796510546.850,1796510547.150,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+2,elbow_flex,1,2,0.4,1796510548.435,1796510548.735,idle: joints stopped short of the goal: elbow_flex +2.4 deg
+2,elbow_flex,1,3,0.6,1796510550.038,1796510550.338,idle: joints stopped short of the goal: elbow_flex +2.2 deg
+2,elbow_flex,1,4,0.8,1796510551.641,1796510551.941,idle: joints stopped short of the goal: elbow_flex +2.0 deg
+2,elbow_flex,1,5,1.0,1796510553.243,1796510553.543,idle: joints stopped short of the goal: elbow_flex +1.8 deg
+2,elbow_flex,1,6,1.2,1796510554.846,1796510555.146,idle: joints stopped short of the goal: elbow_flex +1.6 deg
+2,elbow_flex,1,7,1.4,1796510556.349,1796510556.649,idle: joints stopped short of the goal: elbow_flex +1.4 deg
+2,elbow_flex,1,8,1.6,1796510557.952,1796510558.252,idle: joints stopped short of the goal: elbow_flex +1.2 deg
+2,elbow_flex,1,9,1.8,1796510558.853,1796510559.153,idle: reached the joint goal
+2,elbow_flex,1,10,2.0,1796510559.753,1796510560.053,idle: reached the joint goal
+2,elbow_flex,1,11,2.2,1796510560.654,1796510560.954,idle: reached the joint goal
+2,elbow_flex,1,12,2.4,1796510561.554,1796510561.854,idle: reached the joint goal
+2,elbow_flex,1,13,2.6,1796510562.455,1796510562.755,idle: reached the joint goal
+2,elbow_flex,1,14,2.8,1796510563.335,1796510563.635,idle: reached the joint goal
+2,elbow_flex,1,15,3.0,1796510564.236,1796510564.536,idle: reached the joint goal
+2,elbow_flex,1,16,3.2,1796510565.136,1796510565.439,idle: reached the joint goal
+2,elbow_flex,1,17,3.4,1796510566.039,1796510566.339,idle: reached the joint goal
+2,elbow_flex,1,18,3.6,1796510566.940,1796510567.240,idle: reached the joint goal
+2,elbow_flex,1,19,3.8,1796510567.840,1796510568.140,idle: reached the joint goal
+2,elbow_flex,1,20,4.0,1796510568.741,1796510569.041,idle: reached the joint goal
+2,elbow_flex,-1,0,0.0,1796510572.750,1796510573.050,start
+2,elbow_flex,-1,1,-0.2,1796510573.651,1796510573.951,idle: reached the joint goal
+2,elbow_flex,-1,2,-0.4,1796510574.552,1796510574.852,idle: reached the joint goal
+2,elbow_flex,-1,3,-0.6,1796510575.452,1796510575.752,idle: reached the joint goal
+2,elbow_flex,-1,4,-0.8,1796510576.954,1796510577.254,idle: joints stopped short of the goal: elbow_flex +1.1 deg
+2,elbow_flex,-1,5,-1.0,1796510578.437,1796510578.737,idle: joints stopped short of the goal: elbow_flex +1.3 deg
+2,elbow_flex,-1,6,-1.2,1796510580.041,1796510580.341,idle: joints stopped short of the goal: elbow_flex +1.5 deg
+2,elbow_flex,-1,7,-1.4,1796510581.543,1796510581.843,idle: joints stopped short of the goal: elbow_flex +1.7 deg
+2,elbow_flex,-1,8,-1.6,1796510583.046,1796510583.346,idle: joints stopped short of the goal: elbow_flex +1.9 deg
+2,elbow_flex,-1,9,-1.8,1796510584.748,1796510585.048,idle: joints stopped short of the goal: elbow_flex +2.1 deg
+2,elbow_flex,-1,10,-2.0,1796510586.351,1796510586.651,idle: joints stopped short of the goal: elbow_flex +2.3 deg
+2,elbow_flex,-1,11,-2.2,1796510587.954,1796510588.254,idle: joints stopped short of the goal: elbow_flex +2.5 deg
+2,elbow_flex,-1,12,-2.4,1796510589.637,1796510589.937,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+2,elbow_flex,-1,13,-2.6,1796510591.240,1796510591.540,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+2,elbow_flex,-1,14,-2.8,1796510592.943,1796510593.244,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+2,elbow_flex,-1,15,-3.0,1796510594.646,1796510594.946,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+2,elbow_flex,-1,16,-3.2,1796510596.249,1796510596.549,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+2,elbow_flex,-1,17,-3.4,1796510597.952,1796510598.253,idle: joints stopped short of the goal: elbow_flex +2.9 deg
+2,elbow_flex,-1,18,-3.6,1796510599.636,1796510599.936,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+2,elbow_flex,-1,19,-3.8,1796510601.338,1796510601.639,idle: joints stopped short of the goal: elbow_flex +2.9 deg
+2,elbow_flex,-1,20,-4.0,1796510603.041,1796510603.341,idle: joints stopped short of the goal: elbow_flex +2.9 deg
+2,wrist_flex,1,0,0.0,1796510605.647,1796510605.947,start
+2,wrist_flex,1,1,0.2,1796510606.548,1796510606.848,idle: reached the joint goal
+2,wrist_flex,1,2,0.4,1796510607.448,1796510607.748,idle: reached the joint goal
+2,wrist_flex,1,3,0.6,1796510608.349,1796510608.649,idle: reached the joint goal
+2,wrist_flex,1,4,0.8,1796510609.249,1796510609.550,idle: reached the joint goal
+2,wrist_flex,1,5,1.0,1796510610.150,1796510610.450,idle: reached the joint goal
+2,wrist_flex,1,6,1.2,1796510611.051,1796510611.351,idle: reached the joint goal
+2,wrist_flex,1,7,1.4,1796510611.951,1796510612.251,idle: reached the joint goal
+2,wrist_flex,1,8,1.6,1796510612.852,1796510613.152,idle: reached the joint goal
+2,wrist_flex,1,9,1.8,1796510613.753,1796510614.053,idle: reached the joint goal
+2,wrist_flex,1,10,2.0,1796510614.653,1796510614.953,idle: reached the joint goal
+2,wrist_flex,1,11,2.2,1796510615.554,1796510615.854,idle: reached the joint goal
+2,wrist_flex,1,12,2.4,1796510616.454,1796510616.754,idle: reached the joint goal
+2,wrist_flex,1,13,2.6,1796510617.355,1796510617.655,idle: reached the joint goal
+2,wrist_flex,1,14,2.8,1796510618.235,1796510618.535,idle: reached the joint goal
+2,wrist_flex,1,15,3.0,1796510619.136,1796510619.436,idle: reached the joint goal
+2,wrist_flex,1,16,3.2,1796510620.036,1796510620.336,idle: reached the joint goal
+2,wrist_flex,1,17,3.4,1796510620.937,1796510621.237,idle: reached the joint goal
+2,wrist_flex,1,18,3.6,1796510621.837,1796510622.138,idle: reached the joint goal
+2,wrist_flex,1,19,3.8,1796510622.738,1796510623.038,idle: reached the joint goal
+2,wrist_flex,1,20,4.0,1796510623.639,1796510623.939,idle: reached the joint goal
+2,wrist_flex,-1,0,0.0,1796510626.848,1796510627.148,start
+2,wrist_flex,-1,1,-0.2,1796510627.748,1796510628.048,idle: reached the joint goal
+2,wrist_flex,-1,2,-0.4,1796510628.649,1796510628.949,idle: reached the joint goal
+2,wrist_flex,-1,3,-0.6,1796510629.550,1796510629.850,idle: reached the joint goal
+2,wrist_flex,-1,4,-0.8,1796510630.450,1796510630.751,idle: reached the joint goal
+2,wrist_flex,-1,5,-1.0,1796510631.351,1796510631.651,idle: reached the joint goal
+2,wrist_flex,-1,6,-1.2,1796510632.252,1796510632.552,idle: reached the joint goal
+2,wrist_flex,-1,7,-1.4,1796510633.754,1796510634.054,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+2,wrist_flex,-1,8,-1.6,1796510635.337,1796510635.638,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+2,wrist_flex,-1,9,-1.8,1796510636.941,1796510637.241,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+2,wrist_flex,-1,10,-2.0,1796510638.545,1796510638.845,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+2,wrist_flex,-1,11,-2.2,1796510640.047,1796510640.348,idle: joints stopped short of the goal: wrist_flex +1.3 deg
+2,wrist_flex,-1,12,-2.4,1796510641.249,1796510641.549,idle: reached the joint goal
+2,wrist_flex,-1,13,-2.6,1796510642.751,1796510643.052,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+2,wrist_flex,-1,14,-2.8,1796510643.953,1796510644.253,idle: reached the joint goal
+2,wrist_flex,-1,15,-3.0,1796510645.437,1796510645.737,idle: joints stopped short of the goal: wrist_flex +1.0 deg
+2,wrist_flex,-1,16,-3.2,1796510647.041,1796510647.341,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+2,wrist_flex,-1,17,-3.4,1796510648.745,1796510649.045,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+2,wrist_flex,-1,18,-3.6,1796510650.248,1796510650.548,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+2,wrist_flex,-1,19,-3.8,1796510651.349,1796510651.649,idle: reached the joint goal
+2,wrist_flex,-1,20,-4.0,1796510652.953,1796510653.253,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+2,wrist_roll,1,0,0.0,1796510655.038,1796510655.338,start
+2,wrist_roll,1,1,0.2,1796510655.939,1796510656.239,idle: reached the joint goal
+2,wrist_roll,1,2,0.4,1796510656.839,1796510657.139,idle: reached the joint goal
+2,wrist_roll,1,3,0.6,1796510657.740,1796510658.040,idle: reached the joint goal
+2,wrist_roll,1,4,0.8,1796510658.640,1796510658.941,idle: reached the joint goal
+2,wrist_roll,1,5,1.0,1796510659.541,1796510659.841,idle: reached the joint goal
+2,wrist_roll,1,6,1.2,1796510660.442,1796510660.742,idle: reached the joint goal
+2,wrist_roll,1,7,1.4,1796510661.343,1796510661.643,idle: reached the joint goal
+2,wrist_roll,1,8,1.6,1796510662.243,1796510662.543,idle: reached the joint goal
+2,wrist_roll,1,9,1.8,1796510663.144,1796510663.444,idle: reached the joint goal
+2,wrist_roll,1,10,2.0,1796510664.045,1796510664.345,idle: reached the joint goal
+2,wrist_roll,1,11,2.2,1796510664.945,1796510665.245,idle: reached the joint goal
+2,wrist_roll,1,12,2.4,1796510665.846,1796510666.146,idle: reached the joint goal
+2,wrist_roll,1,13,2.6,1796510666.746,1796510667.046,idle: reached the joint goal
+2,wrist_roll,1,14,2.8,1796510667.647,1796510667.947,idle: reached the joint goal
+2,wrist_roll,1,15,3.0,1796510668.547,1796510668.847,idle: reached the joint goal
+2,wrist_roll,1,16,3.2,1796510669.448,1796510669.748,idle: reached the joint goal
+2,wrist_roll,1,17,3.4,1796510670.348,1796510670.648,idle: reached the joint goal
+2,wrist_roll,1,18,3.6,1796510671.249,1796510671.549,idle: reached the joint goal
+2,wrist_roll,1,19,3.8,1796510672.150,1796510672.450,idle: reached the joint goal
+2,wrist_roll,1,20,4.0,1796510673.050,1796510673.350,idle: reached the joint goal
+2,wrist_roll,-1,0,0.0,1796510675.235,1796510675.535,start
+2,wrist_roll,-1,1,-0.2,1796510676.136,1796510676.436,idle: reached the joint goal
+2,wrist_roll,-1,2,-0.4,1796510677.036,1796510677.336,idle: reached the joint goal
+2,wrist_roll,-1,3,-0.6,1796510677.937,1796510678.237,idle: reached the joint goal
+2,wrist_roll,-1,4,-0.8,1796510678.837,1796510679.138,idle: reached the joint goal
+2,wrist_roll,-1,5,-1.0,1796510679.738,1796510680.038,idle: reached the joint goal
+2,wrist_roll,-1,6,-1.2,1796510680.639,1796510680.939,idle: reached the joint goal
+2,wrist_roll,-1,7,-1.4,1796510681.539,1796510681.840,idle: reached the joint goal
+2,wrist_roll,-1,8,-1.6,1796510682.440,1796510682.740,idle: reached the joint goal
+2,wrist_roll,-1,9,-1.8,1796510683.341,1796510683.641,idle: reached the joint goal
+2,wrist_roll,-1,10,-2.0,1796510684.241,1796510684.541,idle: reached the joint goal
+2,wrist_roll,-1,11,-2.2,1796510685.142,1796510685.442,idle: reached the joint goal
+2,wrist_roll,-1,12,-2.4,1796510686.043,1796510686.343,idle: reached the joint goal
+2,wrist_roll,-1,13,-2.6,1796510686.943,1796510687.243,idle: reached the joint goal
+2,wrist_roll,-1,14,-2.8,1796510687.844,1796510688.144,idle: reached the joint goal
+2,wrist_roll,-1,15,-3.0,1796510688.744,1796510689.044,idle: reached the joint goal
+2,wrist_roll,-1,16,-3.2,1796510689.645,1796510689.945,idle: reached the joint goal
+2,wrist_roll,-1,17,-3.4,1796510690.545,1796510690.845,idle: reached the joint goal
+2,wrist_roll,-1,18,-3.6,1796510691.446,1796510691.746,idle: reached the joint goal
+2,wrist_roll,-1,19,-3.8,1796510692.346,1796510692.646,idle: reached the joint goal
+2,wrist_roll,-1,20,-4.0,1796510693.247,1796510693.547,idle: reached the joint goal
+3,shoulder_pan,1,0,0.0,1796510695.452,1796510695.752,start
+3,shoulder_pan,1,1,0.2,1796510696.353,1796510696.653,idle: reached the joint goal
+3,shoulder_pan,1,2,0.4,1796510697.253,1796510697.553,idle: reached the joint goal
+3,shoulder_pan,1,3,0.6,1796510698.154,1796510698.454,idle: reached the joint goal
+3,shoulder_pan,1,4,0.8,1796510699.055,1796510699.355,idle: reached the joint goal
+3,shoulder_pan,1,5,1.0,1796510699.935,1796510700.236,idle: reached the joint goal
+3,shoulder_pan,1,6,1.2,1796510700.836,1796510701.136,idle: reached the joint goal
+3,shoulder_pan,1,7,1.4,1796510701.737,1796510702.037,idle: reached the joint goal
+3,shoulder_pan,1,8,1.6,1796510702.637,1796510702.937,idle: reached the joint goal
+3,shoulder_pan,1,9,1.8,1796510703.538,1796510703.838,idle: reached the joint goal
+3,shoulder_pan,1,10,2.0,1796510704.439,1796510704.739,idle: reached the joint goal
+3,shoulder_pan,1,11,2.2,1796510705.339,1796510705.639,idle: reached the joint goal
+3,shoulder_pan,1,12,2.4,1796510706.240,1796510706.540,idle: reached the joint goal
+3,shoulder_pan,1,13,2.6,1796510707.141,1796510707.441,idle: reached the joint goal
+3,shoulder_pan,1,14,2.8,1796510708.042,1796510708.342,idle: reached the joint goal
+3,shoulder_pan,1,15,3.0,1796510708.943,1796510709.243,idle: reached the joint goal
+3,shoulder_pan,1,16,3.2,1796510709.844,1796510710.144,idle: reached the joint goal
+3,shoulder_pan,1,17,3.4,1796510710.744,1796510711.044,idle: reached the joint goal
+3,shoulder_pan,1,18,3.6,1796510711.645,1796510711.945,idle: reached the joint goal
+3,shoulder_pan,1,19,3.8,1796510712.546,1796510712.846,idle: reached the joint goal
+3,shoulder_pan,1,20,4.0,1796510713.446,1796510713.746,idle: reached the joint goal
+3,shoulder_pan,-1,0,0.0,1796510715.652,1796510715.952,start
+3,shoulder_pan,-1,1,-0.2,1796510716.552,1796510716.852,idle: reached the joint goal
+3,shoulder_pan,-1,2,-0.4,1796510717.453,1796510717.753,idle: reached the joint goal
+3,shoulder_pan,-1,3,-0.6,1796510718.353,1796510718.653,idle: reached the joint goal
+3,shoulder_pan,-1,4,-0.8,1796510719.254,1796510719.554,idle: reached the joint goal
+3,shoulder_pan,-1,5,-1.0,1796510720.155,1796510720.455,idle: reached the joint goal
+3,shoulder_pan,-1,6,-1.2,1796510721.035,1796510721.335,idle: reached the joint goal
+3,shoulder_pan,-1,7,-1.4,1796510721.936,1796510722.236,idle: reached the joint goal
+3,shoulder_pan,-1,8,-1.6,1796510722.837,1796510723.137,idle: reached the joint goal
+3,shoulder_pan,-1,9,-1.8,1796510723.737,1796510724.037,idle: reached the joint goal
+3,shoulder_pan,-1,10,-2.0,1796510724.638,1796510724.938,idle: reached the joint goal
+3,shoulder_pan,-1,11,-2.2,1796510725.538,1796510725.838,idle: reached the joint goal
+3,shoulder_pan,-1,12,-2.4,1796510726.439,1796510726.739,idle: reached the joint goal
+3,shoulder_pan,-1,13,-2.6,1796510727.339,1796510727.640,idle: reached the joint goal
+3,shoulder_pan,-1,14,-2.8,1796510728.240,1796510728.540,idle: reached the joint goal
+3,shoulder_pan,-1,15,-3.0,1796510729.141,1796510729.441,idle: reached the joint goal
+3,shoulder_pan,-1,16,-3.2,1796510730.041,1796510730.341,idle: reached the joint goal
+3,shoulder_pan,-1,17,-3.4,1796510730.942,1796510731.242,idle: reached the joint goal
+3,shoulder_pan,-1,18,-3.6,1796510731.843,1796510732.143,idle: reached the joint goal
+3,shoulder_pan,-1,19,-3.8,1796510732.744,1796510733.045,idle: reached the joint goal
+3,shoulder_pan,-1,20,-4.0,1796510733.645,1796510733.945,idle: reached the joint goal
+3,shoulder_lift,1,0,0.0,1796510735.951,1796510736.251,start
+3,shoulder_lift,1,1,0.2,1796510736.852,1796510737.152,idle: reached the joint goal
+3,shoulder_lift,1,2,0.4,1796510737.752,1796510738.052,idle: reached the joint goal
+3,shoulder_lift,1,3,0.6,1796510738.653,1796510738.953,idle: reached the joint goal
+3,shoulder_lift,1,4,0.8,1796510739.553,1796510739.853,idle: reached the joint goal
+3,shoulder_lift,1,5,1.0,1796510740.454,1796510740.754,idle: reached the joint goal
+3,shoulder_lift,1,6,1.2,1796510741.354,1796510741.654,idle: reached the joint goal
+3,shoulder_lift,1,7,1.4,1796510742.235,1796510742.535,idle: reached the joint goal
+3,shoulder_lift,1,8,1.6,1796510743.136,1796510743.436,idle: reached the joint goal
+3,shoulder_lift,1,9,1.8,1796510744.036,1796510744.336,idle: reached the joint goal
+3,shoulder_lift,1,10,2.0,1796510744.937,1796510745.237,idle: reached the joint goal
+3,shoulder_lift,1,11,2.2,1796510745.837,1796510746.137,idle: reached the joint goal
+3,shoulder_lift,1,12,2.4,1796510746.738,1796510747.038,idle: reached the joint goal
+3,shoulder_lift,1,13,2.6,1796510747.638,1796510747.938,idle: reached the joint goal
+3,shoulder_lift,1,14,2.8,1796510748.539,1796510748.839,idle: reached the joint goal
+3,shoulder_lift,1,15,3.0,1796510749.439,1796510749.739,idle: reached the joint goal
+3,shoulder_lift,1,16,3.2,1796510750.340,1796510750.640,idle: reached the joint goal
+3,shoulder_lift,1,17,3.4,1796510751.240,1796510751.540,idle: reached the joint goal
+3,shoulder_lift,1,18,3.6,1796510752.141,1796510752.441,idle: reached the joint goal
+3,shoulder_lift,1,19,3.8,1796510753.042,1796510753.342,idle: reached the joint goal
+3,shoulder_lift,1,20,4.0,1796510753.942,1796510754.242,idle: reached the joint goal
+3,shoulder_lift,-1,0,0.0,1796510756.347,1796510756.647,start
+3,shoulder_lift,-1,1,-0.2,1796510757.248,1796510757.548,idle: reached the joint goal
+3,shoulder_lift,-1,2,-0.4,1796510758.148,1796510758.448,idle: reached the joint goal
+3,shoulder_lift,-1,3,-0.6,1796510759.049,1796510759.349,idle: reached the joint goal
+3,shoulder_lift,-1,4,-0.8,1796510759.950,1796510760.250,idle: reached the joint goal
+3,shoulder_lift,-1,5,-1.0,1796510760.850,1796510761.150,idle: reached the joint goal
+3,shoulder_lift,-1,6,-1.2,1796510761.851,1796510762.151,idle: reached the joint goal
+3,shoulder_lift,-1,7,-1.4,1796510762.752,1796510763.052,idle: reached the joint goal
+3,shoulder_lift,-1,8,-1.6,1796510763.652,1796510763.953,idle: reached the joint goal
+3,shoulder_lift,-1,9,-1.8,1796510764.553,1796510764.853,idle: reached the joint goal
+3,shoulder_lift,-1,10,-2.0,1796510765.454,1796510765.754,idle: reached the joint goal
+3,shoulder_lift,-1,11,-2.2,1796510766.354,1796510766.654,idle: reached the joint goal
+3,shoulder_lift,-1,12,-2.4,1796510767.235,1796510767.535,idle: reached the joint goal
+3,shoulder_lift,-1,13,-2.6,1796510768.136,1796510768.436,idle: reached the joint goal
+3,shoulder_lift,-1,14,-2.8,1796510769.036,1796510769.336,idle: reached the joint goal
+3,shoulder_lift,-1,15,-3.0,1796510769.937,1796510770.237,idle: reached the joint goal
+3,shoulder_lift,-1,16,-3.2,1796510770.837,1796510771.137,idle: reached the joint goal
+3,shoulder_lift,-1,17,-3.4,1796510771.838,1796510772.138,idle: reached the joint goal
+3,shoulder_lift,-1,18,-3.6,1796510772.739,1796510773.039,idle: reached the joint goal
+3,shoulder_lift,-1,19,-3.8,1796510773.639,1796510773.939,idle: reached the joint goal
+3,shoulder_lift,-1,20,-4.0,1796510774.540,1796510774.840,idle: reached the joint goal
+3,elbow_flex,1,0,0.0,1796510777.247,1796510777.547,start
+3,elbow_flex,1,1,0.2,1796510778.951,1796510779.251,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+3,elbow_flex,1,2,0.4,1796510780.554,1796510780.854,idle: joints stopped short of the goal: elbow_flex +2.4 deg
+3,elbow_flex,1,3,0.6,1796510782.237,1796510782.537,idle: joints stopped short of the goal: elbow_flex +2.2 deg
+3,elbow_flex,1,4,0.8,1796510783.841,1796510784.141,idle: joints stopped short of the goal: elbow_flex +2.0 deg
+3,elbow_flex,1,5,1.0,1796510785.444,1796510785.744,idle: joints stopped short of the goal: elbow_flex +1.8 deg
+3,elbow_flex,1,6,1.2,1796510787.048,1796510787.348,idle: joints stopped short of the goal: elbow_flex +1.6 deg
+3,elbow_flex,1,7,1.4,1796510788.550,1796510788.850,idle: joints stopped short of the goal: elbow_flex +1.4 deg
+3,elbow_flex,1,8,1.6,1796510790.153,1796510790.453,idle: joints stopped short of the goal: elbow_flex +1.2 deg
+3,elbow_flex,1,9,1.8,1796510791.053,1796510791.353,idle: reached the joint goal
+3,elbow_flex,1,10,2.0,1796510791.954,1796510792.254,idle: reached the joint goal
+3,elbow_flex,1,11,2.2,1796510792.854,1796510793.155,idle: reached the joint goal
+3,elbow_flex,1,12,2.4,1796510793.735,1796510794.035,idle: reached the joint goal
+3,elbow_flex,1,13,2.6,1796510794.636,1796510794.936,idle: reached the joint goal
+3,elbow_flex,1,14,2.8,1796510795.536,1796510795.836,idle: reached the joint goal
+3,elbow_flex,1,15,3.0,1796510796.437,1796510796.737,idle: reached the joint goal
+3,elbow_flex,1,16,3.2,1796510797.337,1796510797.637,idle: reached the joint goal
+3,elbow_flex,1,17,3.4,1796510798.238,1796510798.538,idle: reached the joint goal
+3,elbow_flex,1,18,3.6,1796510799.138,1796510799.438,idle: reached the joint goal
+3,elbow_flex,1,19,3.8,1796510800.039,1796510800.339,idle: reached the joint goal
+3,elbow_flex,1,20,4.0,1796510800.939,1796510801.239,idle: reached the joint goal
+3,elbow_flex,-1,0,0.0,1796510804.649,1796510804.949,start
+3,elbow_flex,-1,1,-0.2,1796510805.550,1796510805.850,idle: reached the joint goal
+3,elbow_flex,-1,2,-0.4,1796510806.450,1796510806.750,idle: reached the joint goal
+3,elbow_flex,-1,3,-0.6,1796510807.351,1796510807.651,idle: reached the joint goal
+3,elbow_flex,-1,4,-0.8,1796510808.853,1796510809.153,idle: joints stopped short of the goal: elbow_flex +1.0 deg
+3,elbow_flex,-1,5,-1.0,1796510810.436,1796510810.736,idle: joints stopped short of the goal: elbow_flex +1.2 deg
+3,elbow_flex,-1,6,-1.2,1796510811.939,1796510812.239,idle: joints stopped short of the goal: elbow_flex +1.4 deg
+3,elbow_flex,-1,7,-1.4,1796510813.441,1796510813.742,idle: joints stopped short of the goal: elbow_flex +1.6 deg
+3,elbow_flex,-1,8,-1.6,1796510814.944,1796510815.244,idle: joints stopped short of the goal: elbow_flex +1.8 deg
+3,elbow_flex,-1,9,-1.8,1796510816.648,1796510816.948,idle: joints stopped short of the goal: elbow_flex +2.0 deg
+3,elbow_flex,-1,10,-2.0,1796510818.251,1796510818.551,idle: joints stopped short of the goal: elbow_flex +2.2 deg
+3,elbow_flex,-1,11,-2.2,1796510819.854,1796510820.154,idle: joints stopped short of the goal: elbow_flex +2.4 deg
+3,elbow_flex,-1,12,-2.4,1796510821.537,1796510821.837,idle: joints stopped short of the goal: elbow_flex +2.6 deg
+3,elbow_flex,-1,13,-2.6,1796510823.240,1796510823.541,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+3,elbow_flex,-1,14,-2.8,1796510825.044,1796510825.344,idle: joints stopped short of the goal: elbow_flex +2.5 deg
+3,elbow_flex,-1,15,-3.0,1796510826.646,1796510826.946,idle: joints stopped short of the goal: elbow_flex +2.7 deg
+3,elbow_flex,-1,16,-3.2,1796510828.349,1796510828.649,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+3,elbow_flex,-1,17,-3.4,1796510830.052,1796510830.352,idle: joints stopped short of the goal: elbow_flex +3.0 deg
+3,elbow_flex,-1,18,-3.6,1796510831.935,1796510832.235,idle: joints stopped short of the goal: elbow_flex +2.8 deg
+3,elbow_flex,-1,19,-3.8,1796510833.538,1796510833.838,idle: joints stopped short of the goal: elbow_flex +2.9 deg
+3,elbow_flex,-1,20,-4.0,1796510835.341,1796510835.641,idle: joints stopped short of the goal: elbow_flex +2.9 deg
+3,wrist_flex,1,0,0.0,1796510837.847,1796510838.147,start
+3,wrist_flex,1,1,0.2,1796510838.747,1796510839.047,idle: reached the joint goal
+3,wrist_flex,1,2,0.4,1796510839.648,1796510839.948,idle: reached the joint goal
+3,wrist_flex,1,3,0.6,1796510840.548,1796510840.848,idle: reached the joint goal
+3,wrist_flex,1,4,0.8,1796510841.449,1796510841.749,idle: reached the joint goal
+3,wrist_flex,1,5,1.0,1796510842.349,1796510842.649,idle: reached the joint goal
+3,wrist_flex,1,6,1.2,1796510843.250,1796510843.550,idle: reached the joint goal
+3,wrist_flex,1,7,1.4,1796510844.150,1796510844.450,idle: reached the joint goal
+3,wrist_flex,1,8,1.6,1796510845.051,1796510845.351,idle: reached the joint goal
+3,wrist_flex,1,9,1.8,1796510845.951,1796510846.252,idle: reached the joint goal
+3,wrist_flex,1,10,2.0,1796510846.852,1796510847.152,idle: reached the joint goal
+3,wrist_flex,1,11,2.2,1796510847.752,1796510848.053,idle: reached the joint goal
+3,wrist_flex,1,12,2.4,1796510848.653,1796510848.953,idle: reached the joint goal
+3,wrist_flex,1,13,2.6,1796510849.553,1796510849.854,idle: reached the joint goal
+3,wrist_flex,1,14,2.8,1796510850.454,1796510850.754,idle: reached the joint goal
+3,wrist_flex,1,15,3.0,1796510851.355,1796510851.655,idle: reached the joint goal
+3,wrist_flex,1,16,3.2,1796510852.235,1796510852.535,idle: reached the joint goal
+3,wrist_flex,1,17,3.4,1796510853.136,1796510853.436,idle: reached the joint goal
+3,wrist_flex,1,18,3.6,1796510854.036,1796510854.336,idle: reached the joint goal
+3,wrist_flex,1,19,3.8,1796510854.937,1796510855.237,idle: reached the joint goal
+3,wrist_flex,1,20,4.0,1796510855.837,1796510856.137,idle: reached the joint goal
+3,wrist_flex,-1,0,0.0,1796510859.246,1796510859.546,start
+3,wrist_flex,-1,1,-0.2,1796510860.146,1796510860.446,idle: reached the joint goal
+3,wrist_flex,-1,2,-0.4,1796510861.047,1796510861.347,idle: reached the joint goal
+3,wrist_flex,-1,3,-0.6,1796510861.947,1796510862.247,idle: reached the joint goal
+3,wrist_flex,-1,4,-0.8,1796510862.848,1796510863.148,idle: reached the joint goal
+3,wrist_flex,-1,5,-1.0,1796510863.748,1796510864.048,idle: reached the joint goal
+3,wrist_flex,-1,6,-1.2,1796510864.649,1796510864.949,idle: reached the joint goal
+3,wrist_flex,-1,7,-1.4,1796510866.252,1796510866.552,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+3,wrist_flex,-1,8,-1.6,1796510867.755,1796510868.055,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+3,wrist_flex,-1,9,-1.8,1796510869.438,1796510869.738,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+3,wrist_flex,-1,10,-2.0,1796510871.040,1796510871.341,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+3,wrist_flex,-1,11,-2.2,1796510872.543,1796510872.844,idle: joints stopped short of the goal: wrist_flex +1.3 deg
+3,wrist_flex,-1,12,-2.4,1796510873.745,1796510874.045,idle: reached the joint goal
+3,wrist_flex,-1,13,-2.6,1796510875.247,1796510875.547,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+3,wrist_flex,-1,14,-2.8,1796510877.051,1796510877.351,idle: joints stopped short of the goal: wrist_flex +1.0 deg
+3,wrist_flex,-1,15,-3.0,1796510878.653,1796510878.953,idle: joints stopped short of the goal: wrist_flex +1.0 deg
+3,wrist_flex,-1,16,-3.2,1796510880.236,1796510880.536,idle: joints stopped short of the goal: wrist_flex +1.2 deg
+3,wrist_flex,-1,17,-3.4,1796510881.939,1796510882.239,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+3,wrist_flex,-1,18,-3.6,1796510883.441,1796510883.741,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+3,wrist_flex,-1,19,-3.8,1796510885.044,1796510885.344,idle: joints stopped short of the goal: wrist_flex +1.1 deg
+3,wrist_flex,-1,20,-4.0,1796510886.246,1796510886.546,idle: reached the joint goal
+3,wrist_roll,1,0,0.0,1796510888.350,1796510888.650,start
+3,wrist_roll,1,1,0.2,1796510889.251,1796510889.551,idle: reached the joint goal
+3,wrist_roll,1,2,0.4,1796510890.151,1796510890.451,idle: reached the joint goal
+3,wrist_roll,1,3,0.6,1796510891.052,1796510891.352,idle: reached the joint goal
+3,wrist_roll,1,4,0.8,1796510891.952,1796510892.252,idle: reached the joint goal
+3,wrist_roll,1,5,1.0,1796510892.853,1796510893.153,idle: reached the joint goal
+3,wrist_roll,1,6,1.2,1796510893.753,1796510894.053,idle: reached the joint goal
+3,wrist_roll,1,7,1.4,1796510894.654,1796510894.954,idle: reached the joint goal
+3,wrist_roll,1,8,1.6,1796510895.554,1796510895.854,idle: reached the joint goal
+3,wrist_roll,1,9,1.8,1796510896.455,1796510896.755,idle: reached the joint goal
+3,wrist_roll,1,10,2.0,1796510897.335,1796510897.635,idle: reached the joint goal
+3,wrist_roll,1,11,2.2,1796510898.236,1796510898.536,idle: reached the joint goal
+3,wrist_roll,1,12,2.4,1796510899.136,1796510899.436,idle: reached the joint goal
+3,wrist_roll,1,13,2.6,1796510900.037,1796510900.337,idle: reached the joint goal
+3,wrist_roll,1,14,2.8,1796510900.937,1796510901.237,idle: reached the joint goal
+3,wrist_roll,1,15,3.0,1796510901.838,1796510902.138,idle: reached the joint goal
+3,wrist_roll,1,16,3.2,1796510902.739,1796510903.039,idle: reached the joint goal
+3,wrist_roll,1,17,3.4,1796510903.639,1796510903.939,idle: reached the joint goal
+3,wrist_roll,1,18,3.6,1796510904.540,1796510904.840,idle: reached the joint goal
+3,wrist_roll,1,19,3.8,1796510905.441,1796510905.741,idle: reached the joint goal
+3,wrist_roll,1,20,4.0,1796510906.341,1796510906.641,idle: reached the joint goal
+3,wrist_roll,-1,0,0.0,1796510908.548,1796510908.848,start
+3,wrist_roll,-1,1,-0.2,1796510909.448,1796510909.748,idle: reached the joint goal
+3,wrist_roll,-1,2,-0.4,1796510910.349,1796510910.649,idle: reached the joint goal
+3,wrist_roll,-1,3,-0.6,1796510911.249,1796510911.549,idle: reached the joint goal
+3,wrist_roll,-1,4,-0.8,1796510912.150,1796510912.450,idle: reached the joint goal
+3,wrist_roll,-1,5,-1.0,1796510913.050,1796510913.350,idle: reached the joint goal
+3,wrist_roll,-1,6,-1.2,1796510913.951,1796510914.251,idle: reached the joint goal
+3,wrist_roll,-1,7,-1.4,1796510914.851,1796510915.152,idle: reached the joint goal
+3,wrist_roll,-1,8,-1.6,1796510915.752,1796510916.053,idle: reached the joint goal
+3,wrist_roll,-1,9,-1.8,1796510916.653,1796510916.953,idle: reached the joint goal
+3,wrist_roll,-1,10,-2.0,1796510917.554,1796510917.854,idle: reached the joint goal
+3,wrist_roll,-1,11,-2.2,1796510918.454,1796510918.754,idle: reached the joint goal
+3,wrist_roll,-1,12,-2.4,1796510919.355,1796510919.655,idle: reached the joint goal
+3,wrist_roll,-1,13,-2.6,1796510920.235,1796510920.535,idle: reached the joint goal
+3,wrist_roll,-1,14,-2.8,1796510921.136,1796510921.436,idle: reached the joint goal
+3,wrist_roll,-1,15,-3.0,1796510922.037,1796510922.337,idle: reached the joint goal
+3,wrist_roll,-1,16,-3.2,1796510922.937,1796510923.237,idle: reached the joint goal
+3,wrist_roll,-1,17,-3.4,1796510923.838,1796510924.138,idle: reached the joint goal
+3,wrist_roll,-1,18,-3.6,1796510924.739,1796510925.039,idle: reached the joint goal
+3,wrist_roll,-1,19,-3.8,1796510925.640,1796510925.940,idle: reached the joint goal
+3,wrist_roll,-1,20,-4.0,1796510926.540,1796510926.840,idle: reached the joint goal

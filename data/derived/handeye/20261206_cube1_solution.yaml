@@ -1,0 +1,69 @@
+# cube calibration, made by analysis/cube_solve.py. Transforms are 4x4 in m. X maps base_link to the camera frame, Y maps each marker frame to gripper_link. std in rad and m
+capture_file: data/raw/handeye/20261206_cube1_capture.yaml
+pooled_with: null
+start_from: data/derived/handeye/20261206_he1_solution.yaml
+rotation_length_m: 0.05
+joints: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll]
+markers_used: [1, 7, 8]
+fitted_markers: [1, 7, 8]
+fit_observations: {1: 14, 8: 13, 7: 15}
+X_camera_from_base:
+- [0.016108971, 0.999869087, -0.001519848, 0.016267841]
+- [-0.053178151, -0.000661139, -0.998584822, 0.194489666]
+- [-0.9984551, 0.016166997, 0.053160539, 0.580967989]
+- [0.0, 0.0, 0.0, 1.0]
+Y_gripper_link_to_marker:
+  1:
+  - [-0.128729647, 0.986289589, 0.103254656, 0.011080472]
+  - [0.990961232, 0.123974412, 0.051246283, 0.001138024]
+  - [0.037742741, 0.108918277, -0.993333929, -0.127413173]
+  - [0.0, 0.0, 0.0, 1.0]
+  7:
+  - [-0.125196162, 0.987144729, -0.099353943, -0.003658426]
+  - [0.035009083, 0.104475047, 0.993911127, 0.030918327]
+  - [0.991514138, 0.120955568, -0.047638906, -0.102685763]
+  - [0.0, 0.0, 0.0, 1.0]
+  8:
+  - [0.121144878, 0.990284064, 0.068274386, 0.004566641]
+  - [-0.036060819, 0.073126142, -0.99667055, -0.029473775]
+  - [-0.991979605, 0.118279502, 0.044569312, -0.105281832]
+  - [0.0, 0.0, 0.0, 1.0]
+offsets_deg: [0.0, 0.1666, -7.0334, -0.8336, 0.0]
+std: {X_rx: 0.001773, X_ry: 0.002115, X_rz: 0.001598, X_x: 0.000478, X_y: 0.000793,
+  X_z: 0.000475, off_shoulder_lift: 0.007003, off_elbow_flex: 0.007497, off_wrist_flex: 0.007896,
+  Y1_rx: 0.006054, Y1_ry: 0.006552, Y1_rz: 0.005914, Y1_x: 0.000497, Y1_y: 0.000484,
+  Y1_z: 0.000586, Y7_rx: 0.005815, Y7_ry: 0.006436, Y7_rz: 0.00574, Y7_x: 0.000486,
+  Y7_y: 0.000486, Y7_z: 0.000576, Y8_rx: 0.00625, Y8_ry: 0.006847, Y8_rz: 0.00614,
+  Y8_x: 0.000519, Y8_y: 0.000506, Y8_z: 0.000621}
+max_abs_corr_of_offsets: {off_shoulder_lift: 0.6537, off_elbow_flex: 0.8059, off_wrist_flex: 0.6474}
+condition_number: 76.66558745302956
+X_change_from_he1_mm_deg: [3.114, 0.465]
+errors:
+  fit_ID1: {n: 14, pos_mm_median: 2.159, pos_mm_max: 5.305, rot_deg_median: 0.489,
+    rot_deg_max: 2.034}
+  fit_ID7: {n: 15, pos_mm_median: 1.964, pos_mm_max: 5.047, rot_deg_median: 0.495,
+    rot_deg_max: 2.278}
+  fit_ID8: {n: 13, pos_mm_median: 1.589, pos_mm_max: 3.1, rot_deg_median: 0.867, rot_deg_max: 1.336}
+  test_ID1: {n: 1, pos_mm_median: 1.521, pos_mm_max: 1.521, rot_deg_median: 0.666,
+    rot_deg_max: 0.666}
+  test_ID7: {n: 2, pos_mm_median: 1.616, pos_mm_max: 1.846, rot_deg_median: 1.64,
+    rot_deg_max: 2.299}
+  test_ID8: {n: 2, pos_mm_median: 1.414, pos_mm_max: 1.646, rot_deg_median: 0.871,
+    rot_deg_max: 1.154}
+  he1_test_ID1: {n: 4, pos_mm_median: 1.295, pos_mm_max: 2.337, rot_deg_median: 0.375,
+    rot_deg_max: 0.524}
+  he1_test_ID1_he1_model: {n: 4, pos_mm_median: 1.328, pos_mm_max: 1.607, rot_deg_median: 0.662,
+    rot_deg_max: 0.717}
+relative_to_ID1:
+  1:
+    turn_deg: 0.0
+    turn_axis_in_ID1: [0.0, 0.0, -0.0]
+    offset_mm_in_ID1: [0.0, 0.0, -0.0]
+  7:
+    turn_deg: 84.952
+    turn_axis_in_ID1: [-0.0165, 0.9999, 0.0039]
+    offset_mm_in_ID1: [32.34, -8.15, -24.56]
+  8:
+    turn_deg: 95.118
+    turn_axis_in_ID1: [0.02, -0.9994, 0.0289]
+    offset_mm_in_ID1: [-28.66, -7.81, -24.23]

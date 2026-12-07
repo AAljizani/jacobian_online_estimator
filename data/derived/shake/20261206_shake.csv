@@ -1,0 +1,5 @@
+trial,part,joint_samples,marker_frames,shoulder_lift_shake_deg,elbow_flex_shake_deg,wrist_flex_shake_deg,wrist_roll_shake_deg,shoulder_pan_shake_deg,marker_y_shake_mm,marker_x_shake_mm,marker_z_shake_mm,lift_8_12hz_share,marker_y_8_12hz_share,goto_s
+20261206_shake_jump,moving,1905,1024,0.1408,0.1337,0.1065,0.0,0.0,1.3,0.177,0.319,0.55,0.746,10.0 9.5 9.9 9.5
+20261206_shake_jump,still,85,125,0.0604,0.1197,0.094,0.0,0.0,0.178,0.1,0.125,nan,nan,10.0 9.5 9.9 9.5
+20261206_shake_smooth,moving,1905,1009,0.1019,0.105,0.0862,0.0,0.0,0.924,0.084,0.242,0.136,0.173,9.8 9.5 10.1 9.5
+20261206_shake_smooth,still,90,135,0.0296,0.0559,0.0435,0.0,0.0,0.103,0.075,0.11,nan,nan,9.8 9.5 10.1 9.5

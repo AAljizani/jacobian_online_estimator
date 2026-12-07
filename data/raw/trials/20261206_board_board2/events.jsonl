@@ -1,0 +1,213 @@
+{"recv": 1796614165.0380123, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614165.3297865, "source": "controller", "t": 1796614165.329453, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614165.329842, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614165.8072567, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614165.8074284, "source": "controller", "t": 1796614165.807161, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614168.0145135, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614168.0147126, "source": "controller", "t": 1796614168.0144067, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614168.7072678, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614168.7074594, "source": "controller", "t": 1796614168.7071712, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614170.9191277, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614170.9193044, "source": "controller", "t": 1796614170.918978, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614171.6071832, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614171.6073506, "source": "controller", "t": 1796614171.6071012, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614173.8252783, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614173.8255234, "source": "controller", "t": 1796614173.8251498, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614174.507206, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614174.507354, "source": "controller", "t": 1796614174.5071146, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614176.7108305, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614176.7109835, "source": "controller", "t": 1796614176.71073, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614177.4072716, "source": "controller", "t": 1796614177.40711, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614177.4073164, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614179.6155925, "source": "controller", "t": 1796614179.6154313, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614179.6156657, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614180.3074303, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614180.307751, "source": "controller", "t": 1796614180.3073132, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614182.521277, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614182.5214405, "source": "controller", "t": 1796614182.521168, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614183.3074787, "source": "controller", "t": 1796614183.3073614, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614183.3075244, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614185.52733, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614185.5275314, "source": "controller", "t": 1796614185.5272212, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614186.2074907, "source": "controller", "t": 1796614186.2072263, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614186.2075474, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614188.4126182, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614188.412855, "source": "controller", "t": 1796614188.4124718, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614189.1074784, "source": "controller", "t": 1796614189.1070921, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614189.1075263, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614191.3183544, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614191.3186247, "source": "controller", "t": 1796614191.3185227, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614192.0072207, "source": "controller", "t": 1796614192.0070662, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614192.0072653, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614194.2234762, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614194.2236855, "source": "controller", "t": 1796614194.223357, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614194.9073896, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614194.9076395, "source": "controller", "t": 1796614194.9070811, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614197.1314278, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614197.1315823, "source": "controller", "t": 1796614197.1313345, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614197.807389, "source": "controller", "t": 1796614197.8071666, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614197.8074527, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614200.0281312, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614200.028292, "source": "controller", "t": 1796614200.0280313, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614200.707072, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614200.707223, "source": "controller", "t": 1796614200.7069666, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614202.914865, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614202.9150262, "source": "controller", "t": 1796614202.914758, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614203.6072328, "source": "controller", "t": 1796614203.6070929, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614203.607281, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614205.821166, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614205.8214042, "source": "controller", "t": 1796614205.821012, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614206.5073104, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614206.5074773, "source": "controller", "t": 1796614206.5072274, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614208.7296114, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614208.7298346, "source": "controller", "t": 1796614208.7294788, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614209.4071834, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614209.4073346, "source": "controller", "t": 1796614209.4070992, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614211.6163228, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614211.6164744, "source": "controller", "t": 1796614211.6162229, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614212.3072495, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614212.3074064, "source": "controller", "t": 1796614212.3071454, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614214.5222921, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614214.5224774, "source": "controller", "t": 1796614214.522175, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614215.2072682, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614215.207413, "source": "controller", "t": 1796614215.2071688, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614217.4291835, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614217.4293387, "source": "controller", "t": 1796614217.4290018, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614218.1072679, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614218.1074164, "source": "controller", "t": 1796614218.1071827, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614220.3154597, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614220.3156145, "source": "controller", "t": 1796614220.3153741, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614221.0072317, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614221.007386, "source": "controller", "t": 1796614221.007159, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614223.2223868, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614223.2225585, "source": "controller", "t": 1796614223.2222624, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614223.9074965, "source": "controller", "t": 1796614223.9072356, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614223.9075465, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614226.1293862, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614226.1295807, "source": "controller", "t": 1796614226.1293004, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614226.807156, "source": "controller", "t": 1796614226.8070464, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614226.8072002, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614229.0178854, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614229.018055, "source": "controller", "t": 1796614229.01777, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614229.7074306, "source": "controller", "t": 1796614229.7072723, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614229.707481, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614231.9258528, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614231.926085, "source": "controller", "t": 1796614231.9257138, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614232.6075993, "source": "controller", "t": 1796614232.6073315, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614232.6076646, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614234.8130164, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614234.813176, "source": "controller", "t": 1796614234.8129134, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614235.507234, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614235.5075977, "source": "controller", "t": 1796614235.5070565, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614237.719079, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614237.7192388, "source": "controller", "t": 1796614237.7189536, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614238.4072795, "source": "controller", "t": 1796614238.4071538, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614238.407324, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614240.6253736, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614240.6255558, "source": "controller", "t": 1796614240.625177, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614241.3072736, "source": "controller", "t": 1796614241.3070908, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614241.3073192, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614243.512391, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614243.5125418, "source": "controller", "t": 1796614243.5122938, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614244.2071583, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614244.2073083, "source": "controller", "t": 1796614244.2070692, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614246.4191124, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614246.41937, "source": "controller", "t": 1796614246.4189534, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614247.1075845, "source": "controller", "t": 1796614247.1071265, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614247.1076422, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614249.3259075, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614249.3260818, "source": "controller", "t": 1796614249.3257987, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614250.0073247, "source": "controller", "t": 1796614250.00716, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614250.0074153, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614252.2134495, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614252.2136, "source": "controller", "t": 1796614252.2133603, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614252.9074194, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614252.9076915, "source": "controller", "t": 1796614252.9071476, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614255.1195, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614255.1196637, "source": "controller", "t": 1796614255.1193883, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614255.8072743, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614255.807605, "source": "controller", "t": 1796614255.8071468, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614258.025397, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614258.0255747, "source": "controller", "t": 1796614258.0252638, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614258.707366, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614258.7076514, "source": "controller", "t": 1796614258.7071824, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614260.913127, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614260.9133523, "source": "controller", "t": 1796614260.912991, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614261.607256, "source": "controller", "t": 1796614261.607068, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614261.6073022, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614263.819457, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614263.8196824, "source": "controller", "t": 1796614263.8192983, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614264.5073557, "source": "controller", "t": 1796614264.507094, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614264.5074046, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614266.72573, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614266.725886, "source": "controller", "t": 1796614266.7256153, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614267.4072478, "source": "controller", "t": 1796614267.4070916, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614267.4073172, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614269.613061, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614269.613254, "source": "controller", "t": 1796614269.6129391, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614270.3072422, "source": "controller", "t": 1796614270.3070633, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614270.307285, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614272.5187652, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614272.518934, "source": "controller", "t": 1796614272.518654, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614273.2071533, "source": "controller", "t": 1796614273.2070384, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614273.207207, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614275.4254355, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614275.4256005, "source": "controller", "t": 1796614275.4253125, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614276.1076965, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614276.1078568, "source": "controller", "t": 1796614276.1071095, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614278.3315926, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614278.3317683, "source": "controller", "t": 1796614278.3314893, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614279.007211, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614279.0073624, "source": "controller", "t": 1796614279.0071058, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614281.218595, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614281.2187483, "source": "controller", "t": 1796614281.2184987, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614281.9073586, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614281.9075215, "source": "controller", "t": 1796614281.907276, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614284.1267688, "source": "controller", "t": 1796614284.1265852, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614284.1268153, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614284.8073597, "source": "controller", "t": 1796614284.8070824, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614284.807418, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614287.014147, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614287.0142977, "source": "controller", "t": 1796614287.0140502, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614287.707271, "source": "controller", "t": 1796614287.7070322, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614287.7073283, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614289.9198866, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614289.9201324, "source": "controller", "t": 1796614289.9197357, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614290.6073735, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614290.6075432, "source": "controller", "t": 1796614290.6072454, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614292.8262994, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614292.8265347, "source": "controller", "t": 1796614292.8261847, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614293.5072238, "source": "controller", "t": 1796614293.5070436, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614293.5072873, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614295.713497, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614295.713697, "source": "controller", "t": 1796614295.713377, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614296.5074008, "source": "controller", "t": 1796614296.5072327, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614296.5074623, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614298.7202702, "source": "controller", "t": 1796614298.720051, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614298.720335, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614299.4074068, "source": "controller", "t": 1796614299.4072626, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614299.4074545, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614301.631366, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614301.6316133, "source": "controller", "t": 1796614301.6311715, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614302.307244, "source": "controller", "t": 1796614302.3070796, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614302.3072894, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614304.5187006, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614304.5189261, "source": "controller", "t": 1796614304.5185666, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614305.2072484, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614305.207417, "source": "controller", "t": 1796614305.2071526, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614307.428148, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614307.4283888, "source": "controller", "t": 1796614307.4280026, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614308.1071582, "source": "controller", "t": 1796614308.1070275, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614308.107201, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614310.314738, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614310.314902, "source": "controller", "t": 1796614310.3146343, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614311.007285, "source": "controller", "t": 1796614311.0071847, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614311.0073345, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614313.2224252, "source": "controller", "t": 1796614313.2223268, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614313.2224708, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614313.907247, "source": "controller", "t": 1796614313.9070473, "event": "state", "state": "idle", "reason": "reached the joint goal"}
+{"recv": 1796614313.9072914, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614316.1302783, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796614316.1305192, "source": "controller", "t": 1796614316.1301684, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796614324.4074042, "source": "controller_state", "text": "idle: reached the joint goal"}
+{"recv": 1796614324.407585, "source": "controller", "t": 1796614324.407258, "event": "state", "state": "idle", "reason": "reached the joint goal"}

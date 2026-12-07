@@ -1,0 +1,1522 @@
+# cube calibration capture, made by scripts/cube_capture.py. p in m and R row by row (each marker in the camera frame, from marker_<id>/pose), joints in deg
+plan_file: data/handeye/20261206_cube1_plan.yaml
+plan_sha256: a56aa6fd7d625abf2fda1e3697e9339754adfff3403d0ddb47a8f46572032c2e
+trial_id: 20261206_cube_cube1
+made: '2026-12-06T19:19:07'
+status: complete
+operator: Abdullah
+markers: [1, 7, 8, 11]
+settle_s: 1.0
+record_s: 2.0
+min_seen: 0.9
+git_commit: b5d6c77773d0e994963cc3dcee793605e0c5bb30
+git_has_uncommitted_changes: true
+calibration_sha256: 11dc1280e7a4f9da3bd271c38b7d37e15f7c43c77ce2c826389b3136978f8128
+poses:
+- frames: 201
+  joint_readings: 100
+  joints_deg: [9.5385, -86.7253, 74.022, 30.5055, 8.2198]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 201
+      p: [-0.015249802294330032, 0.0028517874228225154, 0.32332187831275955]
+      R: [0.9744865421626827, 0.20213482566492083, -0.09755763115835683, 0.2052312903863537,
+        -0.9784497902303995, 0.022718394407154008, -0.09086306504939198, -0.04216064813898106,
+        -0.9949705438646568]
+      p_std_mm: [0.0072, 0.0109, 0.0679]
+      turn_from_mean_deg_median: 0.1351
+      turn_from_mean_deg_max: 0.3608
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 1
+  role: he1_test
+  goal_deg: [10.02, -86.32, 71.06, 29.37, 8.42]
+  expected_faces: [id1]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0, wrist_flex +1.1
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [8.3077, -87.4286, 82.3736, 29.011, -6.1978]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [-0.013409224364069794, 0.04022131991182188, 0.3177236791278609]
+      R: [0.9936281423468822, -0.05656020739805914, -0.09748875666132532, -0.044809754068276995,
+        -0.9919105401809502, 0.118766856564763, -0.10341760332082303, -0.11364164385040823,
+        -0.9881246763978488]
+      p_std_mm: [0.0062, 0.0098, 0.0857]
+      turn_from_mean_deg_median: 0.0926
+      turn_from_mean_deg_max: 0.2305
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 2
+  role: he1_test
+  goal_deg: [7.96, -87.88, 82.13, 28.06, -6.43]
+  expected_faces: [id1]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-6.1978, -86.9011, 90.2857, 18.4615, -5.1429]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.04615038672306705, 0.0523202097741271, 0.3115098094514339]
+      R: [0.9882413330521271, 0.0013572596738402336, 0.15289612648309162, -0.011151969858301618,
+        -0.9966575692886545, 0.08092788856699148, 0.1524949219339297, -0.08168137747252797,
+        -0.9849230687513391]
+      p_std_mm: [0.0108, 0.0108, 0.0641]
+      turn_from_mean_deg_median: 0.0788
+      turn_from_mean_deg_max: 0.2179
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 3
+  role: he1_test
+  goal_deg: [-6.69, -86.91, 90.12, 17.27, -4.69]
+  expected_faces: [id1]
+  goto: 'idle: joints stopped short of the goal: wrist_flex +1.2 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-6.1978, -72.2198, 74.3736, 30.5055, 1.5385]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.04773924656937055, 0.055974101745995986, 0.310000338041432]
+      R: [0.9770343996876432, 0.13857354233860983, 0.16186770891915528, 0.09091400707742227,
+        -0.9581363374980761, 0.2714947551664662, 0.1927133237327751, -0.2505436730981296,
+        -0.9487304373352657]
+      p_std_mm: [0.0154, 0.0182, 0.0958]
+      turn_from_mean_deg_median: 0.0715
+      turn_from_mean_deg_max: 0.2032
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 0.604
+      n: 122
+      p: [0.015008602675948033, 0.05815367658764704, 0.3517938355430421]
+      R: [0.2155273399133496, 0.17339074302271856, -0.9609805492224619, 0.3058794381331474,
+        -0.946570274151014, -0.10218847988410469, -0.9273541583867652, -0.2719197792138404,
+        -0.25704843628209606]
+      p_std_mm: [0.5129, 1.5531, 8.9954]
+      turn_from_mean_deg_median: 10.4289
+      turn_from_mean_deg_max: 154.26
+      usable: false
+      why: seen in 60 percent of frames; a frame turned 154.3 deg from the mean
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 4
+  role: he1_test
+  goal_deg: [-5.84, -72.06, 71.15, 30.64, 1.91]
+  expected_faces: [id1]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.2 deg'
+  temp_max_c: 34.0
+- frames: 0
+  joint_readings: 100
+  joints_deg: [-28.1635, -87.956, 91.6044, 15.4725, 2.1538]
+  joints_std_deg: [0.0305, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 0.0
+      n: 202
+      p: [0.13356059328902453, 0.046739655443347086, 0.3375143253422135]
+      R: [0.8394992108635132, 0.13800577478389, 0.5255430344756146, 0.13204614264788253,
+        -0.990029320092898, 0.04904856336539626, 0.5270719980907295, 0.028219700258728928,
+        -0.8493519631730732]
+      p_std_mm: [0.0821, 0.0337, 0.2018]
+      turn_from_mean_deg_median: 0.081
+      turn_from_mean_deg_max: 0.214
+      usable: false
+      why: seen in 0 percent of frames
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 0.0
+      n: 202
+      p: [0.09580061257914975, 0.050455487968171016, 0.34396014932528235]
+      R: [0.4422350904248561, 0.09598283304180559, -0.891748518674513, 0.03735181924446648,
+        -0.99536562809434, -0.08861212110929655, -0.8961210668185682, 0.005878959910456838,
+        -0.4437707419764431]
+      p_std_mm: [0.0533, 0.0308, 0.1836]
+      turn_from_mean_deg_median: 0.0689
+      turn_from_mean_deg_max: 0.1908
+      usable: false
+      why: seen in 0 percent of frames
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 5
+  role: fit
+  goal_deg: [-28.53, -88.49, 91.3, 14.49, 2.4]
+  expected_faces: [id1, minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-11.9121, -96.3956, 83.7802, 10.7253, 29.9341]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.07333890388048556, -0.039967527856852966, 0.33595635145443353]
+      R: [0.8157195392224255, 0.48754197276029054, 0.3112948090279646, 0.5688334274076576,
+        -0.7738074908206872, -0.278658391248942, 0.1050245932837165, 0.40438198766363953,
+        -0.9085400612294396]
+      p_std_mm: [0.0171, 0.0139, 0.0856]
+      turn_from_mean_deg_median: 0.0421
+      turn_from_mean_deg_max: 0.1551
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 6
+  role: fit
+  goal_deg: [-11.49, -97.06, 80.8, 9.58, 30.09]
+  expected_faces: [id1]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0, wrist_flex +1.1
+    deg'
+  temp_max_c: 34.0
+- frames: 4
+  joint_readings: 100
+  joints_deg: [-16.6593, -66.7692, 70.0659, 23.2967, 30.022]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.09899243638240149, 0.033520104891376176, 0.30989125476193774]
+      R: [0.7183603743671259, 0.5825558593968266, 0.3802460298563911, 0.5415508317498796,
+        -0.8113778912263226, 0.21997412179649503, 0.43667043542027917, 0.04790186125350825,
+        -0.8983453358916673]
+      p_std_mm: [0.0441, 0.0202, 0.1576]
+      turn_from_mean_deg_median: 0.0691
+      turn_from_mean_deg_max: 0.1729
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.06443546105761766, 0.019694910199853446, 0.32064702139754436]
+      R: [0.306747175424992, 0.5470255134021331, -0.7788897598864185, 0.1685559372139822,
+        -0.8366276343896599, -0.5211939153573054, -0.9367470663945023, 0.028588267920516885,
+        -0.3488375618229769]
+      p_std_mm: [0.0246, 0.0131, 0.1267]
+      turn_from_mean_deg_median: 0.0483
+      turn_from_mean_deg_max: 0.1099
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 7
+  role: fit
+  goal_deg: [-17.09, -66.66, 67.12, 23.67, 30.51]
+  expected_faces: [id1]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.9 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-23.0769, -97.4505, 87.2088, 44.8352, 12.967]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.1064006380052539, 0.08273214764082029, 0.34977835794016804]
+      R: [0.8066739910948642, 0.39899032069582085, 0.435986004456714, 0.2767610010577876,
+        -0.9068549751832548, 0.3178323493272361, 0.5221881082374196, -0.13572316669023315,
+        -0.8419612827434525]
+      p_std_mm: [0.076, 0.0645, 0.26]
+      turn_from_mean_deg_median: 0.0808
+      turn_from_mean_deg_max: 0.2542
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.06927844408024697, 0.07504496496893594, 0.35724314606951574]
+      R: [0.3631706747115668, 0.3616316576731776, -0.8586789884456796, 0.2909308599720992,
+        -0.9195375877320308, -0.2642155549241063, -0.8851363147817632, -0.15386087519739494,
+        -0.43915889531928115]
+      p_std_mm: [0.0269, 0.0289, 0.1361]
+      turn_from_mean_deg_median: 0.0504
+      turn_from_mean_deg_max: 0.1676
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 8
+  role: fit
+  goal_deg: [-23.58, -98.16, 86.91, 45.12, 12.51]
+  expected_faces: [id1, minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-15.2527, -99.5604, 87.9121, 50.1099, 16.9231]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.0772645735563928, 0.09579795877463232, 0.34632215633622904]
+      R: [0.8367070271753181, 0.446655485173092, 0.31689150862752874, 0.31764380455273056,
+        -0.8671662256371134, 0.38356896452078704, 0.4461207954183577, -0.22027622359000038,
+        -0.8674414223543974]
+      p_std_mm: [0.0417, 0.0517, 0.1796]
+      turn_from_mean_deg_median: 0.0721
+      turn_from_mean_deg_max: 0.2007
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.04165629244757675, 0.08514706937272983, 0.3578312806994525]
+      R: [0.24574492346944005, 0.408935346072823, -0.87885227161412, 0.35216288851955274,
+        -0.8823689776376215, -0.312099803351914, -0.9031006214916275, -0.23280221226405579,
+        -0.3608495495721137]
+      p_std_mm: [0.0266, 0.0486, 0.2194]
+      turn_from_mean_deg_median: 0.0568
+      turn_from_mean_deg_max: 0.1638
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 9
+  role: fit
+  goal_deg: [-14.78, -99.79, 87.69, 50.5, 17.3]
+  expected_faces: [id1, minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-42.6813, -71.1648, 65.5824, 19.5165, -5.2308]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.15324238079352, -0.012685554067283972, 0.36570671716100145]
+      R: [0.6451012913689176, -0.049468501256742535, -0.7624940598178892, -0.04190187131800213,
+        -0.9986907952265587, 0.029341586695230543, -0.7629472832733626, 0.013021632507323959,
+        -0.6463295444528585]
+      p_std_mm: [0.0685, 0.0088, 0.164]
+      turn_from_mean_deg_median: 0.1185
+      turn_from_mean_deg_max: 0.3715
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 10
+  role: test
+  goal_deg: [-43.2, -71.18, 62.56, 18.31, -5.7]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0, wrist_flex +1.2
+    deg'
+  temp_max_c: 34.0
+- frames: 32
+  joint_readings: 100
+  joints_deg: [-25.8022, -76.967, 65.1429, 16.5275, -24.9231]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [0.1215085464680115, -0.05629444279554632, 0.33661122119876136]
+      R: [0.8115468228348547, -0.3854856056894092, 0.4390815438536705, -0.3230479606371212,
+        -0.9222045811695467, -0.21255287718141608, 0.4868590858501569, 0.03065221486565836,
+        -0.8729425366248225]
+      p_std_mm: [0.0443, 0.0237, 0.1231]
+      turn_from_mean_deg_median: 0.0497
+      turn_from_mean_deg_max: 0.1777
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.09098497710044291, -0.033953740850835606, 0.3446277449216692]
+      R: [0.35451896703314467, -0.42255884851586883, -0.8341224859423795, -0.18423630129484353,
+        -0.9061426312999208, 0.38073943455603854, -0.9167187612888413, 0.01869629058929371,
+        -0.39909542896311545]
+      p_std_mm: [0.0564, 0.0271, 0.2185]
+      turn_from_mean_deg_median: 0.0686
+      turn_from_mean_deg_max: 0.1833
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 11
+  role: fit
+  goal_deg: [-25.34, -77.67, 62.21, 15.49, -25.23]
+  expected_faces: [id1, minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.9, wrist_flex +1.0
+    deg'
+  temp_max_c: 34.0
+- frames: 201
+  joint_readings: 100
+  joints_deg: [-18.7692, -73.7143, 62.5055, 18.4615, -24.9231]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 201
+      p: [0.0959838863353859, -0.05339325713699248, 0.3226080638381822]
+      R: [0.8690051265318034, -0.3694456574406553, 0.3291504158582905, -0.33135894928394305,
+        -0.9285397380116023, -0.16737742279885354, 0.36746610291411186, 0.036384902522708734,
+        -0.9293249173876313]
+      p_std_mm: [0.0262, 0.0171, 0.0839]
+      turn_from_mean_deg_median: 0.0425
+      turn_from_mean_deg_max: 0.1393
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 201
+      p: [0.06588211211201624, -0.031642270286486925, 0.3341318256110768]
+      R: [0.2422585911060173, -0.4091040932500271, -0.8797412209970614, -0.14110667708817537,
+        -0.9119673788332718, 0.3852329238591952, -0.9598956613697454, 0.03081137501060903,
+        -0.2786592515124783]
+      p_std_mm: [0.0331, 0.0152, 0.1633]
+      turn_from_mean_deg_median: 0.0445
+      turn_from_mean_deg_max: 0.0957
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 12
+  role: fit
+  goal_deg: [-18.3, -73.6, 59.61, 18.54, -24.93]
+  expected_faces: [id1, minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.9 deg'
+  temp_max_c: 34.0
+- frames: 203
+  joint_readings: 100
+  joints_deg: [-21.4066, -99.5604, 62.4176, 56.967, -22.5495]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 203
+      p: [0.08662544099793869, -0.012955527915861393, 0.37028564951586596]
+      R: [0.8905274301260889, -0.26096766564729446, 0.37263490668431104, -0.2957103928324537,
+        -0.9545128472603734, 0.03821763972003284, 0.3457112375435591, -0.14422587112406798,
+        -0.9271907238182469]
+      p_std_mm: [0.0179, 0.0078, 0.0792]
+      turn_from_mean_deg_median: 0.039
+      turn_from_mean_deg_max: 0.1127
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 203
+      p: [0.05439322716653781, 0.0029087941847182365, 0.3865081958411294]
+      R: [0.29286085539200624, -0.30697387975584156, -0.9055382689465464, 0.06403678746858277,
+        -0.9386387441880033, 0.3389049981335057, -0.9540082857238532, -0.15723976932320322,
+        -0.2552329244306467]
+      p_std_mm: [0.232, 0.1236, 2.223]
+      turn_from_mean_deg_median: 0.1825
+      turn_from_mean_deg_max: 3.355
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 13
+  role: fit
+  goal_deg: [-21.83, -99.86, 60.87, 57.18, -22.25]
+  expected_faces: [id1]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +1.5 deg'
+  temp_max_c: 34.0
+- frames: 0
+  joint_readings: 100
+  joints_deg: [-69.9341, -69.4945, 81.9341, 38.5055, -22.5495]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 0.0
+      n: 202
+      p: [0.18184487965100232, 0.1309987247434185, 0.4548483876728524]
+      R: [0.720725527444817, 0.39694017026165274, -0.5683249205534106, 0.5842113923898532,
+        -0.7891146499901507, 0.1897237944297745, -0.3731645254995432, -0.46876067497559193,
+        -0.800632041892609]
+      p_std_mm: [0.1518, 0.1035, 0.3785]
+      turn_from_mean_deg_median: 0.1537
+      turn_from_mean_deg_max: 0.448
+      usable: false
+      why: seen in 0 percent of frames
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 14
+  role: fit
+  goal_deg: [-70.38, -69.41, 81.69, 37.63, -22.42]
+  expected_faces: [minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-85.5824, -73.3626, 59.8681, 21.6264, -25.0989]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.2347458454247047, -0.027915661602771414, 0.5095522688414541]
+      R: [0.9868868255517691, -0.1348761390921835, -0.08867254736353139, -0.0967792728551779,
+        -0.9340844268927143, 0.3436859842678081, -0.1291826842033203, -0.33059750534463367,
+        -0.9348888295203499]
+      p_std_mm: [0.2068, 0.0296, 0.4531]
+      turn_from_mean_deg_median: 0.2419
+      turn_from_mean_deg_max: 0.8561
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 15
+  role: fit
+  goal_deg: [-85.93, -74.17, 56.79, 20.24, -25.58]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.1, wrist_flex +1.4
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-75.3846, -99.9121, 68.4835, 11.8681, -23.2527]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.17437294048529353, -0.09315000137124665, 0.4890004213373544]
+      R: [0.792377640258156, -0.6033998819472334, -0.08970093469402093, -0.5605215203084383,
+        -0.7781824785677048, 0.28328017106981, -0.24073491747154846, -0.17418556919644226,
+        -0.9548330152407165]
+      p_std_mm: [0.1327, 0.0731, 0.3825]
+      turn_from_mean_deg_median: 0.3069
+      turn_from_mean_deg_max: 0.8517
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 16
+  role: fit
+  goal_deg: [-75.06, -100.11, 68.49, 10.82, -22.94]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: wrist_flex +1.0 deg'
+  temp_max_c: 34.0
+- frames: 201
+  joint_readings: 100
+  joints_deg: [-86.9011, -95.8681, 58.1978, 48.4396, 7.1648]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 201
+      p: [0.1893278017115576, -0.04015968456040272, 0.5177555571074178]
+      R: [0.9949307113525607, -0.07142645874600398, -0.07078941021432869, -0.08323236015140334,
+        -0.9799456463026246, -0.18104945323352634, -0.05643805304149099, 0.1860236309814891,
+        -0.980923011701402]
+      p_std_mm: [0.1739, 0.0439, 0.471]
+      turn_from_mean_deg_median: 0.2307
+      turn_from_mean_deg_max: 0.7821
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 17
+  role: test
+  goal_deg: [-87.09, -95.38, 55.65, 48.54, 7.53]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.5 deg'
+  temp_max_c: 34.0
+- frames: 201
+  joint_readings: 100
+  joints_deg: [-86.8132, -102.022, 58.1978, 51.1648, 23.6923]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 201
+      p: [0.1774318469928068, -0.05474869637481922, 0.5234803425384783]
+      R: [0.9895492274120206, -0.11633700236504854, -0.08519406322618117, -0.142486834438114,
+        -0.8795925282881447, -0.4538881868824903, -0.022132070397440806, 0.4612837370430305,
+        -0.8869765979999353]
+      p_std_mm: [0.1558, 0.0502, 0.462]
+      turn_from_mean_deg_median: 0.1531
+      turn_from_mean_deg_max: 0.3694
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 18
+  role: fit
+  goal_deg: [-86.81, -102.28, 57.74, 51.58, 24.11]
+  expected_faces: [minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 0
+  joint_readings: 100
+  joints_deg: [-84.2637, -70.6374, 76.1319, 53.2747, 25.8022]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 0.0
+      n: 202
+      p: [0.19821528097326982, 0.11849287618959514, 0.5016866929119669]
+      R: [0.7234399809776917, 0.6467981931215485, 0.24142636827342664, 0.6851233410187654,
+        -0.6294954400523841, -0.3665262590109186, -0.08509172412333327, 0.4305665898882007,
+        -0.8985387082133772]
+      p_std_mm: [0.157, 0.0945, 0.4105]
+      turn_from_mean_deg_median: 0.1359
+      turn_from_mean_deg_max: 0.3534
+      usable: false
+      why: seen in 0 percent of frames
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 19
+  role: fit
+  goal_deg: [-83.95, -70.37, 75.91, 53.41, 26.18]
+  expected_faces: [minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 0
+  joint_readings: 100
+  joints_deg: [-73.978, -68.8791, 67.1648, 55.2967, 31.8681]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 0.0
+      n: 202
+      p: [0.19949721184309677, 0.084681588552558, 0.4707450947862727]
+      R: [0.7590789741655, 0.6388312350807462, 0.125274754300543, 0.616137479930015,
+        -0.6428748246296954, -0.45506764956743495, -0.21017544291696688, 0.4226187560231419,
+        -0.881600629679964]
+      p_std_mm: [0.205, 0.0861, 0.4947]
+      turn_from_mean_deg_median: 0.1605
+      turn_from_mean_deg_max: 0.4929
+      usable: false
+      why: seen in 0 percent of frames
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 20
+  role: fit
+  goal_deg: [-73.68, -68.59, 64.12, 55.58, 32.1]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-85.8462, -99.3846, 67.0769, 14.3297, 24.4835]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.17476982656263462, -0.11134742837868469, 0.5240014466752241]
+      R: [0.8354305158428167, -0.4808563717154891, -0.26614470308315363, -0.549591884504902,
+        -0.7290424306486749, -0.40797781165183733, 0.0021479490113154864, 0.4871080825591866,
+        -0.8733390534154293]
+      p_std_mm: [0.1486, 0.0962, 0.4486]
+      turn_from_mean_deg_median: 0.1611
+      turn_from_mean_deg_max: 0.4772
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 21
+  role: fit
+  goal_deg: [-86.1, -99.66, 65.47, 13.23, 24.21]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +1.6, wrist_flex +1.1
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-73.8022, -101.4945, 71.9121, 11.1648, 26.1538]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.16782608773004073, -0.10522950860879887, 0.4917992566771487]
+      R: [0.8095125864582601, -0.3635004084889521, -0.4610388545383373, -0.5610681265252124,
+        -0.7102313066341289, -0.4251753149869644, -0.17289282739068507, 0.6028589753044585,
+        -0.7788896751990702]
+      p_std_mm: [0.135, 0.0867, 0.4032]
+      turn_from_mean_deg_median: 0.119
+      turn_from_mean_deg_max: 0.3429
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 22
+  role: fit
+  goal_deg: [-73.51, -101.55, 71.92, 10.02, 26.51]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: wrist_flex +1.1 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-79.7802, -67.8242, 59.4286, 11.2527, 26.5055]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.23952147352164602, -0.0663959231627266, 0.49342470805947297]
+      R: [0.9695217696875675, -0.1205101276846379, -0.21331865185051185, -0.21381566214730277,
+        -0.841282165752421, -0.49651503522796525, -0.11962608713152059, 0.5269930044244887,
+        -0.841408326893223]
+      p_std_mm: [0.2104, 0.0584, 0.4338]
+      turn_from_mean_deg_median: 0.1781
+      turn_from_mean_deg_max: 0.4648
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 23
+  role: fit
+  goal_deg: [-80.16, -67.54, 56.74, 11.14, 26.9]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.7 deg'
+  temp_max_c: 34.0
+- frames: 0
+  joint_readings: 100
+  joints_deg: [-79.8681, -67.2967, 93.978, 11.8681, 24.0273]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0345]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 0.0
+      n: 202
+      p: [0.22494905501291051, 0.11618726975386895, 0.48273805180997126]
+      R: [0.904324216667624, 0.42476094042809076, 0.042140890298278194, 0.4005701423419212,
+        -0.8104053754760739, -0.4275355990600721, -0.14744921909817116, 0.4035111781427198,
+        -0.9030157567292018]
+      p_std_mm: [0.194, 0.1016, 0.4225]
+      turn_from_mean_deg_median: 0.1902
+      turn_from_mean_deg_max: 0.5497
+      usable: false
+      why: seen in 0 percent of frames
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 24
+  role: fit
+  goal_deg: [-79.88, -67.29, 93.83, 11.92, 23.63]
+  expected_faces: [minus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [-89.1868, -100.6154, 80.1758, 50.6374, -26.1538]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8:
+      seen: 1.0
+      n: 202
+      p: [0.1991477498679474, 0.07176534927853483, 0.5189257066413271]
+      R: [0.9513743499017319, 0.23206145962464042, -0.20256930988167593, 0.28810550431195764,
+        -0.9030567314986875, 0.3185651551567732, -0.10900488399246022, -0.3614360505702051,
+        -0.9260031947104731]
+      p_std_mm: [0.1802, 0.0637, 0.463]
+      turn_from_mean_deg_median: 0.2205
+      turn_from_mean_deg_max: 0.6123
+      usable: true
+      why: ok
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 25
+  role: fit
+  goal_deg: [-89.69, -100.84, 77.11, 50.76, -26.33]
+  expected_faces: [minus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.1 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [27.1209, -71.6923, 58.3736, 45.8901, -26.1538]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [-0.08896411834207707, 0.02105141832076904, 0.34330626790121244]
+      R: [0.7791720074373251, -0.45656366278232124, -0.42946548714987565, -0.36997868631964553,
+        -0.8880680894203205, 0.2728568126738481, -0.5059711004546389, -0.05370931371869513,
+        -0.86087662015215]
+      p_std_mm: [0.0273, 0.0108, 0.1049]
+      turn_from_mean_deg_median: 0.0337
+      turn_from_mean_deg_max: 0.0883
+      usable: true
+      why: ok
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.051014866270206884, 0.010986618698384975, 0.3517775709791867]
+      R: [0.4942641339618089, -0.4681795800795505, 0.7324690073139741, -0.2962613276628123,
+        -0.8828627275217251, -0.3643935099372223, 0.8172711860884674, -0.036895597968275226,
+        -0.5750708854046716]
+      p_std_mm: [0.0204, 0.0076, 0.1313]
+      turn_from_mean_deg_median: 0.0492
+      turn_from_mean_deg_max: 0.1184
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [0.006169992696358814, -0.02457464525837879, 0.4552344739596363]
+      R: [0.4868038267284444, -0.13687762368178283, 0.86272043584105, -0.35742024187009935,
+        -0.9323958027329543, 0.05374790923830456, 0.7970400272157372, -0.3345184347404454,
+        -0.502816678158889]
+      p_std_mm: [0.2023, 0.3518, 3.5295]
+      turn_from_mean_deg_median: 1.0018
+      turn_from_mean_deg_max: 121.4769
+      usable: false
+      why: a frame turned 121.5 deg from the mean
+  n: 26
+  role: fit
+  goal_deg: [27.58, -71.52, 55.26, 44.89, -26.71]
+  expected_faces: [id1, plus]
+  goto: '2 pieces, idle: joints stopped short of the goal: elbow_flex +3.1 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [35.7363, -91.9121, 58.989, 38.9451, -17.4505]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [-0.1032523110241574, -0.06521132441059062, 0.3916655691310881]
+      R: [0.8247943354768441, -0.10493874632088132, -0.5556097224544521, -0.24584615008542077,
+        -0.9514411496182169, -0.18525498455194708, -0.5091895272425467, 0.2893917730927525,
+        -0.8105420575224611]
+      p_std_mm: [0.0253, 0.0199, 0.0957]
+      turn_from_mean_deg_median: 0.0284
+      turn_from_mean_deg_max: 0.0883
+      usable: true
+      why: ok
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.06324535376577033, -0.060329675753420235, 0.39451454519161117]
+      R: [0.6292633638868822, -0.11532859079695079, 0.7685876235111753, 0.1721185828920196,
+        -0.9436930959751875, -0.2825217408130022, 0.7578936681969373, 0.3100687935822558,
+        -0.5739812984352674]
+      p_std_mm: [0.0267, 0.0284, 0.1655]
+      turn_from_mean_deg_median: 0.0639
+      turn_from_mean_deg_max: 0.2061
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [0.011459242990690944, -0.04372486443707192, 0.4844685628546649]
+      R: [0.5858254454429536, 0.04958670095005957, 0.8089188504173042, 0.11934779957266956,
+        -0.9925226459392327, -0.025591014730668743, 0.8016013037718478, 0.1115345524340901,
+        -0.5873630848160283]
+      p_std_mm: [0.0156, 0.0502, 0.4986]
+      turn_from_mean_deg_median: 0.0995
+      turn_from_mean_deg_max: 0.2557
+      usable: true
+      why: ok
+  n: 27
+  role: fit
+  goal_deg: [36.14, -92.1, 58.68, 37.8, -17.19]
+  expected_faces: [id1, plus]
+  goto: 'idle: joints stopped short of the goal: wrist_flex +1.1 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [37.3187, -81.6264, 66.4615, 46.5055, -6.2857]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [-0.11544448008790857, 0.03170843991511515, 0.36921703160228614]
+      R: [0.8140718093547157, -0.2021890669395659, -0.5444324296219386, -0.06918207261287108,
+        -0.9645273257384438, 0.2547565087153512, -0.5766289361824697, -0.1697251281158893,
+        -0.7991823639465017]
+      p_std_mm: [0.0376, 0.0131, 0.1084]
+      turn_from_mean_deg_median: 0.0365
+      turn_from_mean_deg_max: 0.0872
+      usable: true
+      why: ok
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.07581976163166118, 0.03211498213509023, 0.37331527295727424]
+      R: [0.6116022006169811, -0.2129538829574622, 0.7619667918838753, -0.2530926469060318,
+        -0.9651475490286113, -0.06659069519206479, 0.7495911287379033, -0.15212117649230633,
+        -0.6441834268126063]
+      p_std_mm: [0.0375, 0.0206, 0.1743]
+      turn_from_mean_deg_median: 0.0638
+      turn_from_mean_deg_max: 0.1995
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.005528054740476075, -0.010877127275957134, 0.4635543327691544]
+      R: [0.5731346191379629, -0.21120274310774298, 0.7917765528539894, -0.32173398305172396,
+        -0.9466268361478583, -0.019618288262959388, 0.7536603694604449, -0.24349750386494803,
+        -0.6104957109728819]
+      p_std_mm: [0.0119, 0.0144, 0.4389]
+      turn_from_mean_deg_median: 0.1121
+      turn_from_mean_deg_max: 0.2525
+      usable: true
+      why: ok
+  n: 28
+  role: fit
+  goal_deg: [37.85, -81.38, 66.53, 46.85, -5.83]
+  expected_faces: [id1, plus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 201
+  joint_readings: 100
+  joints_deg: [34.8571, -90.5934, 81.9341, 26.3736, -18.7692]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 201
+      p: [-0.11554755693921151, 0.019934084820263848, 0.3575767748296259]
+      R: [0.7991111239494386, -0.23731546667499653, -0.5523610964370078, -0.27227216273364424,
+        -0.9620242646769389, 0.01942121451247847, -0.5359937322213841, 0.13487284177930145,
+        -0.8333786867743656]
+      p_std_mm: [0.0334, 0.0117, 0.0954]
+      turn_from_mean_deg_median: 0.0326
+      turn_from_mean_deg_max: 0.1034
+      usable: true
+      why: ok
+    7:
+      seen: 1.0
+      n: 201
+      p: [-0.07619634396024567, 0.01967277981805836, 0.3629675633407832]
+      R: [0.6190101568870803, -0.2463824538319882, 0.7457359533470016, -0.03455267058911952,
+        -0.9571428153408219, -0.2875478116706959, 0.7846225453208653, 0.15222784727235167,
+        -0.6009942960536592]
+      p_std_mm: [0.0377, 0.0097, 0.1696]
+      turn_from_mean_deg_median: 0.0605
+      turn_from_mean_deg_max: 0.191
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 201
+      p: [-0.003555086828764446, 0.011239615394730966, 0.4574397529061707]
+      R: [0.5672680566738841, -0.06831225982596352, 0.8206950633669643, -0.08942585409835035,
+        -0.9957705181973313, -0.02107348352310487, 0.8186635258127821, -0.06143704295038949,
+        -0.5709776889312719]
+      p_std_mm: [0.0111, 0.0149, 0.3468]
+      turn_from_mean_deg_median: 0.0938
+      turn_from_mean_deg_max: 0.2554
+      usable: true
+      why: ok
+  n: 29
+  role: fit
+  goal_deg: [34.48, -91.07, 81.75, 25.07, -19.24]
+  expected_faces: [id1, plus]
+  goto: 'idle: joints stopped short of the goal: wrist_flex +1.3 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [49.4505, -70.6374, 79.1209, 18.4615, -17.978]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 0.9752
+      n: 197
+      p: [-0.17288150891093115, 0.05461573060837067, 0.38736218562132213]
+      R: [0.620986307329391, -0.31490885975723215, -0.717780200448443, -0.27332666256023064,
+        -0.9452628481059402, 0.17824332673155285, -0.7346213593703177, 0.08550180136725327,
+        -0.6730682731490627]
+      p_std_mm: [1.0524, 0.2152, 2.2483]
+      turn_from_mean_deg_median: 0.2504
+      turn_from_mean_deg_max: 4.5806
+      usable: true
+      why: ok
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.132564154790817, 0.050212633584389606, 0.3767851153971957]
+      R: [0.7707984823128065, -0.31870629969628345, 0.5516303057285523, -0.20216319954658846,
+        -0.9434842597238048, -0.2626166262872734, 0.6041520838442581, 0.090905149399393,
+        -0.7916669207433858]
+      p_std_mm: [0.0723, 0.0249, 0.188]
+      turn_from_mean_deg_median: 0.1708
+      turn_from_mean_deg_max: 0.5918
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.04176570885685777, 0.02089111037158729, 0.45321963169860047]
+      R: [0.7323165876756271, -0.2142540507289432, 0.6463803966406818, -0.2612299745173189,
+        -0.9649806880982256, -0.02389920524109139, 0.6288651014556356, -0.15135215011262398,
+        -0.7626409448931253]
+      p_std_mm: [0.0268, 0.0164, 0.2598]
+      turn_from_mean_deg_median: 0.0962
+      turn_from_mean_deg_max: 0.3279
+      usable: true
+      why: ok
+  n: 30
+  role: test
+  goal_deg: [50.01, -70.54, 75.97, 17.5, -17.56]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.2 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [64.9231, -81.1868, 65.4066, 33.8462, -0.2198]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.1564303052628867, 0.0006109325361833436, 0.43329417911434015]
+      R: [0.898538021048572, -0.03139783326036134, 0.4377711740129427, -0.04272645150809103,
+        -0.9989578808829774, 0.01605000197251991, 0.43681102901786073, -0.033125945848317837,
+        -0.8989431553997239]
+      p_std_mm: [0.0676, 0.0092, 0.1776]
+      turn_from_mean_deg_median: 0.4357
+      turn_from_mean_deg_max: 1.4404
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.048042828124290886, -0.021443437445816022, 0.48672751534009995]
+      R: [0.9014238985498662, -0.12151484786873969, 0.4155347119923889, -0.11922457506954638,
+        -0.9923655158402582, -0.0315623774545478, 0.4161976163106255, -0.021090868131357958,
+        -0.9090295481769659]
+      p_std_mm: [0.0339, 0.0168, 0.3256]
+      turn_from_mean_deg_median: 0.1753
+      turn_from_mean_deg_max: 0.6002
+      usable: true
+      why: ok
+  n: 31
+  role: test
+  goal_deg: [65.42, -81.59, 62.21, 34.19, 0.08]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.2 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [86.5495, -75.7363, 81.8462, 52.6593, 18.7692]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.1375135539991691, 0.1473657121229588, 0.5049087079466303]
+      R: [0.7219935932951413, -0.6141637121931626, 0.3186348786085479, -0.686761367096858,
+        -0.6921377284105631, 0.22204546735729574, 0.08416695256467331, -0.3791415296901407,
+        -0.9215029161973372]
+      p_std_mm: [0.0799, 0.0833, 0.2833]
+      turn_from_mean_deg_median: 0.1467
+      turn_from_mean_deg_max: 0.4117
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.0706220287066383, 0.04576538154339748, 0.5073585976261394]
+      R: [0.6635053928127876, -0.7448950116364301, 0.06994294351478687, -0.7434987833909823,
+        -0.6669057828818707, -0.04945943645907365, 0.08348744099850441, -0.01918589059395152,
+        -0.9963241183458514]
+      p_std_mm: [0.0355, 0.0229, 0.2461]
+      turn_from_mean_deg_median: 1.4762
+      turn_from_mean_deg_max: 11.3255
+      usable: false
+      why: a frame turned 11.3 deg from the mean
+  n: 32
+  role: fit
+  goal_deg: [87.0, -75.51, 81.73, 53.09, 18.92]
+  expected_faces: [plus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [86.5495, -71.1648, 78.6813, 45.7143, 32.3077]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 0.995
+      n: 201
+      p: [-0.1501747133569888, 0.1374069634440657, 0.5070882969439073]
+      R: [0.777690271614346, -0.4510805937516912, 0.4378631514263614, -0.6173710758481069,
+        -0.6793482311273339, 0.3966597226468957, 0.11853605418839581, -0.5788024523140719,
+        -0.8068066218448273]
+      p_std_mm: [0.1262, 0.1145, 0.4237]
+      turn_from_mean_deg_median: 0.0974
+      turn_from_mean_deg_max: 0.3286
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 0.995
+      n: 201
+      p: [-0.07848566449751947, 0.03832707873795315, 0.5077571986210228]
+      R: [0.6997581050730225, -0.6698346457618674, 0.24831460231264305, -0.6611336763339197,
+        -0.7389007026313923, -0.13010770026416543, 0.2706304794397852, -0.0731252281220913,
+        -0.9599019973988409]
+      p_std_mm: [0.0543, 0.0244, 0.3391]
+      turn_from_mean_deg_median: 0.4542
+      turn_from_mean_deg_max: 1.4214
+      usable: true
+      why: ok
+  n: 33
+  role: fit
+  goal_deg: [86.85, -71.08, 75.46, 44.62, 32.69]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.2, wrist_flex +1.1
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [86.5495, -73.3626, 68.1319, 58.2857, 32.6593]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.14407328156924995, 0.11114841738571282, 0.5090333996272274]
+      R: [0.7790728481699071, -0.446193728257646, 0.440405102272862, -0.6153377999273256,
+        -0.6786993436086902, 0.4009072124142082, 0.12002037004203397, -0.583333830536747,
+        -0.8033160977636999]
+      p_std_mm: [0.096, 0.0769, 0.3537]
+      turn_from_mean_deg_median: 0.0998
+      turn_from_mean_deg_max: 0.3334
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.07244207890332664, 0.012019464385339379, 0.5107925421473515]
+      R: [0.7172783927486025, -0.6564397835082615, 0.23366325753872424, -0.6735623849342981,
+        -0.7390793502606938, -0.008684907590279341, 0.17839680741986969, -0.15115728446177443,
+        -0.9722787946142505]
+      p_std_mm: [0.0392, 0.0113, 0.2337]
+      turn_from_mean_deg_median: 0.627
+      turn_from_mean_deg_max: 12.0701
+      usable: false
+      why: a frame turned 12.1 deg from the mean
+  n: 34
+  role: fit
+  goal_deg: [86.6, -74.02, 64.81, 58.47, 32.96]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.3 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [58.1538, -99.5604, 58.7253, 20.1319, 32.6593]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 0.9703
+      n: 196
+      p: [-0.11784999337899797, -0.14093528855082055, 0.4707819499672685]
+      R: [0.22737406231713814, 0.7325906555333678, -0.641569923866909, 0.5314186060252992,
+        -0.6454237681736746, -0.5486551053682286, -0.8160240811125175, -0.21619225449049817,
+        -0.5360649290363863]
+      p_std_mm: [0.4918, 0.432, 1.8957]
+      turn_from_mean_deg_median: 0.354
+      turn_from_mean_deg_max: 1.5104
+      usable: true
+      why: ok
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.10035472881012533, -0.10442779197988156, 0.454763493588172]
+      R: [0.6545713932109685, 0.726082622573629, 0.21057140448421008, 0.5982155333161348,
+        -0.667765357285092, 0.44297584957783603, 0.46224935574767895, -0.16399223398232715,
+        -0.8714540035505839]
+      p_std_mm: [0.0299, 0.0331, 0.1397]
+      turn_from_mean_deg_median: 0.1451
+      turn_from_mean_deg_max: 0.5395
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [0.0028401091905887535, -0.059925309184486984, 0.5050719981712501]
+      R: [0.7266897573751878, 0.4446603842972878, 0.5236402764900523, 0.5449554935706798,
+        -0.8372398126919425, -0.04531011002744372, 0.41826487606913276, 0.31828703819060966,
+        -0.8507337155460121]
+      p_std_mm: [0.0058, 0.0433, 0.3526]
+      turn_from_mean_deg_median: 0.1096
+      turn_from_mean_deg_max: 0.3233
+      usable: true
+      why: ok
+  n: 35
+  role: fit
+  goal_deg: [57.61, -99.78, 56.05, 19.05, 32.42]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.7, wrist_flex +1.1
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [64.3956, -102.022, 67.2527, 10.1099, 32.7473]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.11654569446915741, -0.09908922734202666, 0.46472921991683075]
+      R: [0.6696565887234762, 0.7389557650950748, 0.07419184868965721, 0.6527500366530046,
+        -0.6332800189886822, 0.415780960602089, 0.35422795320067363, -0.2300017277814372,
+        -0.906433539973458]
+      p_std_mm: [0.0523, 0.0487, 0.2123]
+      turn_from_mean_deg_median: 0.1511
+      turn_from_mean_deg_max: 0.4897
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.010987048144866788, -0.047681661795340294, 0.5036876003217774]
+      R: [0.7361082574559021, 0.5226948395249267, 0.43004039117186066, 0.5953455749605748,
+        -0.8022671169350664, -0.04394450431577859, 0.3220376991597384, 0.28837055643513276,
+        -0.9017395092271348]
+      p_std_mm: [0.0086, 0.0195, 0.211]
+      turn_from_mean_deg_median: 0.0987
+      turn_from_mean_deg_max: 0.406
+      usable: true
+      why: ok
+  n: 36
+  role: fit
+  goal_deg: [64.83, -102.12, 67.27, 9.31, 33.04]
+  expected_faces: [plus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [86.1099, -83.1209, 59.2527, 12.9231, 28.967]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.17652835204847234, -0.07678964910915007, 0.5098980136797094]
+      R: [0.8926865861983629, 0.43006210287485164, -0.13474882742485636, 0.44276056412283193,
+        -0.7810884135715376, 0.44029986718363995, 0.08410553893260793, -0.4527112521852751,
+        -0.8876816887069913]
+      p_std_mm: [0.1395, 0.0611, 0.4114]
+      turn_from_mean_deg_median: 0.1318
+      turn_from_mean_deg_max: 0.3658
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11: {seen: 0.0, n: 0, usable: false, why: not seen}
+  n: 37
+  role: fit
+  goal_deg: [86.52, -82.73, 56.45, 13.35, 28.63]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [87.6923, -94.989, 92.044, 52.044, -19.8242]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.15823167160273302, 0.1289463573258595, 0.5035409792983736]
+      R: [0.8137150485026283, -0.5492951759240581, -0.19011214991926112, -0.5807884867913151,
+        -0.7815593331203612, -0.22770538514297697, -0.023506455518008812, 0.29570224638817877,
+        -0.9549909046844186]
+      p_std_mm: [0.114, 0.0872, 0.3602]
+      turn_from_mean_deg_median: 0.1467
+      turn_from_mean_deg_max: 0.5767
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.0621822710956339, 0.056624601323234394, 0.5098991542587529]
+      R: [0.7808234529026182, -0.6234501754513117, 0.040306502291345074, -0.6230841281781542,
+        -0.7818275880653668, -0.022622814863803353, 0.045616933365834264, -0.007449917423781869,
+        -0.9989312259213223]
+      p_std_mm: [0.0387, 0.0336, 0.2934]
+      turn_from_mean_deg_median: 0.5485
+      turn_from_mean_deg_max: 14.5113
+      usable: false
+      why: a frame turned 14.5 deg from the mean
+  n: 38
+  role: fit
+  goal_deg: [88.0, -95.4, 91.83, 52.17, -20.12]
+  expected_faces: [plus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [87.6923, -97.0989, 62.4176, 40.0, -25.0989]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.15873100245251667, -0.0524833091059043, 0.5158455918109733]
+      R: [0.9890859998920968, 0.1464228788755289, 0.016408088226645245, 0.13996714971548715,
+        -0.8989671330001473, -0.41505094962669176, -0.04602262289324163, 0.41281767685904414,
+        -0.9096501986229255]
+      p_std_mm: [0.0829, 0.028, 0.27]
+      turn_from_mean_deg_median: 0.1094
+      turn_from_mean_deg_max: 0.2757
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.03804815435026147, -0.03565760733981336, 0.520059574828967]
+      R: [0.9756597324884791, 0.11796206904568027, 0.18485950521131211, 0.08374076189851719,
+        -0.9795247815167112, 0.18308109457640645, 0.2026710911727785, -0.16314457594753642,
+        -0.9655611198374416]
+      p_std_mm: [0.0385, 0.0335, 0.4619]
+      turn_from_mean_deg_median: 0.7946
+      turn_from_mean_deg_max: 2.7362
+      usable: true
+      why: ok
+  n: 39
+  role: fit
+  goal_deg: [87.27, -97.18, 59.59, 38.93, -25.37]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.1
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [61.2308, -95.5165, 65.2308, 16.3516, -25.6264]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.11635170502851248, -0.10460372791471557, 0.45069431358206363]
+      R: [0.8138460464226493, 0.20437912847737397, 0.543952005755151, 0.4700932542631224,
+        -0.7818264053699253, -0.4095849169130231, 0.3415654329971495, 0.5890472338524052,
+        -0.7323635786085351]
+      p_std_mm: [0.0742, 0.0616, 0.2723]
+      turn_from_mean_deg_median: 0.07
+      turn_from_mean_deg_max: 0.212
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.018411595818358644, -0.04599949496033012, 0.4961947215755301]
+      R: [0.7969272285536412, 0.36783802015520817, 0.47916822027145123, 0.4382383743795958,
+        -0.8979902843244598, -0.03950413244212808, 0.4157572844953443, 0.24147182068964596,
+        -0.8768336445426149]
+      p_std_mm: [0.0155, 0.0245, 0.2263]
+      turn_from_mean_deg_median: 0.1818
+      turn_from_mean_deg_max: 0.5231
+      usable: true
+      why: ok
+  n: 40
+  role: fit
+  goal_deg: [60.64, -95.04, 65.13, 15.16, -25.94]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: wrist_flex +1.2 deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [72.3077, -67.1209, 62.2418, 14.8571, -25.6264]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.19515355369270193, -0.03565490333216073, 0.4505674177491957]
+      R: [0.9711522735113204, -0.043129444139679854, 0.23452742420023137, 0.061749970300661525,
+        -0.9044753696452547, -0.42203228179008706, 0.23032629641806074, 0.42433967143466844,
+        -0.8757200696712721]
+      p_std_mm: [0.1453, 0.0298, 0.3419]
+      turn_from_mean_deg_median: 0.1413
+      turn_from_mean_deg_max: 0.4353
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.07869391374044087, -0.02782028159844421, 0.4880899505810783]
+      R: [0.9458459235570925, 0.007583795518824404, 0.3245273100001898, 0.01780699043897814,
+        -0.9994339277395364, -0.028543566256319965, 0.3241271355223698, 0.03277667049368273,
+        -0.9454455509913894]
+      p_std_mm: [0.043, 0.0175, 0.2665]
+      turn_from_mean_deg_median: 0.3489
+      turn_from_mean_deg_max: 0.8674
+      usable: true
+      why: ok
+  n: 41
+  role: fit
+  goal_deg: [72.55, -66.93, 59.34, 13.83, -25.85]
+  expected_faces: [plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.9, wrist_flex +1.0
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [89.3626, -68.0, 84.9231, 14.3297, -20.967]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1: {seen: 0.0, n: 0, usable: false, why: not seen}
+    7:
+      seen: 1.0
+      n: 202
+      p: [-0.20572393859242702, 0.08260969722962419, 0.5089066184565009]
+      R: [0.94700129404511, -0.28093951567163555, -0.15576115565529836, -0.31650497232252095,
+        -0.898900558111542, -0.30298909076380753, -0.05489218133767304, 0.33623024129448104,
+        -0.9401787453814554]
+      p_std_mm: [0.1588, 0.0661, 0.3891]
+      turn_from_mean_deg_median: 0.1679
+      turn_from_mean_deg_max: 0.5363
+      usable: true
+      why: ok
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.09214202222149318, 0.042565221060718784, 0.5111725063100246]
+      R: [0.9311996000472689, -0.36332677793953616, 0.029342073953318164, -0.3624561223525381,
+        -0.9314812010998428, -0.031118023182015453, 0.0386376013873667, 0.018341876394453324,
+        -0.9990849369945286]
+      p_std_mm: [0.075, 0.0403, 0.4045]
+      turn_from_mean_deg_median: 1.3974
+      turn_from_mean_deg_max: 19.6552
+      usable: false
+      why: a frame turned 19.7 deg from the mean
+  n: 42
+  role: fit
+  goal_deg: [89.56, -68.4, 84.67, 13.52, -20.51]
+  expected_faces: [plus]
+  goto: 'idle: reached the joint goal'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [30.7253, -68.0, 64.5275, 14.3297, 21.5824]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [-0.10559615419591989, -0.030391208744182614, 0.3284302599285111]
+      R: [0.812821537040818, 0.40130364045257966, -0.42222806287847425, 0.4141278492874039,
+        -0.9078494866339202, -0.0656310449643833, -0.4096575073975711, -0.12151007274310408,
+        -0.9041106286593327]
+      p_std_mm: [0.0268, 0.012, 0.084]
+      turn_from_mean_deg_median: 0.0295
+      turn_from_mean_deg_max: 0.0789
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [-0.007371129251999485, -0.024050227959532062, 0.4373833886284384]
+      R: [0.5062821373319986, 0.00018250166249060562, 0.8623678821197407, 0.025491237015844916,
+        -0.9995661647419815, -0.014753953314574728, 0.8619910639060853, 0.02945248709616602,
+        -0.5060671464834536]
+      p_std_mm: [0.0093, 0.0173, 0.2786]
+      turn_from_mean_deg_median: 0.0747
+      turn_from_mean_deg_max: 0.1827
+      usable: true
+      why: ok
+  n: 43
+  role: fit
+  goal_deg: [30.24, -69.06, 61.26, 14.51, 21.71]
+  expected_faces: [id1, plus]
+  goto: 'idle: joints stopped short of the goal: shoulder_lift +1.1, elbow_flex +3.3
+    deg'
+  temp_max_c: 34.0
+- frames: 202
+  joint_readings: 100
+  joints_deg: [29.1429, -99.6484, 58.1978, 42.5495, 22.4615]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  markers:
+    1:
+      seen: 1.0
+      n: 202
+      p: [-0.06694719779084427, -0.07797116568241232, 0.3923852667543572]
+      R: [0.7764828408745523, 0.49262082138335217, -0.39293653961801034, 0.431989199169387,
+        -0.8701241462780942, -0.23721151292635326, -0.45875890141595727, 0.014446328371230777,
+        -0.8884433431391185]
+      p_std_mm: [0.0165, 0.0236, 0.0958]
+      turn_from_mean_deg_median: 0.0316
+      turn_from_mean_deg_max: 0.0913
+      usable: true
+      why: ok
+    7: {seen: 0.0, n: 0, usable: false, why: not seen}
+    8: {seen: 0.0, n: 0, usable: false, why: not seen}
+    11:
+      seen: 1.0
+      n: 202
+      p: [0.028636309251110895, -0.04730393122841174, 0.520211431724386]
+      R: [0.6082135135753396, 0.14302975241779686, 0.7807808987338533, 0.24689319005188964,
+        -0.9689292329895843, -0.014828828821495658, 0.7544004736281262, 0.20178858089971155,
+        -0.624628925049216]
+      p_std_mm: [0.6673, 0.8987, 8.4387]
+      turn_from_mean_deg_median: 6.5619
+      turn_from_mean_deg_max: 117.654
+      usable: false
+      why: a frame turned 117.7 deg from the mean
+  n: 44
+  role: fit
+  goal_deg: [28.64, -99.88, 55.67, 42.83, 22.77]
+  expected_faces: [id1, plus]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.5 deg'
+  temp_max_c: 34.0

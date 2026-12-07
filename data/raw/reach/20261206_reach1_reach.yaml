@@ -1,0 +1,640 @@
+# shoulder reach limit, made by scripts/reach_limit.py. Joints in deg, loads in percent of max torque (signed), reach and height of the tip in base_link in mm, p in m and R row by row (marker ID 1 in the camera frame)
+trial_id: 20261206_reach_reach1
+made: '2026-12-06T18:19:51'
+status: 'stopped: goto: stopped: joint goal not reached in 15.0 s'
+plan_end: the model arm cannot reach 240 mm out
+operator: Abdullah
+settings:
+  start_deg: [3.21, -91.65, 78.24, 34.02, 3.21]
+  step_mm: 10.0
+  max_out_mm: 250.0
+  height_mm: 0.0
+  settle: 1.0
+  record: 2.0
+  max_lift_error: 3.0
+  max_load: 80.0
+  stop_temp: 50.0
+solution_file: data/derived/handeye/20261206_he1_solution.yaml
+solution_sha256: 41af781baf4e65e666c922e15525ead3129e339737680606eb9329950738aff0
+git_commit: b5d6c77773d0e994963cc3dcee793605e0c5bb30
+git_has_uncommitted_changes: true
+calibration_sha256: 11dc1280e7a4f9da3bd271c38b7d37e15f7c43c77ce2c826389b3136978f8128
+steps:
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -91.2088, 80.7912, 33.8462, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.007675965993872867, 0.032927516790809, 0.32255307285498014]
+  R: [0.9936792467519159, 0.11224330951565152, -0.0017303304650367127, 0.11189378593727926,
+    -0.9891112392393662, 0.09559674198939616, 0.00901860538923762, -0.09518611179861608,
+    -0.9954186400090641]
+  p_std_mm: [0.0076, 0.0069, 0.0607]
+  turn_from_mean_deg_median: 0.097
+  turn_from_mean_deg_max: 0.3025
+  ambiguity_median: 0.0999
+  ambiguity_max: 0.1162
+  reproj_px_median: 0.1998
+  usable: true
+  why: ok
+  out_mm: 0.0
+  reach_mm: 196.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -91.65, 78.24, 34.02, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.6 deg'
+  joint_error_deg: [-0.35, -0.441, -2.551, 0.174, 0.177]
+  load_mean_pct: [2.8, 3.2, 12.8, -2.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 3.2, 12.8, 2.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -83.7363, 79.7363, 27.8681, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.0075315842727397215, 0.034150036375185634, 0.31440056177603865]
+  R: [0.9936619891849438, 0.11237016925191509, 0.0029658576022435074, 0.11143947382546003,
+    -0.9882044421009404, 0.10503915596325665, 0.01473414139084521, -0.10404290304612167,
+    -0.9944636641945294]
+  p_std_mm: [0.0079, 0.0113, 0.0595]
+  turn_from_mean_deg_median: 0.1123
+  turn_from_mean_deg_max: 0.2803
+  ambiguity_median: 0.0773
+  ambiguity_max: 0.0984
+  reproj_px_median: 0.179
+  usable: true
+  why: ok
+  out_mm: 10.0
+  reach_mm: 206.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -83.59, 77.19, 27.01, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.5 deg'
+  joint_error_deg: [-0.35, 0.146, -2.546, -0.858, 0.177]
+  load_mean_pct: [2.8, -2.0, 12.8, 5.2, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.0, 12.8, 5.2, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -75.7363, 78.3297, 21.6264, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.007417221309816308, 0.03565660209893216, 0.3052149949347824]
+  R: [0.9936415645307488, 0.11247801154794346, 0.005013796476366621, 0.11110461005270833,
+    -0.9867713891899159, 0.11805926944225331, 0.018226542785767276, -0.11675154129356764,
+    -0.9929938926013869]
+  p_std_mm: [0.0075, 0.0107, 0.0586]
+  turn_from_mean_deg_median: 0.0872
+  turn_from_mean_deg_max: 0.2317
+  ambiguity_median: 0.0811
+  ambiguity_max: 0.1014
+  reproj_px_median: 0.2158
+  usable: true
+  why: ok
+  out_mm: 20.0
+  reach_mm: 216.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -75.53, 75.57, 20.57, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.1
+    deg'
+  joint_error_deg: [-0.35, 0.206, -2.76, -1.056, 0.177]
+  load_mean_pct: [2.8, -2.0, 13.6, 6.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.0, 13.6, 6.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -67.8242, 76.044, 15.9121, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.007277737348126559, 0.03536955145367173, 0.29580477591531956]
+  R: [0.9936060171213131, 0.11276798028167594, 0.005519543777588336, 0.11124137076938546,
+    -0.9861688308007129, 0.12286738617917588, 0.019298709015612023, -0.12146777259975675,
+    -0.9924077488865072]
+  p_std_mm: [0.0051, 0.0095, 0.0407]
+  turn_from_mean_deg_median: 0.0639
+  turn_from_mean_deg_max: 0.1878
+  ambiguity_median: 0.0789
+  ambiguity_max: 0.0936
+  reproj_px_median: 0.2323
+  usable: true
+  why: ok
+  out_mm: 30.0
+  reach_mm: 226.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -67.67, 73.43, 14.86, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.1
+    deg'
+  joint_error_deg: [-0.35, 0.154, -2.614, -1.052, 0.177]
+  load_mean_pct: [2.8, -2.0, 13.2, 6.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.0, 13.2, 6.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 201
+  frames_id1: 201
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -60.2637, 73.4066, 10.8132, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.0071876845123355305, 0.03397374774988289, 0.2864641264922225]
+  R: [0.9936589211232069, 0.11231051234836363, 0.005319519556608079, 0.11087232635905922,
+    -0.9866029714861556, 0.11967415720370359, 0.01868891971183482, -0.11832550642500748,
+    -0.9927989720025245]
+  p_std_mm: [0.007, 0.0109, 0.0514]
+  turn_from_mean_deg_median: 0.0914
+  turn_from_mean_deg_max: 0.2249
+  ambiguity_median: 0.0833
+  ambiguity_max: 0.0993
+  reproj_px_median: 0.2571
+  usable: true
+  why: ok
+  out_mm: 40.0
+  reach_mm: 236.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -60.15, 70.83, 9.93, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.6 deg'
+  joint_error_deg: [-0.35, 0.114, -2.577, -0.883, 0.177]
+  load_mean_pct: [2.8, 0.0, 12.8, 5.2, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 0.0, 12.8, 5.2, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -53.1429, 70.4176, 7.033, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.007041831661704717, 0.03516415790151817, 0.2770446520159668]
+  R: [0.9935835676005382, 0.1128008676632886, 0.008225475584849262, 0.11076743214158213,
+    -0.9852072603056148, 0.13075637735064843, 0.022853231083321608, -0.12900627308590243,
+    -0.9913804069748089]
+  p_std_mm: [0.0068, 0.0182, 0.0614]
+  turn_from_mean_deg_median: 0.0836
+  turn_from_mean_deg_max: 0.2709
+  ambiguity_median: 0.0478
+  ambiguity_max: 0.0615
+  reproj_px_median: 0.1732
+  usable: true
+  why: ok
+  out_mm: 50.0
+  reach_mm: 246.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -53.04, 67.84, 5.81, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.6, wrist_flex +1.2
+    deg'
+  joint_error_deg: [-0.35, 0.103, -2.578, -1.223, 0.177]
+  load_mean_pct: [2.8, 0.0, 12.8, 6.8, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 0.0, 12.8, 6.8, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 201
+  frames_id1: 201
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -46.4615, 67.0769, 3.4286, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.006914034040239312, 0.03426269105218339, 0.26746166714782493]
+  R: [0.9936338022123434, 0.11224878719639174, 0.009595669543090154, 0.11011525446168194,
+    -0.9856709120111058, 0.1277790434697041, 0.023801215008484183, -0.12590894721239088,
+    -0.99175623979685]
+  p_std_mm: [0.0136, 0.0171, 0.0614]
+  turn_from_mean_deg_median: 0.0897
+  turn_from_mean_deg_max: 0.2441
+  ambiguity_median: 0.0477
+  ambiguity_max: 0.07
+  reproj_px_median: 0.185
+  usable: true
+  why: ok
+  out_mm: 60.0
+  reach_mm: 256.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -46.34, 64.51, 2.44, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.6 deg'
+  joint_error_deg: [-0.35, 0.121, -2.567, -0.989, 0.177]
+  load_mean_pct: [2.8, 0.0, 12.8, 5.6, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 0.0, 12.8, 5.6, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 201
+  frames_id1: 201
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -40.044, 63.6484, 0.7912, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.006698434501477585, 0.03530303245658155, 0.2577735002301738]
+  R: [0.9936891098131589, 0.11176617385599294, 0.00950133781757146, 0.10947912758313971,
+    -0.9848115933906793, 0.13476069956388023, 0.02441871541187754, -0.1328700414122903,
+    -0.990832618777122]
+  p_std_mm: [0.0111, 0.0198, 0.0492]
+  turn_from_mean_deg_median: 0.0888
+  turn_from_mean_deg_max: 0.2949
+  ambiguity_median: 0.0387
+  ambiguity_max: 0.0517
+  reproj_px_median: 0.1727
+  usable: true
+  why: ok
+  out_mm: 70.0
+  reach_mm: 266.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -40.05, 60.88, -0.22, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.0
+    deg'
+  joint_error_deg: [-0.35, -0.006, -2.768, -1.011, 0.177]
+  load_mean_pct: [2.8, 0.0, 13.6, 6.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 0.0, 13.6, 6.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -34.1538, 59.8681, -1.2308, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.006436465094155568, 0.0356916690076157, 0.24805099498859137]
+  R: [0.993802598953489, 0.11061961211638303, 0.010940554305491845, 0.10806111125282349,
+    -0.984487955252224, 0.13822540359173757, 0.02606128446748806, -0.1361865168748904,
+    -0.9903403667797197]
+  p_std_mm: [0.0143, 0.0166, 0.06]
+  turn_from_mean_deg_median: 0.1051
+  turn_from_mean_deg_max: 0.2785
+  ambiguity_median: 0.0245
+  ambiguity_max: 0.0519
+  reproj_px_median: 0.1223
+  usable: true
+  why: ok
+  out_mm: 80.0
+  reach_mm: 276.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -34.11, 56.97, -2.25, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.9, wrist_flex +1.0
+    deg'
+  joint_error_deg: [-0.35, 0.044, -2.898, -1.019, 0.177]
+  load_mean_pct: [2.8, 0.0, 14.4, 6.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 0.0, 14.4, 6.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -28.6154, 55.6484, -2.8132, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.006240903326583927, 0.03480827340319921, 0.23812591075232165]
+  R: [0.9938808942165035, 0.11004058898512291, 0.009583156432533373, 0.10761225013334728,
+    -0.9841958114606297, 0.14063501813058524, 0.024907262648494383, -0.13874319255069553,
+    -0.9900151285653164]
+  p_std_mm: [0.0134, 0.0131, 0.0653]
+  turn_from_mean_deg_median: 0.1152
+  turn_from_mean_deg_max: 0.3112
+  ambiguity_median: 0.0281
+  ambiguity_max: 0.0434
+  reproj_px_median: 0.1551
+  usable: true
+  why: ok
+  out_mm: 90.0
+  reach_mm: 286.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -28.5, 52.82, -3.71, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, 0.115, -2.828, -0.897, 0.177]
+  load_mean_pct: [2.8, 0.0, 14.0, 5.2, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 0.0, 14.0, 5.2, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -22.989, 51.2527, -3.6923, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.005911621349393344, 0.03639915563222087, 0.22803320384271067]
+  R: [0.9939426423030171, 0.1093858284790274, 0.01061905549719682, 0.10665124584711241,
+    -0.9833671093748685, 0.14701918228235816, 0.02652424496483468, -0.1449960990084604,
+    -0.9890766379312443]
+  p_std_mm: [0.0132, 0.016, 0.0571]
+  turn_from_mean_deg_median: 0.098
+  turn_from_mean_deg_max: 0.3116
+  ambiguity_median: 0.0248
+  ambiguity_max: 0.045
+  reproj_px_median: 0.1591
+  usable: true
+  why: ok
+  out_mm: 100.0
+  reach_mm: 296.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -23.14, 48.42, -4.67, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, -0.151, -2.833, -0.978, 0.177]
+  load_mean_pct: [2.8, 2.0, 14.0, 5.6, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.0, 14.0, 5.6, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -17.6264, 46.5055, -4.3956, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.005678762919160808, 0.03635906037684202, 0.21793325165435973]
+  R: [0.9939105880642843, 0.10949397333720791, 0.012361744882492379, 0.10654038964497214,
+    -0.983560640437834, 0.14579990382649644, 0.028122736495699192, -0.1435950430354366,
+    -0.9892368651175736]
+  p_std_mm: [0.0174, 0.0183, 0.0753]
+  turn_from_mean_deg_median: 0.1161
+  turn_from_mean_deg_max: 0.359
+  ambiguity_median: 0.0222
+  ambiguity_max: 0.0415
+  reproj_px_median: 0.1588
+  usable: true
+  why: ok
+  out_mm: 110.0
+  reach_mm: 306.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -18.0, 43.79, -5.18, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.7 deg'
+  joint_error_deg: [-0.35, -0.374, -2.715, -0.784, 0.177]
+  load_mean_pct: [2.8, 2.8, 13.6, 4.8, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.8, 13.6, 4.8, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -12.7912, 41.7582, -4.3956, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.005384305825505491, 0.03707705103084975, 0.2080865817382551]
+  R: [0.9939843427452858, 0.10873887616373015, 0.013076053986974001, 0.10551997869723921,
+    -0.9827918044579714, 0.1516106961463429, 0.029337015406402135, -0.14931887322402854,
+    -0.9883537897059692]
+  p_std_mm: [0.0152, 0.0225, 0.0773]
+  turn_from_mean_deg_median: 0.1253
+  turn_from_mean_deg_max: 0.3116
+  ambiguity_median: 0.0169
+  ambiguity_max: 0.0355
+  reproj_px_median: 0.1406
+  usable: true
+  why: ok
+  out_mm: 120.0
+  reach_mm: 316.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -13.02, 38.91, -5.28, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, -0.229, -2.848, -0.884, 0.177]
+  load_mean_pct: [2.8, 2.4, 14.0, 5.2, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.4, 14.0, 5.2, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -7.8681, 36.5714, -4.3956, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.005012224659620767, 0.036121186298097, 0.1976103496034358]
+  R: [0.9939553240187637, 0.10890161623854805, 0.013901504788545259, 0.10563449787161318,
+    -0.9831664677284044, 0.14908068149114295, 0.029902620523393212, -0.14671105859846933,
+    -0.9887273125441364]
+  p_std_mm: [0.0215, 0.0268, 0.0753]
+  turn_from_mean_deg_median: 0.1365
+  turn_from_mean_deg_max: 0.3322
+  ambiguity_median: 0.0137
+  ambiguity_max: 0.0337
+  reproj_px_median: 0.1281
+  usable: true
+  why: ok
+  out_mm: 130.0
+  reach_mm: 326.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -8.17, 33.78, -5.0, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, -0.302, -2.791, -0.604, 0.177]
+  load_mean_pct: [2.8, 2.4, 14.0, 4.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 2.4, 14.0, 4.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, -2.9451, 31.1209, -4.2198, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.004679162159022679, 0.03493064718716525, 0.1870766402155434]
+  R: [0.994069272911722, 0.10810036240589244, 0.011857162412473447, 0.10529205360702892,
+    -0.9840054859559235, 0.14368989893468623, 0.027200443010649892, -0.14158924837840092,
+    -0.9895517271187314]
+  p_std_mm: [0.0208, 0.0244, 0.0817]
+  turn_from_mean_deg_median: 0.124
+  turn_from_mean_deg_max: 0.4004
+  ambiguity_median: 0.0189
+  ambiguity_max: 0.0403
+  reproj_px_median: 0.1938
+  usable: true
+  why: ok
+  out_mm: 140.0
+  reach_mm: 336.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, -3.38, 28.36, -4.37, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, -0.435, -2.761, -0.15, 0.177]
+  load_mean_pct: [2.8, 3.2, 13.6, 2.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 3.2, 13.6, 2.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, 1.8901, 25.4066, -3.6923, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.0041958341687596545, 0.03426788597558481, 0.1765356218620029]
+  R: [0.994102493208764, 0.10802219976381937, 0.009562288131208796, 0.1056582963318513,
+    -0.9846475908525454, 0.1389440399748349, 0.024424524813586358, -0.13711428148250376,
+    -0.9902540665915828]
+  p_std_mm: [0.0229, 0.0256, 0.0829]
+  turn_from_mean_deg_median: 0.1629
+  turn_from_mean_deg_max: 0.5301
+  ambiguity_median: 0.0172
+  ambiguity_max: 0.0375
+  reproj_px_median: 0.2009
+  usable: true
+  why: ok
+  out_mm: 150.0
+  reach_mm: 346.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 1.38, 22.62, -3.4, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, -0.51, -2.787, 0.292, 0.177]
+  load_mean_pct: [2.8, 3.6, 14.0, -2.4, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 3.6, 14.0, 2.4, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, 6.7253, 19.3407, -2.2857, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.003780498412849584, 0.03483653318257985, 0.16624003665934226]
+  R: [0.9941171785956124, 0.1075975449390234, 0.012401755689999475, 0.10464750936994494,
+    -0.983708848114284, 0.1461704516115892, 0.027927298540439384, -0.14401274410538656,
+    -0.989181679739101]
+  p_std_mm: [0.0357, 0.0432, 0.1163]
+  turn_from_mean_deg_median: 0.2211
+  turn_from_mean_deg_max: 0.6328
+  ambiguity_median: 0.0118
+  ambiguity_max: 0.026
+  reproj_px_median: 0.166
+  usable: true
+  why: ok
+  out_mm: 160.0
+  reach_mm: 356.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 6.18, 16.51, -2.08, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.8 deg'
+  joint_error_deg: [-0.35, -0.545, -2.831, 0.206, 0.177]
+  load_mean_pct: [2.8, 3.6, 14.0, -2.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 3.6, 14.0, 2.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 202
+  seen: 1.0
+  joint_readings: 100
+  joints_deg: [3.5604, 11.6484, 12.9231, -0.5275, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  p: [0.0034811651105454157, 0.03585324284989792, 0.15612944413345264]
+  R: [0.9941543125669713, 0.10692313817912014, 0.0149881728846991, 0.10350229897893926,
+    -0.9833164507888792, 0.1495862016164459, 0.030732343069917397, -0.14716045708644204,
+    -0.9886350807853941]
+  p_std_mm: [0.0338, 0.0363, 0.1316]
+  turn_from_mean_deg_median: 0.2571
+  turn_from_mean_deg_max: 0.6409
+  ambiguity_median: 0.0138
+  ambiguity_max: 0.0364
+  reproj_px_median: 0.2323
+  usable: true
+  why: ok
+  out_mm: 170.0
+  reach_mm: 366.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 11.07, 9.95, -0.41, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0 deg'
+  joint_error_deg: [-0.35, -0.578, -2.973, 0.117, 0.177]
+  load_mean_pct: [2.8, 4.0, 14.8, 0.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 4.0, 14.8, 0.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 0
+  seen: 0.0
+  joint_readings: 100
+  joints_deg: [3.5604, 16.8352, 5.8022, 1.4945, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  usable: false
+  why: marker ID 1 not seen
+  out_mm: 180.0
+  reach_mm: 376.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 16.14, 2.81, 1.67, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0 deg'
+  joint_error_deg: [-0.35, -0.695, -2.992, 0.175, 0.177]
+  load_mean_pct: [2.8, 4.4, 14.8, -2.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 4.4, 14.8, 2.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 0
+  seen: 0.0
+  joint_readings: 100
+  joints_deg: [3.5604, 22.2857, -2.1978, 4.1319, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  usable: false
+  why: marker ID 1 not seen
+  out_mm: 190.0
+  reach_mm: 386.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 21.5, -5.1, 4.21, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +2.9 deg'
+  joint_error_deg: [-0.35, -0.786, -2.902, 0.078, 0.177]
+  load_mean_pct: [2.8, 4.8, 14.4, 0.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 4.8, 14.4, 0.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 0
+  seen: 0.0
+  joint_readings: 100
+  joints_deg: [3.5604, 28.1758, -10.989, 7.2088, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  usable: false
+  why: marker ID 1 not seen
+  out_mm: 200.0
+  reach_mm: 396.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 27.35, -14.1, 7.36, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.1 deg'
+  joint_error_deg: [-0.35, -0.826, -3.111, 0.151, 0.177]
+  load_mean_pct: [2.8, 4.8, 15.2, -2.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 4.8, 15.2, 2.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 0
+  seen: 0.0
+  joint_readings: 100
+  joints_deg: [3.5604, 34.8571, -21.8901, 11.3407, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  usable: false
+  why: marker ID 1 not seen
+  out_mm: 210.0
+  reach_mm: 406.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 34.07, -24.9, 11.44, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.0 deg'
+  joint_error_deg: [-0.35, -0.787, -3.01, 0.099, 0.177]
+  load_mean_pct: [2.8, 4.8, 14.8, 0.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 4.8, 14.8, 0.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 201
+  frames_id1: 0
+  seen: 0.0
+  joint_readings: 100
+  joints_deg: [3.5604, 43.6484, -36.3077, 17.4066, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  usable: false
+  why: marker ID 1 not seen
+  out_mm: 220.0
+  reach_mm: 416.0
+  tip_z_mm: 152.0
+  goal_deg: [3.21, 42.77, -39.56, 17.4, 3.21]
+  goto: 'idle: joints stopped short of the goal: elbow_flex +3.3 deg'
+  joint_error_deg: [-0.35, -0.878, -3.252, -0.007, 0.177]
+  load_mean_pct: [2.8, 5.2, 16.0, 0.0, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 5.2, 16.0, 0.0, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
+- quality_rows: 202
+  frames_id1: 0
+  seen: 0.0
+  joint_readings: 100
+  joints_deg: [3.5604, 59.9121, -63.6484, 27.0769, 3.033]
+  joints_std_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+  usable: false
+  why: marker ID 1 not seen
+  out_mm: 230.0
+  reach_mm: 425.4
+  tip_z_mm: 151.8
+  goal_deg: [3.21, 58.82, -66.79, 27.33, 3.21]
+  goto: 'idle: joints stopped short of the goal: shoulder_lift +1.1, elbow_flex +3.1
+    deg'
+  joint_error_deg: [-0.35, -1.092, -3.142, 0.253, 0.177]
+  load_mean_pct: [2.8, 6.0, 15.6, -2.4, -2.0, 0.0]
+  load_max_abs_pct: [2.8, 6.0, 15.6, 2.4, 2.0, 0.0]
+  load_readings: 10
+  temp_max_c: 34.0
