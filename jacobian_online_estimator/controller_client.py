@@ -140,18 +140,24 @@ class ControllerClient:
             raise RuntimeError(f'torque: {r.message}')
         return r.message
 
-    def wait_done(self, since, timeout, show_error=False):
+    def wait_done(self, since, timeout, show_error=False, guard=None):
         """
         Wait for the controller to finish what it started after state number since.
 
         Returns the state it ended in, or 'timeout' after calling stop. While waiting, prints
-        the task error twice a second if show_error is set.
+        the task error twice a second if show_error is set. guard is an optional function that
+        is called every 20 ms and returns a reason (text) to stop, or None. If it gives a
+        reason, stop is called and 'guard: <reason>' is returned.
         """
         end, last_print = time.time() + timeout, 0.0
         while time.time() < end:
             new = self.states[since:]
             if new and not new[-1].startswith(BUSY):
                 return new[-1]
+            reason = guard() if guard is not None else None
+            if reason:
+                self.trigger('stop')
+                return f'guard: {reason}'
             if show_error and self.step and time.time() - last_print > 0.5:
                 last_print = time.time()
                 print(f'    error {self.step["e_pos_mm"]:6.1f} mm  '

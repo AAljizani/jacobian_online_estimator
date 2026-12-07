@@ -104,6 +104,22 @@ def sequence_rows(order, sequences, batch, seed, date, condition='sequence'):
     return out
 
 
+def condition_rows(order, conditions, sequence, batch, seed, date):
+    """
+    One dict per trial for a batch where every trial runs the same target sequence.
+
+    The order is made with the conditions in place of the targets (make_order), so each block
+    has every (estimator, condition) pair once. sequence is the list of target labels.
+    """
+    out = []
+    for k, (block, est, c) in enumerate(order, 1):
+        cond = conditions[c - 1]
+        out.append({'order': k, 'trial_id': f'{date}_{batch}_{k:03d}_{est}_{cond}',
+                    'batch': batch, 'block': block, 'estimator': est, 'sequence': 1,
+                    'targets': ' '.join(sequence), 'condition': cond, 'seed': seed})
+    return out
+
+
 def longest_run(items):
     best = run = 0
     for i, x in enumerate(items):

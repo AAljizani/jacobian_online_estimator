@@ -22,7 +22,8 @@
 import csv
 
 from jacobian_online_estimator.trial_order import (
-    longest_run, make_order, make_sequences, rows, SEQUENCE_FIELDS, sequence_rows, write)
+    condition_rows, longest_run, make_order, make_sequences, rows, SEQUENCE_FIELDS,
+    sequence_rows, write)
 import pytest
 
 TARGETS = [[8.0, -6, 5, 7, 10], [-6.0, 4, -5, -6, -10], [5.0, 5, -5, 8, -8]]
@@ -114,3 +115,21 @@ def test_sequence_rows_and_write(tmp_path):
     with open(path) as f:
         back = list(csv.DictReader(f))
     assert back[5]['targets'] == table[5]['targets']
+
+
+def test_condition_rows_every_pair_once_per_block(tmp_path):
+    conds = ['good', 'rot_z60', 'pos_x2', 'flip_pan']
+    seq = ['A', 'C', 'B', 'E', 'D', 'F']
+    order = make_order(ESTS, conds, 3, 7)
+    table = condition_rows(order, conds, seq, 'wj1', 7, '20261207')
+    assert len(table) == 24
+    assert longest_run([r['estimator'] for r in table]) <= 2
+    for block in (1, 2, 3):
+        pairs = {(r['estimator'], r['condition']) for r in table if r['block'] == block}
+        assert pairs == {(e, c) for e in ESTS for c in conds}
+    assert all(r['targets'] == 'A C B E D F' and r['sequence'] == 1 for r in table)
+    first = table[0]
+    assert first['trial_id'] == f'20261207_wj1_001_{first["estimator"]}_{first["condition"]}'
+    write(str(tmp_path / 'o.csv'), table, SEQUENCE_FIELDS)
+    with open(tmp_path / 'o.csv') as f:
+        assert [r['condition'] for r in csv.DictReader(f)] == [r['condition'] for r in table]

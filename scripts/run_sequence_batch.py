@@ -37,9 +37,17 @@
 # One row per trial goes to data/raw/batches/<order name>_log.csv, read-only once every trial
 # of the order is done. Trials already in data/raw/trials/ are skipped, so a stopped batch
 # carries on where it stopped.
+#
+# The condition column of the order picks the J0 each trial starts from
+# (jacobian_online_estimator/wrong_j0.py): good, or a J0 that is wrong on purpose, made from the
+# prep file's J0 the same way every time. Orders without J0 conditions (condition "sequence")
+# use the prep J0 as it is. While servoing, a trial stops as failed if any joint gets more than
+# --max-excursion-deg (20) from the start pose, since a wrong J0 can send a joint the wrong way
+# first. 0 turns that off.
 import argparse
 import csv
 from datetime import datetime
+import hashlib
 import os
 import re
 import stat
@@ -47,6 +55,7 @@ import sys
 import time
 
 from jacobian_online_estimator.controller_client import ControllerClient
+from jacobian_online_estimator.wrong_j0 import condition_j0
 import numpy as np
 from run_batch import cooldown, Logger, params_check, sha256
 import yaml
@@ -56,12 +65,28 @@ LOG_FIELDS = ['order', 'trial_id', 'estimator', 'sequence', 'targets', 'outcome'
               'note']
 
 
-def run_leg(c, label, target, limit_s, hold_s):
+def excursion_guard(c, start_deg, max_deg):
+    """Make a check for wait_done that stops when a joint is max_deg from the start pose."""
+    if max_deg <= 0:
+        return None
+    start = np.radians(start_deg)
+
+    def guard():
+        if c.q is None:
+            return None
+        off = np.degrees(np.abs(c.q - start))
+        if off.max() > max_deg:
+            return f'joint {int(off.argmax()) + 1} {off.max():.1f} deg from the start pose'
+        return None
+    return guard
+
+
+def run_leg(c, label, target, limit_s, hold_s, guard=None):
     """Servo to one target. Returns (result word, text for the log, trial can go on)."""
     c.set_target(target['p'], target['R'])
     since, t0 = len(c.states), time.time()
     c.trigger('start')
-    result = c.wait_done(since, limit_s)
+    result = c.wait_done(since, limit_s, guard=guard)
     dt = time.time() - t0
     if result.startswith('reached'):
         m = re.search(r'error ([0-9.]+) mm, ([0-9.]+) deg', result)
@@ -77,10 +102,15 @@ def run_trial(c, row, prep, args, repo, prep_note):
     labels = row['targets'].split()
     log = {k: row[k] for k in ('order', 'trial_id', 'estimator', 'sequence', 'targets')}
     c.set_estimator(row['estimator'])
+    j0 = condition_j0(prep['j0']['jacobian'], row['condition'])
+    j0_sha = hashlib.sha256(np.ascontiguousarray(j0, dtype='<f8').tobytes()).hexdigest()
     notes = (f'estimator {row["estimator"]} batch {row["batch"]} order {row["order"]} block '
              f'{row["block"]} sequence {row["sequence"]} targets {row["targets"]} start_deg '
              f'{prep["start_deg"]} leg_limit_s {args.leg_limit_s} hold_s {args.hold_s} '
-             f'trial_limit_s {args.trial_limit_s} {prep_note}')
+             f'trial_limit_s {args.trial_limit_s} j0_condition {row["condition"]} '
+             f'j0_values_sha256 {j0_sha} max_excursion_deg {args.max_excursion_deg} '
+             f'{prep_note}')
+    guard = excursion_guard(c, prep['start_deg'], args.max_excursion_deg)
     logger = Logger(repo, args.trials_dir, row['trial_id'], row['condition'], row['seed'],
                     args.operator, notes)
     log['start'] = datetime.now().isoformat(timespec='seconds')
@@ -88,7 +118,7 @@ def run_trial(c, row, prep, args, repo, prep_note):
     legs, words = [], []
     try:
         c.goto(prep['start_deg'])
-        c.send_j0(prep['j0']['jacobian'])
+        c.send_j0(j0)
         time.sleep(0.5)  # so the controller has the new J too, not the last trial's
         t_trial = time.time()
         for k in labels:
@@ -98,7 +128,7 @@ def run_trial(c, row, prep, args, repo, prep_note):
                 legs.append(f'{k} not run, trial limit')
                 continue
             word, text, go_on = run_leg(c, k, prep['targets'][k], min(args.leg_limit_s, left),
-                                        args.hold_s)
+                                        args.hold_s, guard)
             words.append(word)
             legs.append(text)
             print(f'    {text}', flush=True)
@@ -157,6 +187,8 @@ def main():
     ap.add_argument('--leg-limit-s', type=float, default=15.0)
     ap.add_argument('--hold-s', type=float, default=1.0)
     ap.add_argument('--trial-limit-s', type=float, default=60.0)
+    ap.add_argument('--max-excursion-deg', type=float, default=20.0,
+                    help='stop a trial if a joint gets this far from the start pose, 0 is off')
     ap.add_argument('--trials-dir', default=os.path.join(repo, 'data', 'raw', 'trials'))
     ap.add_argument('--log-dir', default=os.path.join(repo, 'data', 'raw', 'batches'))
     args = ap.parse_args()
@@ -172,6 +204,11 @@ def main():
     missing = {k for r in order for k in r['targets'].split()} - set(prep['targets'])
     if missing:
         sys.exit(f'targets not in the prep file: {sorted(missing)}')
+    for name in {r['condition'] for r in order}:
+        try:
+            condition_j0(j0, name)
+        except ValueError as e:
+            sys.exit(str(e))
     prep_note = f'prep_file {os.path.basename(args.prep)} prep_sha256 {sha256(args.prep)}'
     name = os.path.splitext(os.path.basename(args.order_csv))[0]
     args.log_path = os.path.join(args.log_dir, f'{name}_log.csv')

@@ -34,6 +34,14 @@
 # --max-run of one estimator in a row. Without --seed a new seed is drawn. Saves
 # <date>_<batch>_seed<seed>.csv (one row per trial) and <date>_<batch>_seed<seed>_targets.yaml
 # (start pose, targets and sequences). Neither file is ever replaced.
+#
+# With --conditions (for example the wrong J0 batch) every trial runs the one --sequence given,
+# and each block has every (estimator, condition) pair once instead:
+#
+#   /usr/bin/python3 scripts/make_sequence_order.py --batch wj1 --repeats 3 \
+#       --conditions good rot_z60 pos_x2 flip_pan --sequence A C B E D F --targets ...
+#
+# The condition names are checked against jacobian_online_estimator/wrong_j0.py.
 import argparse
 from datetime import date
 import os
@@ -41,7 +49,10 @@ import secrets
 import sys
 
 from jacobian_online_estimator.trial_order import (
-    balance, make_order, make_sequences, SEQUENCE_FIELDS, sequence_rows, write)
+    balance, condition_rows, make_order, make_sequences, SEQUENCE_FIELDS, sequence_rows,
+    write)
+from jacobian_online_estimator.wrong_j0 import condition_j0
+import numpy as np
 import yaml
 
 MAX_OFFSET_DEG = 10.0
@@ -72,6 +83,8 @@ def main():
     ap.add_argument('--max-run', type=int, default=2)
     ap.add_argument('--start-deg', type=float, nargs=5, default=START_DEG, metavar='DEG')
     ap.add_argument('--out-dir', default=os.path.join(here, 'data', 'trial_orders'))
+    ap.add_argument('--conditions', nargs='+', help='J0 conditions, see wrong_j0.py')
+    ap.add_argument('--sequence', nargs='+', help='the one target order, with --conditions')
     args = ap.parse_args()
     if not args.batch.isalnum():
         sys.exit('batch name: letters and digits only')
@@ -81,12 +94,28 @@ def main():
 
     seed = args.seed if args.seed is not None else secrets.randbelow(2**31)
     today = date.today().strftime('%Y%m%d')
-    try:
-        sequences = make_sequences(targets, args.sequences, seed)
-    except ValueError as e:
-        sys.exit(str(e))
-    order = make_order(args.estimators, sequences, args.repeats, seed, args.max_run)
-    table = sequence_rows(order, sequences, args.batch, seed, today)
+    if args.conditions:
+        if not args.sequence or sorted(args.sequence) != sorted(targets):
+            sys.exit('with --conditions, --sequence has to list every target once')
+        if len(set(args.conditions)) != len(args.conditions):
+            sys.exit('a condition is listed twice')
+        for name in args.conditions:
+            try:
+                condition_j0(np.eye(6, 5), name)
+            except ValueError as e:
+                sys.exit(str(e))
+        sequences = [args.sequence]
+        order = make_order(args.estimators, args.conditions, args.repeats, seed, args.max_run)
+        table = condition_rows(order, args.conditions, args.sequence, args.batch, seed, today)
+    else:
+        if args.sequence:
+            sys.exit('--sequence only goes with --conditions')
+        try:
+            sequences = make_sequences(targets, args.sequences, seed)
+        except ValueError as e:
+            sys.exit(str(e))
+        order = make_order(args.estimators, sequences, args.repeats, seed, args.max_run)
+        table = sequence_rows(order, sequences, args.batch, seed, today)
     stem = os.path.join(args.out_dir, f'{today}_{args.batch}_seed{seed}')
     if os.path.exists(stem + '_targets.yaml'):
         sys.exit(f'{stem}_targets.yaml already exists, an order is never replaced')
@@ -99,7 +128,8 @@ def main():
                 'scripts/make_sequence_order.py\n')
         yaml.safe_dump({'batch': args.batch, 'seed': seed, 'start_deg': args.start_deg,
                         'targets': targets,
-                        'sequences': dict(enumerate(sequences, 1))},
+                        'sequences': dict(enumerate(sequences, 1)),
+                        'conditions': args.conditions},
                        f, sort_keys=False)
 
     print(f'seed {seed}, {len(table)} trials, saved to {stem}.csv and {stem}_targets.yaml')
@@ -110,7 +140,8 @@ def main():
     for line in balance(order):
         print(f'  {line}')
     for r in table:
-        print(f'{r["order"]:3d}  {r["estimator"]:8s} sequence {r["sequence"]}  {r["targets"]}')
+        print(f'{r["order"]:3d}  {r["estimator"]:8s} {r["condition"]:10s} sequence '
+              f'{r["sequence"]}  {r["targets"]}')
 
 
 if __name__ == '__main__':
