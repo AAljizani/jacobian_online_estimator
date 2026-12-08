@@ -1,0 +1,10 @@
+order,trial_id,batch,block,estimator,sequence,targets,condition,seed
+1,20261207_sg3_001_model_good,sg3,1,model,1,A C B E D F,good,782956716
+2,20261207_sg3_002_broyden_good,sg3,1,broyden,1,A C B E D F,good,782956716
+3,20261207_sg3_003_kalman_good,sg3,1,kalman,1,A C B E D F,good,782956716
+4,20261207_sg3_004_broyden_good,sg3,2,broyden,1,A C B E D F,good,782956716
+5,20261207_sg3_005_model_good,sg3,2,model,1,A C B E D F,good,782956716
+6,20261207_sg3_006_kalman_good,sg3,2,kalman,1,A C B E D F,good,782956716
+7,20261207_sg3_007_kalman_good,sg3,3,kalman,1,A C B E D F,good,782956716
+8,20261207_sg3_008_broyden_good,sg3,3,broyden,1,A C B E D F,good,782956716
+9,20261207_sg3_009_model_good,sg3,3,model,1,A C B E D F,good,782956716

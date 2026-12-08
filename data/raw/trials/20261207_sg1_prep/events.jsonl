@@ -1,0 +1,7 @@
+{"recv": 1796689435.9938638, "source": "controller_state", "text": "idle: joints stopped short of the goal: shoulder_lift +3.5, wrist_flex +1.2 deg"}
+{"recv": 1796689436.0380354, "source": "controller_state", "text": "exploring: explore service"}
+{"recv": 1796689436.0383873, "source": "controller", "t": 1796689436.037855, "event": "state", "state": "exploring", "reason": "explore service"}
+{"recv": 1796689451.5794795, "source": "controller", "t": 1796689451.5793252, "event": "state", "state": "stopped", "reason": "stop 3 of 11 did not settle with the marker in view within 5.0 s"}
+{"recv": 1796689451.5795333, "source": "controller_state", "text": "stopped: stop 3 of 11 did not settle with the marker in view within 5.0 s"}
+{"recv": 1796689451.5885074, "source": "controller_state", "text": "idle: stop service"}
+{"recv": 1796689451.5886672, "source": "controller", "t": 1796689451.5884132, "event": "state", "state": "idle", "reason": "stop service"}

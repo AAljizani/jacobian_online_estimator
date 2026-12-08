@@ -1,0 +1,320 @@
+trial_id: 20261207_sg3_prep
+condition: prep
+seed: 782956716
+operator: Abdullah
+notes: prep for batch sg3, targets file 20261207_sg3_seed782956716_targets.yaml
+start_time: '2026-12-07T19:51:42-05:00'
+end_time: '2026-12-07T19:51:58-05:00'
+complete: true
+git:
+  repo: ~/jacobian_online_estimator
+  commit: dd7da7a019571bd2a4e3b36635175860c89d68c6
+  uncommitted_changes: true
+  changed_files:
+  - data/derived/sequences/20261205_main1_seed1377608560_staleness.csv
+  - data/derived/sequences/20261207_mj1_seed428633563_model_legs.csv
+  - data/derived/sequences/20261207_mj1_seed428633563_model_summary.csv
+  - data/derived/sequences/20261207_mj1_seed428633563_model_trials.csv
+  - data/derived/sequences/20261207_mj1_seed428633563_staleness.csv
+  - data/derived/sequences/20261207_wj1_seed1360113858_staleness.csv
+  - data/derived/sequences/20261207_wj1_seed1360113858_wrong_j0_legs.csv
+  - data/derived/sequences/20261207_wj1_seed1360113858_wrong_j0_tests.csv
+  - data/derived/sequences/20261207_wj1_seed1360113858_wrong_j0_trials.csv
+  - data/raw/batches/20261207_mj1_seed428633563_log.csv
+  - data/raw/batches/20261207_rb1_seed443275929_log.csv
+  - data/raw/batches/20261207_wj1_seed1360113858_log.csv
+  - data/raw/sequences/20261207_mj1_end.yaml
+  - data/raw/sequences/20261207_mj1_prep.yaml
+  - data/raw/sequences/20261207_rb1_prep.yaml
+  - data/raw/sequences/20261207_wj1_end.yaml
+  - data/raw/sequences/20261207_wj1_prep.yaml
+  - data/raw/trials/20261207_mj1_001_broyden_good/
+  - data/raw/trials/20261207_mj1_002_kalman_good/
+  - data/raw/trials/20261207_mj1_003_model_good/
+  - data/raw/trials/20261207_mj1_004_broyden_good/
+  - data/raw/trials/20261207_mj1_005_kalman_good/
+  - data/raw/trials/20261207_mj1_006_model_good/
+  - data/raw/trials/20261207_mj1_007_broyden_good/
+  - data/raw/trials/20261207_mj1_008_model_good/
+  - data/raw/trials/20261207_mj1_009_kalman_good/
+  - data/raw/trials/20261207_mj1_010_kalman_good/
+  - data/raw/trials/20261207_mj1_011_broyden_good/
+  - data/raw/trials/20261207_mj1_012_model_good/
+  - data/raw/trials/20261207_mj1_end/
+  - data/raw/trials/20261207_mj1_prep/
+  - data/raw/trials/20261207_rb1_001_broyden_target_change/
+  - data/raw/trials/20261207_rb1_002_kalman_disturbance/
+  - data/raw/trials/20261207_rb1_003_model_disturbance/
+  - data/raw/trials/20261207_rb1_004_broyden_disturbance/
+  - data/raw/trials/20261207_rb1_005_model_target_change/
+  - data/raw/trials/20261207_rb1_006_kalman_target_change/
+  - data/raw/trials/20261207_rb1_007_model_target_change/
+  - data/raw/trials/20261207_rb1_008_broyden_disturbance/
+  - data/raw/trials/20261207_rb1_009_kalman_target_change/
+  - data/raw/trials/20261207_rb1_010_kalman_disturbance/
+  - data/raw/trials/20261207_rb1_011_model_disturbance/
+  - data/raw/trials/20261207_rb1_012_broyden_target_change/
+  - data/raw/trials/20261207_rb1_prep/
+  - data/raw/trials/20261207_sg1_prep/
+  - data/raw/trials/20261207_sg3_prep/
+  - data/raw/trials/20261207_wj1_001_kalman_rot_z60/
+  - data/raw/trials/20261207_wj1_002_broyden_good/
+  - data/raw/trials/20261207_wj1_003_kalman_pos_x2/
+  - data/raw/trials/20261207_wj1_004_broyden_rot_z60/
+  - data/raw/trials/20261207_wj1_005_kalman_flip_pan/
+  - data/raw/trials/20261207_wj1_006_kalman_good/
+  - data/raw/trials/20261207_wj1_007_broyden_flip_pan/
+  - data/raw/trials/20261207_wj1_008_broyden_pos_x2/
+  - data/raw/trials/20261207_wj1_009_kalman_flip_pan/
+  - data/raw/trials/20261207_wj1_010_broyden_flip_pan/
+  - data/raw/trials/20261207_wj1_011_broyden_rot_z60/
+  - data/raw/trials/20261207_wj1_012_kalman_rot_z60/
+  - data/raw/trials/20261207_wj1_013_broyden_good/
+  - data/raw/trials/20261207_wj1_014_kalman_pos_x2/
+  - data/raw/trials/20261207_wj1_015_broyden_pos_x2/
+  - data/raw/trials/20261207_wj1_016_kalman_good/
+  - data/raw/trials/20261207_wj1_017_broyden_good/
+  - data/raw/trials/20261207_wj1_018_kalman_pos_x2/
+  - data/raw/trials/20261207_wj1_019_broyden_flip_pan/
+  - data/raw/trials/20261207_wj1_020_broyden_rot_z60/
+  - data/raw/trials/20261207_wj1_021_kalman_good/
+  - data/raw/trials/20261207_wj1_022_kalman_flip_pan/
+  - data/raw/trials/20261207_wj1_023_broyden_pos_x2/
+  - data/raw/trials/20261207_wj1_024_kalman_rot_z60/
+  - data/raw/trials/20261207_wj1_end/
+  - data/raw/trials/20261207_wj1_prep/
+  - data/trial_orders/20261207_mj1_seed428633563.csv
+  - data/trial_orders/20261207_mj1_seed428633563_targets.yaml
+  - data/trial_orders/20261207_rb1_seed443275929.csv
+  - data/trial_orders/20261207_rb1_seed443275929_targets.yaml
+  - data/trial_orders/20261207_sg1_seed1808022407.csv
+  - data/trial_orders/20261207_sg1_seed1808022407_targets.yaml
+  - data/trial_orders/20261207_sg2_seed1964187927.csv
+  - data/trial_orders/20261207_sg2_seed1964187927_targets.yaml
+  - data/trial_orders/20261207_sg3_seed782956716.csv
+  - data/trial_orders/20261207_sg3_seed782956716_targets.yaml
+  - data/trial_orders/20261207_wj1_seed1360113858.csv
+  - data/trial_orders/20261207_wj1_seed1360113858_targets.yaml
+  - figures/20261205_main1_seed1377608560_staleness.pdf
+  - figures/20261205_main1_seed1377608560_staleness.png
+  - figures/20261207_mj1_seed428633563_model.pdf
+  - figures/20261207_mj1_seed428633563_model.png
+  - figures/20261207_mj1_seed428633563_staleness.pdf
+  - figures/20261207_mj1_seed428633563_staleness.png
+  - figures/20261207_wj1_seed1360113858_staleness.pdf
+  - figures/20261207_wj1_seed1360113858_staleness.png
+  - figures/20261207_wj1_seed1360113858_wrong_j0.pdf
+  - figures/20261207_wj1_seed1360113858_wrong_j0.png
+input_files:
+  calibration:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/observo_follower.json
+    sha256: 11dc1280e7a4f9da3bd271c38b7d37e15f7c43c77ce2c826389b3136978f8128
+  intrinsics:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/camera_intrinsics.yaml
+    sha256: 6a81fb132f873ee5d522fd2e3998922a08c826f4aa58caf07fd4003a1b308b4d
+  gripper_board:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/gripper_board.yaml
+    sha256: 26c072099fcbb45bed859acbe0e05ae82e5a108b26ee5003a24fb1f24e3ed98c
+  calibrated_model:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/calibrated_model.yaml
+    sha256: 01f364a2dab70b8c9d0b1b0cdb65d08a3a2611f2a5642a1b70d2aa68a373cd4c
+parameters:
+  /jacobian_estimator_node:
+    broyden_alpha: 1.0
+    dx_noise_std:
+    - 0.0004893
+    - 0.0006451
+    - 0.000431
+    - 0.008108
+    - 0.007707
+    - 0.001325
+    estimator: broyden
+    gate_delta_rad: 0.0262
+    initial_jacobian_file: ''
+    joint_names:
+    - shoulder_pan
+    - shoulder_lift
+    - elbow_flex
+    - wrist_flex
+    - wrist_roll
+    kalman_p0:
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    kalman_q:
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    max_ambiguity: 0.6
+    max_joint_gap_s: 0.1
+    max_jump_m: 0.02
+    max_jump_rad: 0.2618
+    max_reproj_px: 2.0
+    model_file: ''
+    model_hold_s: 0.3
+    rotation_length_m: 0.05
+    start_type_description_service: true
+    urdf_file: ''
+    use_sim_time: false
+  /visual_servo_controller_node:
+    command_mode: integrate
+    control_rate_hz: 10.0
+    deadband_rad:
+    - 0.004602
+    - 0.00767
+    - 0.00767
+    - 0.004602
+    - 0.00767
+    dither_amplitude_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    dither_period_s: 4.0
+    explore_frames: 20
+    explore_step_rad: 0.0873
+    explore_timeout_s: 5.0
+    goto_max_error_rad: 0.0873
+    goto_settle_s: 0.5
+    goto_timeout_s: 15.0
+    goto_tolerance_rad: 0.0175
+    joint_names:
+    - shoulder_pan
+    - shoulder_lift
+    - elbow_flex
+    - wrist_flex
+    - wrist_roll
+    joint_timeout_s: 0.2
+    marker_timeout_s: 0.3
+    max_ambiguity: 0.6
+    max_goal_lead_rad: 0.0873
+    max_reproj_px: 2.0
+    max_step_rad:
+    - 0.0175
+    - 0.0175
+    - 0.0175
+    - 0.0175
+    - 0.0175
+    mu_max: 0.02
+    proportional_gain: 0.2
+    reach_pos_m: 0.005
+    reach_rot_rad: 0.0524
+    rotation_length_m: 0.05
+    sigma_threshold: 0.02
+    start_type_description_service: true
+    use_sim_time: false
+  /aruco_pose_node:
+    board_max_marker_px: 3.0
+    device: 0
+    gripper_board_file: ''
+    gripper_marker_id: 1
+    intrinsics_file: ''
+    marker_ids:
+    - 1
+    - 7
+    - 8
+    - 11
+    - 12
+    - 2
+    - 3
+    - 4
+    marker_sizes_m:
+    - 0.05
+    - 0.03
+    - 0.03
+    - 0.025
+    - 0.025
+    - 0.04
+    - 0.04
+    - 0.04
+    rotate_180: true
+    start_type_description_service: true
+    use_gripper_board: true
+    use_sim_time: false
+  /joint_interface_node:
+    baudrate: 1000000
+    calibration_file: ''
+    check_homing_offsets: true
+    limit_margin_rad: 0.0524
+    load_rate_hz: 0.0
+    max_goal_lead_rad: 0.0873
+    max_read_failures: 10
+    port: /dev/ttyACM0
+    publish_rate_hz: 50.0
+    smooth_time_s: 0.1
+    start_type_description_service: true
+    temp_stop_c: 60.0
+    temp_warn_c: 50.0
+    temperature_rate_hz: 1.0
+    use_sim_time: false
+topics_not_connected_at_start: []
+software:
+  python: 3.12.3
+  kernel: 7.0.0-44-generic
+  ros_distro: jazzy
+  numpy: 1.26.4
+  cv2: 4.6.0
+  scipy: 1.11.4
+command_line:
+- ~/jacobian_online_estimator/install/jacobian_online_estimator/lib/jacobian_online_estimator/trial_logger
+- --ros-args
+- -p
+- trial_id:=20261207_sg3_prep
+- -p
+- condition:=prep
+- -p
+- seed:=782956716
+- -p
+- operator:='Abdullah'
+- -p
+- notes:='prep for batch sg3, targets file 20261207_sg3_seed782956716_targets.yaml'
+- -p
+- output_dir:=~/jacobian_online_estimator/data/raw/trials
+- -p
+- repo_dir:=~/jacobian_online_estimator
+- -p
+- param_timeout_s:=5.0
+servo_temperatures_c:
+  first:
+    shoulder_pan: 31.0
+    shoulder_lift: 32.0
+    elbow_flex: 31.0
+    wrist_flex: 31.0
+    wrist_roll: 32.0
+    gripper: 33.0
+  last:
+    shoulder_pan: 32.0
+    shoulder_lift: 32.0
+    elbow_flex: 32.0
+    wrist_flex: 31.0
+    wrist_roll: 32.0
+    gripper: 33.0
+message_counts:
+  estimator_step: 0
+  controller_step: 0
+  jacobian: 0
+  gripper_pose: 1044
+  gripper_pose_quality: 1582
+  joint_states: 784
+  joint_commands: 142
+  servo_temperatures: 15
+  gripper_marker_corners: 1043
+  events: 7
+files:
+  estimator_step.csv: f23988c77083b9684060f558e55f93fc82fcf79ba3456fd2e46312369d41fe18
+  controller_step.csv: de4e15150a72a4f26e0586390de7e6f9029ee770631946e28e2ba8f7794441b5
+  jacobian.csv: 42b75b6ee75a1c4c541cae5267dfbf9720b747b80a12494094e44d94d39a60ff
+  gripper_pose.csv: 69096201c6244e9c251e393dd0584f712412e21f919599386a511c5f36e4f094
+  gripper_pose_quality.csv: 1ea31572e9fdb3e42f806680053e13ac428a3560025eef5f0f3659047826e4e9
+  joint_states.csv: a4059af57a8111dc243a243c9eabae28eb258d0b1de7e870b40d4084fea023f4
+  joint_commands.csv: f81872c3fce0add78cda0b487a9955f46b755b59419d52818b96e2308dfbe16f
+  servo_temperatures.csv: 0747e7755bb55ac7da8c650b58baf8b3cca5b36f7802964a97f3b3ba2c5ff933
+  events.jsonl: 36db162d1362571d4dc616338e7c290d3ef532dd53c0a681b38640c8cae4e4ba
+  gripper_marker_corners.csv: a0d98fad0fc9928fddd596834b6e6f8ca485e3649ef3d9c8d602128f4c7af556

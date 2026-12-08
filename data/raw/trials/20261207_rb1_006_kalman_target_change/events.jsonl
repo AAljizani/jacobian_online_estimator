@@ -1,0 +1,12 @@
+{"recv": 1796688842.3662071, "source": "controller_state", "text": "idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.2 deg"}
+{"recv": 1796688843.6591818, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796688843.6594665, "source": "controller", "t": 1796688843.6589746, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796688844.4791586, "source": "controller", "t": 1796688844.478867, "event": "goto_settled", "error_deg": [0.4879120879120872, 0.35164835164835284, 2.7912087912088, 1.1978021978021942, 0.31208791208791153]}
+{"recv": 1796688844.4793394, "source": "controller", "t": 1796688844.47922, "event": "state", "state": "idle", "reason": "joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.2 deg"}
+{"recv": 1796688844.4793801, "source": "controller_state", "text": "idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.2 deg"}
+{"recv": 1796688845.0038686, "source": "topic", "t": 1796688845.0036566, "event": "target", "p": [-0.019927445212107278, 0.044470356599680835, 0.33147861316787725], "R": [[0.9657463426919232, 0.2324165610439139, -0.1153973298204736], [0.24813687761051256, -0.9572474972850065, 0.14867857583154767], [-0.07590844186834572, -0.17222012395220374, -0.9821293893164016]]}
+{"recv": 1796688845.02515, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796688845.0254579, "source": "controller", "t": 1796688845.0249991, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796688845.5475106, "source": "topic", "t": 1796688845.547247, "event": "target", "p": [-0.00824193842596525, 0.04331878993426549, 0.326985044247423], "R": [[0.969659769365923, 0.2372170789760738, -0.05905920009011494], [0.24442800726148, -0.9446316231296075, 0.21892018145823336], [-0.0038575820674273745, -0.22671381525082038, -0.9739537797221234]]}
+{"recv": 1796688846.2793844, "source": "controller_state", "text": "reached: error 4.8 mm, 0.6 deg"}
+{"recv": 1796688846.279707, "source": "controller", "t": 1796688846.2792525, "event": "state", "state": "reached", "reason": "error 4.8 mm, 0.6 deg"}

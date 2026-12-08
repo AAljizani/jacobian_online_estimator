@@ -1,0 +1,25 @@
+order,trial_id,batch,block,estimator,sequence,targets,condition,seed
+1,20261207_wj1_001_kalman_rot_z60,wj1,1,kalman,1,A C B E D F,rot_z60,1360113858
+2,20261207_wj1_002_broyden_good,wj1,1,broyden,1,A C B E D F,good,1360113858
+3,20261207_wj1_003_kalman_pos_x2,wj1,1,kalman,1,A C B E D F,pos_x2,1360113858
+4,20261207_wj1_004_broyden_rot_z60,wj1,1,broyden,1,A C B E D F,rot_z60,1360113858
+5,20261207_wj1_005_kalman_flip_pan,wj1,1,kalman,1,A C B E D F,flip_pan,1360113858
+6,20261207_wj1_006_kalman_good,wj1,1,kalman,1,A C B E D F,good,1360113858
+7,20261207_wj1_007_broyden_flip_pan,wj1,1,broyden,1,A C B E D F,flip_pan,1360113858
+8,20261207_wj1_008_broyden_pos_x2,wj1,1,broyden,1,A C B E D F,pos_x2,1360113858
+9,20261207_wj1_009_kalman_flip_pan,wj1,2,kalman,1,A C B E D F,flip_pan,1360113858
+10,20261207_wj1_010_broyden_flip_pan,wj1,2,broyden,1,A C B E D F,flip_pan,1360113858
+11,20261207_wj1_011_broyden_rot_z60,wj1,2,broyden,1,A C B E D F,rot_z60,1360113858
+12,20261207_wj1_012_kalman_rot_z60,wj1,2,kalman,1,A C B E D F,rot_z60,1360113858
+13,20261207_wj1_013_broyden_good,wj1,2,broyden,1,A C B E D F,good,1360113858
+14,20261207_wj1_014_kalman_pos_x2,wj1,2,kalman,1,A C B E D F,pos_x2,1360113858
+15,20261207_wj1_015_broyden_pos_x2,wj1,2,broyden,1,A C B E D F,pos_x2,1360113858
+16,20261207_wj1_016_kalman_good,wj1,2,kalman,1,A C B E D F,good,1360113858
+17,20261207_wj1_017_broyden_good,wj1,3,broyden,1,A C B E D F,good,1360113858
+18,20261207_wj1_018_kalman_pos_x2,wj1,3,kalman,1,A C B E D F,pos_x2,1360113858
+19,20261207_wj1_019_broyden_flip_pan,wj1,3,broyden,1,A C B E D F,flip_pan,1360113858
+20,20261207_wj1_020_broyden_rot_z60,wj1,3,broyden,1,A C B E D F,rot_z60,1360113858
+21,20261207_wj1_021_kalman_good,wj1,3,kalman,1,A C B E D F,good,1360113858
+22,20261207_wj1_022_kalman_flip_pan,wj1,3,kalman,1,A C B E D F,flip_pan,1360113858
+23,20261207_wj1_023_broyden_pos_x2,wj1,3,broyden,1,A C B E D F,pos_x2,1360113858
+24,20261207_wj1_024_kalman_rot_z60,wj1,3,kalman,1,A C B E D F,rot_z60,1360113858

@@ -1,0 +1,19 @@
+metric,pairs,broyden_median,broyden_iqr,kalman_median,kalman_iqr,median_diff_kalman_minus_broyden,rank_biserial_r,wilcoxon_p,diff_ci95,conditions,described_only
+eps_first10_mm,9,2.035,1.8251 to 2.1378,3.6228,2.9783 to 5.4809,1.4175,1.0,0.00391,0.9600 to 3.9106,rot_z60 pos_x2 flip_pan,
+j_err_model_end,9,0.2054,0.1808 to 0.2370,0.1573,0.1037 to 0.2064,-0.0714,-0.7333,0.05469,-0.1770 to 0.0010,rot_z60 pos_x2 flip_pan,
+legs_reached,9,6.0,6.0000 to 6.0000,6.0,6.0000 to 6.0000,0.0,,,0.0000 to 0.0000,rot_z60 pos_x2 flip_pan,True
+leg_time_median_s,9,1.609,1.5100 to 1.6210,1.474,1.4670 to 1.5660,-0.091,-0.8222,0.02734,-0.3010 to -0.0030,rot_z60 pos_x2 flip_pan,True
+leg1_path_ratio,9,1.388,1.0690 to 2.0880,2.14,1.1120 to 2.8890,0.569,1.0,0.00391,0.0450 to 0.8840,rot_z60 pos_x2 flip_pan,True
+leg1_off_line_mm,9,16.87,3.7000 to 18.8000,24.19,3.5300 to 27.6000,7.58,0.9556,0.00781,0.7200 to 10.9400,rot_z60 pos_x2 flip_pan,True
+margin_min,9,-0.7289,-2.4752 to -0.0457,0.3603,-2.3058 to 0.3992,0.4449,0.5556,0.16406,-0.1719 to 2.9728,rot_z60 pos_x2 flip_pan,True
+eps_median_mm,9,1.5456,1.5058 to 1.6652,1.465,1.2135 to 1.6383,-0.2095,-0.3333,0.42578,-0.5275 to 0.2701,rot_z60 pos_x2 flip_pan,True
+x_kalman_matched_eps_first10_mm,9,1.6441,1.5816 to 1.7755,1.6648,1.3234 to 1.8482,0.0235,-0.0222,1.0,-0.4195 to 0.2186,rot_z60 pos_x2 flip_pan,True
+x_kalman_matched_j_err_model_end,9,0.1012,0.0968 to 0.1105,0.0917,0.0882 to 0.0961,-0.0165,-0.5111,0.20312,-0.0289 to 0.0111,rot_z60 pos_x2 flip_pan,True
+eps_first10_mm,3,1.0276,1.0195 to 1.0539,0.7746,0.6074 to 0.8275,-0.3056,-1.0,0.25,-0.5874 to -0.1310,good,True
+j_err_model_end,3,0.1586,0.1567 to 0.1715,0.0873,0.0824 to 0.0939,-0.0713,-1.0,0.25,-0.1071 to -0.0543,good,True
+eps_first10_mm,3,2.1455,2.1417 to 2.1754,3.6228,3.5886 to 3.6643,1.4175,1.0,0.25,1.4090 to 1.5681,rot_z60,True
+j_err_model_end,3,0.2173,0.1911 to 0.2271,0.1573,0.1411 to 0.1614,-0.06,-1.0,0.25,-0.0714 to -0.0400,rot_z60,True
+eps_first10_mm,3,1.8005,1.6586 to 1.8128,2.6736,2.5751 to 2.8259,0.96,1.0,0.25,0.8731 to 1.1532,pos_x2,True
+j_err_model_end,3,0.2054,0.1903 to 0.2977,0.2107,0.2086 to 0.2357,0.001,0.0,1.0,-0.1792 to 0.0856,pos_x2,True
+eps_first10_mm,3,2.035,2.0292 to 2.0568,5.934,5.7074 to 5.9757,3.9106,1.0,0.25,3.4022 to 3.9825,flip_pan,True
+j_err_model_end,3,0.205,0.1929 to 0.2359,0.0897,0.0893 to 0.0967,-0.1013,-1.0,0.25,-0.1770 to -0.0919,flip_pan,True

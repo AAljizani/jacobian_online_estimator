@@ -1,0 +1,243 @@
+trial_id: 20261207_wj1_003_kalman_pos_x2
+condition: pos_x2
+seed: 1360113858
+operator: Abdullah
+notes: estimator kalman batch wj1 order 3 block 1 sequence 1 targets A C B E D F start_deg
+  [3.6, -92.0, 78.0, 33.0, 3.6] leg_limit_s 15.0 hold_s 1.0 trial_limit_s 60.0 j0_condition
+  pos_x2 j0_values_sha256 4df8035c6b65d08a5a38510c31e66632afa8bc734e1926cec7a8373782d65c19
+  max_excursion_deg 20.0 prep_file 20261207_wj1_prep.yaml prep_sha256 1c17d9aef4a62365faacbfd5c04045142f420b4bbe44203e00bd6ee03ab0955d
+start_time: '2026-12-07T17:10:43-05:00'
+end_time: '2026-12-07T17:11:03-05:00'
+complete: true
+git:
+  repo: ~/jacobian_online_estimator
+  commit: 3e122c787ea24bf2e93d5aa2b81f2317a042902c
+  uncommitted_changes: true
+  changed_files:
+  - data/derived/sequences/20261205_main1_seed1377608560_staleness.csv
+  - data/raw/batches/20261207_wj1_seed1360113858_log.csv
+  - data/raw/sequences/20261207_wj1_prep.yaml
+  - data/raw/trials/20261207_wj1_001_kalman_rot_z60/
+  - data/raw/trials/20261207_wj1_002_broyden_good/
+  - data/raw/trials/20261207_wj1_003_kalman_pos_x2/
+  - data/raw/trials/20261207_wj1_prep/
+  - data/trial_orders/20261207_wj1_seed1360113858.csv
+  - data/trial_orders/20261207_wj1_seed1360113858_targets.yaml
+  - figures/20261205_main1_seed1377608560_staleness.pdf
+  - figures/20261205_main1_seed1377608560_staleness.png
+input_files:
+  calibration:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/observo_follower.json
+    sha256: 11dc1280e7a4f9da3bd271c38b7d37e15f7c43c77ce2c826389b3136978f8128
+  intrinsics:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/camera_intrinsics.yaml
+    sha256: 6a81fb132f873ee5d522fd2e3998922a08c826f4aa58caf07fd4003a1b308b4d
+  gripper_board:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/gripper_board.yaml
+    sha256: 26c072099fcbb45bed859acbe0e05ae82e5a108b26ee5003a24fb1f24e3ed98c
+  calibrated_model:
+    path: ~/jacobian_online_estimator/install/jacobian_online_estimator/share/jacobian_online_estimator/config/calibrated_model.yaml
+    sha256: 01f364a2dab70b8c9d0b1b0cdb65d08a3a2611f2a5642a1b70d2aa68a373cd4c
+parameters:
+  /jacobian_estimator_node:
+    broyden_alpha: 1.0
+    dx_noise_std:
+    - 0.0004893
+    - 0.0006451
+    - 0.000431
+    - 0.008108
+    - 0.007707
+    - 0.001325
+    estimator: kalman
+    gate_delta_rad: 0.0262
+    initial_jacobian_file: ''
+    joint_names:
+    - shoulder_pan
+    - shoulder_lift
+    - elbow_flex
+    - wrist_flex
+    - wrist_roll
+    kalman_p0:
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    - 0.0001
+    kalman_q:
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    - 1.0e-05
+    max_ambiguity: 0.6
+    max_joint_gap_s: 0.1
+    max_jump_m: 0.02
+    max_jump_rad: 0.2618
+    max_reproj_px: 2.0
+    model_file: ''
+    model_hold_s: 0.3
+    rotation_length_m: 0.05
+    start_type_description_service: true
+    urdf_file: ''
+    use_sim_time: false
+  /visual_servo_controller_node:
+    command_mode: integrate
+    control_rate_hz: 10.0
+    deadband_rad:
+    - 0.004602
+    - 0.00767
+    - 0.00767
+    - 0.004602
+    - 0.00767
+    dither_amplitude_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    dither_period_s: 4.0
+    explore_frames: 20
+    explore_step_rad: 0.1745
+    explore_timeout_s: 5.0
+    goto_max_error_rad: 0.0873
+    goto_settle_s: 0.5
+    goto_timeout_s: 15.0
+    goto_tolerance_rad: 0.0175
+    joint_names:
+    - shoulder_pan
+    - shoulder_lift
+    - elbow_flex
+    - wrist_flex
+    - wrist_roll
+    joint_timeout_s: 0.2
+    marker_timeout_s: 0.3
+    max_ambiguity: 0.6
+    max_goal_lead_rad: 0.0873
+    max_reproj_px: 2.0
+    max_step_rad:
+    - 0.0175
+    - 0.0175
+    - 0.0175
+    - 0.0175
+    - 0.0175
+    mu_max: 0.02
+    proportional_gain: 0.2
+    reach_pos_m: 0.005
+    reach_rot_rad: 0.0524
+    rotation_length_m: 0.05
+    sigma_threshold: 0.02
+    start_type_description_service: true
+    use_sim_time: false
+  /aruco_pose_node:
+    board_max_marker_px: 3.0
+    device: 0
+    gripper_board_file: ''
+    gripper_marker_id: 1
+    intrinsics_file: ''
+    marker_ids:
+    - 1
+    - 7
+    - 8
+    - 11
+    - 12
+    - 2
+    - 3
+    - 4
+    marker_sizes_m:
+    - 0.05
+    - 0.03
+    - 0.03
+    - 0.025
+    - 0.025
+    - 0.04
+    - 0.04
+    - 0.04
+    rotate_180: true
+    start_type_description_service: true
+    use_gripper_board: true
+    use_sim_time: false
+  /joint_interface_node:
+    baudrate: 1000000
+    calibration_file: ''
+    check_homing_offsets: true
+    limit_margin_rad: 0.0524
+    load_rate_hz: 0.0
+    max_goal_lead_rad: 0.0873
+    max_read_failures: 10
+    port: /dev/ttyACM0
+    publish_rate_hz: 50.0
+    smooth_time_s: 0.1
+    start_type_description_service: true
+    temp_stop_c: 60.0
+    temp_warn_c: 50.0
+    temperature_rate_hz: 1.0
+    use_sim_time: false
+topics_not_connected_at_start: []
+software:
+  python: 3.12.3
+  kernel: 7.0.0-44-generic
+  ros_distro: jazzy
+  numpy: 1.26.4
+  cv2: 4.6.0
+  scipy: 1.11.4
+command_line:
+- ~/jacobian_online_estimator/install/jacobian_online_estimator/lib/jacobian_online_estimator/trial_logger
+- --ros-args
+- -p
+- trial_id:=20261207_wj1_003_kalman_pos_x2
+- -p
+- condition:=pos_x2
+- -p
+- seed:=1360113858
+- -p
+- operator:='Abdullah'
+- -p
+- notes:='estimator kalman batch wj1 order 3 block 1 sequence 1 targets A C B E D
+  F start_deg [3.6, -92.0, 78.0, 33.0, 3.6] leg_limit_s 15.0 hold_s 1.0 trial_limit_s
+  60.0 j0_condition pos_x2 j0_values_sha256 4df8035c6b65d08a5a38510c31e66632afa8bc734e1926cec7a8373782d65c19
+  max_excursion_deg 20.0 prep_file 20261207_wj1_prep.yaml prep_sha256 1c17d9aef4a62365faacbfd5c04045142f420b4bbe44203e00bd6ee03ab0955d'
+- -p
+- output_dir:=~/jacobian_online_estimator/data/raw/trials
+- -p
+- repo_dir:=~/jacobian_online_estimator
+- -p
+- param_timeout_s:=5.0
+servo_temperatures_c:
+  first:
+    shoulder_pan: 33.0
+    shoulder_lift: 33.0
+    elbow_flex: 36.0
+    wrist_flex: 33.0
+    wrist_roll: 34.0
+    gripper: 35.0
+  last:
+    shoulder_pan: 34.0
+    shoulder_lift: 33.0
+    elbow_flex: 37.0
+    wrist_flex: 33.0
+    wrist_roll: 34.0
+    gripper: 35.0
+message_counts:
+  estimator_step: 1766
+  controller_step: 183
+  jacobian: 53
+  gripper_pose: 2041
+  gripper_pose_quality: 2041
+  joint_states: 1011
+  joint_commands: 109
+  servo_temperatures: 20
+  gripper_marker_corners: 2041
+  events: 36
+files:
+  estimator_step.csv: c754157deb8e3579aaed5f003363d7678915eb39baa2a471236b4608c13b9e64
+  controller_step.csv: 25b291e76511d84359a2245929a89d01070df041e85f64787f13a64875dbd886
+  jacobian.csv: 87522603cd53c0dcaa8a27455c684644716eebd8e399f597911570b3379891e0
+  gripper_pose.csv: 818a08417def82573297e08ffb10c3f55134a00379b1f76fd1c64b2ebda6210d
+  gripper_pose_quality.csv: 7111d195f4ccda183d6eca22dfe817e2db2ea8504eefe6a5659880c581c09bb1
+  joint_states.csv: d14221891be699bc14fb3b958edbfe1c1aaf126950bc2e425a0b538298a31323
+  joint_commands.csv: 31fa2108b66116f6459fc304c49ea68f9f298ba7093cf2e6f428b658af57c01a
+  servo_temperatures.csv: 4d8440fcf13003861c96416fee41c3101fbfb71a137e88468bc5fbc523a3db49
+  events.jsonl: ec3df0e524335db4e29ed1d7fa4be214616d81e4d23305725a1363449e0f3910
+  gripper_marker_corners.csv: 289bbdc3225df49e774891ac86f827486f23af8f98d6bec727d1d3ec885d966a
