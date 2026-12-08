@@ -1,0 +1,110 @@
+# Copy of params.yaml with 5 deg test moves, used only for the sg2 batch (DECISIONS.md 2026-12-07).
+# Settings for every node. Every value marked provisional has to be settled and frozen before
+# the comparison trials, and must be the same for Broyden and Kalman trials.
+
+# Shared by every node that uses them (the estimator, the controller and the logger), so
+# they can't end up different between nodes. A node ignores the ones it doesn't use.
+/**:
+  ros__parameters:
+    joint_names: ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
+    rotation_length_m: 0.05     # L, m per rad in dx and in the error. Provisional, same as the September sim
+    max_reproj_px: 2.0          # provisional, at rest the median was 0.19 px. 0 turns a limit off
+    max_ambiguity: 0.6          # provisional, at rest the max was 0.095
+
+jacobian_estimator_node:
+  ros__parameters:
+    estimator: "broyden"        # "broyden", "kalman", or "model" (J from the calibrated model, never learns)
+    model_file: ""              # empty means the installed config/calibrated_model.yaml (analysis/export_model.py --config)
+    urdf_file: ""               # empty means the installed urdf/so101_new_calib.urdf
+    model_hold_s: 0.3           # model only: how long the J0 that was sent stays before the model J takes over
+    initial_jacobian_file: ""   # yaml with jacobian: [30 values, row by row], or send it on initial_jacobian
+    gate_delta_rad: 0.0262      # 1.5 deg on the norm of measured dq. Decided 2026-12-05 from the backlash test and rest noise (DECISIONS.md)
+    max_jump_m: 0.02            # provisional, pose change from the last good frame that counts as a jump
+    max_jump_rad: 0.2618        # provisional, 15 deg
+    max_joint_gap_s: 0.1        # joint states at 50 per s are 0.02 s apart
+    broyden_alpha: 1.0          # decided 2026-12-05 for the main batch, plain Broyden
+    # P0 decided 2026-12-05: J0 error per entry from the pilot has variance 1.18e-4, and the
+    # pilot replay gives NIS 6.01 with it (analysis/tune_kalman_noise.py)
+    kalman_p0: [1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4]  # per row of J, (m/rad)^2
+    kalman_q: [1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5, 1.0e-5]   # per row, added every update. Kept 2026-12-05, the pilot can't pin it down
+    # std of each part of dx (m, m, m, rad, rad, rad, before L). Decided 2026-12-05: what one
+    # least squares J leaves unexplained over the 83 pilot updates (analysis/tune_kalman_noise.py).
+    # It includes camera noise during motion, joint and frame timing and stick-slip
+    dx_noise_std: [4.893e-4, 6.451e-4, 4.310e-4, 8.108e-3, 7.707e-3, 1.325e-3]
+
+joint_interface_node:
+  ros__parameters:
+    port: "/dev/ttyACM0"
+    baudrate: 1000000
+    calibration_file: ""        # empty means the installed config/observo_follower.json
+    publish_rate_hz: 50.0
+    temperature_rate_hz: 1.0
+    load_rate_hz: 0.0           # servo_loads off. The reach limit test turns it on at launch
+    # goals slide to each new command over this time instead of jumping (2026-12-06). Same as
+    # the 0.1 s control period, so a 1 deg step becomes five 0.2 deg steps at 50 Hz. 0 jumps
+    smooth_time_s: 0.1
+    temp_warn_c: 50.0
+    temp_stop_c: 60.0
+    limit_margin_rad: 0.0524    # 3 deg inside the calibrated range, same as the PS5 teleop
+    max_goal_lead_rad: 0.0873   # a goal can't be more than 5 deg from where the joint is
+    max_read_failures: 10       # failed reads in a row before torque gets cut
+    check_homing_offsets: true  # refuse to start if the servos were calibrated again
+
+aruco_pose_node:
+  ros__parameters:
+    device: 0
+    intrinsics_file: ""         # empty means the installed config/camera_intrinsics.yaml
+    rotate_180: true            # camera is mounted upside down, intrinsics are for rotated images
+    # 7 and 8 sit at 90 deg on the right and left edges of ID 1's plate (2026-12-06). They only
+    # face the camera when shoulder_pan turns far. ID 11 is on wrist_link, not the gripper
+    marker_ids: [1, 7, 8, 11, 12, 2, 3, 4]
+    marker_sizes_m: [0.050, 0.030, 0.030, 0.025, 0.025, 0.040, 0.040, 0.040]  # black square, measured
+    gripper_marker_id: 1
+    # gripper pose from ID 1, 7 and 8 solved together as one rigid piece, in ID 1's frame.
+    # Layout in config/gripper_board.yaml (analysis/calibrate_gripper_board.py, from the pooled
+    # hand-eye fit). false goes back to ID 1 alone
+    use_gripper_board: true
+    gripper_board_file: ""      # empty means the installed config/gripper_board.yaml
+    # with two or more gripper markers in view, a marker whose own corners are off by more than
+    # this under the joint solve is dropped and the rest solved again. Provisional: a nearly
+    # edge on ID 1 gave 5 to 6 px in the 2026-12-06 board check, good views under 2 px
+    board_max_marker_px: 3.0
+
+visual_servo_controller_node:
+  ros__parameters:
+    proportional_gain: 0.2      # lambda. Provisional, low for the first live run (the sim used 0.5)
+    control_rate_hz: 10.0       # provisional
+    # 1 deg per step, so 10 deg/s at 10 Hz, for goto moves, test moves and servoing. Lowered
+    # from 2 deg for the first live runs (2026-12-05). Provisional
+    max_step_rad: [0.0175, 0.0175, 0.0175, 0.0175, 0.0175]
+    sigma_threshold: 0.02       # damping starts when the smallest singular value of J is under this (m/rad). Provisional
+    mu_max: 0.02                # damping at sigma_min = 0. Provisional, the sim used a fixed 0.02
+    reach_pos_m: 0.005          # provisional
+    reach_rot_rad: 0.0524       # 3 deg, provisional
+    marker_timeout_s: 0.3       # marker loss watchdog (Trello card)
+    joint_timeout_s: 0.2
+    dither_amplitude_rad: [0.0, 0.0, 0.0, 0.0, 0.0]  # off in the main batch, decided 2026-12-05 (DECISIONS.md)
+    dither_period_s: 4.0
+    explore_step_rad: 0.0873    # 5 deg, only for the sg2 near singular batch, 10 deg everywhere else
+    explore_frames: 20          # frames averaged at each stop
+    explore_timeout_s: 5.0
+    # how dq_cmd becomes a servo goal: measured (q + dq, can stall short of the target because
+    # of the deadband), integrate (last goal + dq) or deadband_comp (q + dq plus the deadband in
+    # the direction of motion). integrate decided 2026-12-04 (DECISIONS.md)
+    command_mode: "integrate"
+    max_goal_lead_rad: 0.0873   # integrate keeps the goal within 5 deg of q, same as the joint interface
+    # measured 2026-11-02, worse direction per joint: 3, 5, 5, 3, 5 counts
+    # (analysis/deadband_per_joint.py). Only used by deadband_comp
+    deadband_rad: [0.004602, 0.00767, 0.00767, 0.004602, 0.00767]
+    goto_tolerance_rad: 0.0175  # 1 deg
+    goto_timeout_s: 15.0
+    # if the joints stop short of the goal (holding against gravity), goto still ends when
+    # nothing moved 0.2 deg for goto_settle_s, unless a joint is more than goto_max_error_rad off
+    goto_settle_s: 0.5
+    goto_max_error_rad: 0.0873  # 5 deg
+
+# started once per trial with ros2 run (not in bringup), trial_id and the rest on the command line
+trial_logger:
+  ros__parameters:
+    output_dir: ""              # empty means data/raw/trials under the folder it was started from
+    record_params_from: ["/jacobian_estimator_node", "/visual_servo_controller_node", "/aruco_pose_node", "/joint_interface_node"]
