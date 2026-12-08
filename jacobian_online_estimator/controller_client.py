@@ -205,6 +205,19 @@ class ControllerClient:
         if not r.results[0].successful:
             raise RuntimeError(f'estimator {kind}: {r.results[0].reason}')
 
+    def set_dither(self, amplitude_rad, period_s):
+        """Set the controller's dither (5 amplitudes in rad, period in s) between trials."""
+        amp = ParameterValue(type=ParameterType.PARAMETER_DOUBLE_ARRAY,
+                             double_array_value=[float(v) for v in amplitude_rad])
+        per = ParameterValue(type=ParameterType.PARAMETER_DOUBLE, double_value=float(period_s))
+        req = SetParameters.Request(parameters=[
+            ParameterMsg(name='dither_amplitude_rad', value=amp),
+            ParameterMsg(name='dither_period_s', value=per)])
+        r = self.call(SetParameters, '/visual_servo_controller_node/set_parameters', req)
+        for res in r.results:
+            if not res.successful:
+                raise RuntimeError(f'dither: {res.reason}')
+
     def send_j0(self, J0, timeout=3.0):
         """Start the estimator over from J0 and wait until the jacobian topic shows it."""
         J0 = np.asarray(J0, dtype=float).reshape(-1)

@@ -254,3 +254,26 @@ def test_pose_and_quality_pair_in_either_order():
         ctl.destroy_node()
     finally:
         rclpy.shutdown()
+
+
+def test_dither_changes_between_trials_only():
+    rclpy.init()
+    try:
+        ctl = VisualServoControllerNode()
+        assert not np.any(ctl.dither.a)
+        a = [0.0, 0.0, 0.0, 0.0, np.radians(1.5)]
+        r = ctl.set_parameters([Parameter('dither_amplitude_rad', value=a),
+                                Parameter('dither_period_s', value=2.0)])
+        assert all(x.successful for x in r)
+        np.testing.assert_allclose(ctl.dither.a, a)
+        assert ctl.dither.period == 2.0
+        assert not ctl.set_parameters([Parameter('proportional_gain', value=0.9)])[0].successful
+        assert not ctl.set_parameters([Parameter('dither_amplitude_rad',
+                                                 value=[0.1] * 4)])[0].successful
+        ctl.state = 'servoing'  # never halfway through a leg
+        r = ctl.set_parameters([Parameter('dither_amplitude_rad', value=[0.0] * 5)])
+        assert not r[0].successful
+        np.testing.assert_allclose(ctl.dither.a, a)
+        ctl.destroy_node()
+    finally:
+        rclpy.shutdown()

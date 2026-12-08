@@ -63,6 +63,7 @@ from geometry_msgs.msg import PoseStamped
 import numpy as np
 import rclpy
 from rclpy.duration import Duration
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import Float64MultiArray, String
 
@@ -236,8 +237,14 @@ def main(args=None):
     node = ArucoPoseNode()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
+        # ExternalShutdownException: stopped by a signal from outside (launch, kill -INT)
         pass
+    except Exception:
+        # the same signal can shut ROS down between two spins, and then spin fails on the
+        # dead context. Only an error while ROS is still up is a real one
+        if rclpy.ok():
+            raise
     finally:
         node.destroy_node()
         if rclpy.ok():

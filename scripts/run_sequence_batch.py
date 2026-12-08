@@ -44,6 +44,12 @@
 # use the prep J0 as it is. While servoing, a trial stops as failed if any joint gets more than
 # --max-excursion-deg (20) from the start pose, since a wrong J0 can send a joint the wrong way
 # first. 0 turns that off.
+#
+# A dither condition (jacobian_online_estimator/dither_condition.py, for example
+# dither_roll1p5) starts from the good J0 and sets the controller's dither for that trial, with
+# --dither-period-s (2). Every other trial sets the dither to 0, and the batch sets it back to 0
+# at the end. The trial metadata records the controller's dither, and the batch log flags a
+# trial whose recorded dither isn't the one asked for.
 import argparse
 import csv
 from datetime import datetime
@@ -55,6 +61,7 @@ import sys
 import time
 
 from jacobian_online_estimator.controller_client import ControllerClient
+from jacobian_online_estimator.dither_condition import dither_amplitude, is_dither, j0_condition
 from jacobian_online_estimator.wrong_j0 import condition_j0
 import numpy as np
 from run_batch import cooldown, Logger, params_check, sha256
@@ -102,13 +109,17 @@ def run_trial(c, row, prep, args, repo, prep_note):
     labels = row['targets'].split()
     log = {k: row[k] for k in ('order', 'trial_id', 'estimator', 'sequence', 'targets')}
     c.set_estimator(row['estimator'])
-    j0 = condition_j0(prep['j0']['jacobian'], row['condition'])
+    dither = dither_amplitude(row['condition'])
+    c.set_dither(dither, args.dither_period_s)
+    j0 = condition_j0(prep['j0']['jacobian'], j0_condition(row['condition']))
     j0_sha = hashlib.sha256(np.ascontiguousarray(j0, dtype='<f8').tobytes()).hexdigest()
     notes = (f'estimator {row["estimator"]} batch {row["batch"]} order {row["order"]} block '
              f'{row["block"]} sequence {row["sequence"]} targets {row["targets"]} start_deg '
              f'{prep["start_deg"]} leg_limit_s {args.leg_limit_s} hold_s {args.hold_s} '
              f'trial_limit_s {args.trial_limit_s} j0_condition {row["condition"]} '
              f'j0_values_sha256 {j0_sha} max_excursion_deg {args.max_excursion_deg} '
+             f'dither_deg {np.round(np.degrees(dither), 3).tolist()} dither_period_s '
+             f'{args.dither_period_s} '
              f'{prep_note}')
     guard = excursion_guard(c, prep['start_deg'], args.max_excursion_deg)
     logger = Logger(repo, args.trials_dir, row['trial_id'], row['condition'], row['seed'],
@@ -161,7 +172,8 @@ def run_trial(c, row, prep, args, repo, prep_note):
         log['legs'] = '; '.join(legs)
         log['end'] = datetime.now().isoformat(timespec='seconds')
         log['temp_end_max_c'] = max(c.temps) if c.temps else ''
-        log['note'] = logger.stop() + params_check(args.trials_dir, row)
+        log['note'] = (logger.stop() + params_check(args.trials_dir, row)
+                       + dither_check(args.trials_dir, row, dither))
         write_log(args.log_path, log)
     return log
 
@@ -174,6 +186,19 @@ def write_log(path, log):
         if new:
             w.writeheader()
         w.writerow(log)
+
+
+def dither_check(trials_dir, row, dither):
+    """Check the controller dither in the trial metadata is the one the condition asked for."""
+    try:
+        with open(os.path.join(trials_dir, row['trial_id'], 'metadata.yaml')) as f:
+            meta = yaml.safe_load(f)
+        got = meta['parameters']['/visual_servo_controller_node']['dither_amplitude_rad']
+    except (OSError, KeyError, TypeError, yaml.YAMLError):
+        return ' | CHECK: dither not in the metadata'
+    if not np.allclose(np.asarray(got, dtype=float), dither, atol=1e-9):
+        return f' | CHECK: metadata says dither {got}'
+    return ''
 
 
 def main():
@@ -196,6 +221,8 @@ def main():
     ap.add_argument('--trial-limit-s', type=float, default=60.0)
     ap.add_argument('--max-excursion-deg', type=float, default=20.0,
                     help='stop a trial if a joint gets this far from the start pose, 0 is off')
+    ap.add_argument('--dither-period-s', type=float, default=2.0,
+                    help='period of the dither in dither conditions (s)')
     ap.add_argument('--trials-dir', default=os.path.join(repo, 'data', 'raw', 'trials'))
     ap.add_argument('--log-dir', default=os.path.join(repo, 'data', 'raw', 'batches'))
     args = ap.parse_args()
@@ -213,7 +240,8 @@ def main():
         sys.exit(f'targets not in the prep file: {sorted(missing)}')
     for name in {r['condition'] for r in order}:
         try:
-            condition_j0(j0, name)
+            condition_j0(j0, j0_condition(name))
+            dither_amplitude(name)
         except ValueError as e:
             sys.exit(str(e))
     prep_note = f'prep_file {os.path.basename(args.prep)} prep_sha256 {sha256(args.prep)}'
@@ -254,6 +282,12 @@ def main():
         print(f'\nbatch stopped: {err}')
         sys.exit(1)
     finally:
+        if any(is_dither(r['condition']) for r in order):
+            try:
+                c.set_dither(np.zeros(5), args.dither_period_s)
+                print('dither set back to 0')
+            except RuntimeError as err:
+                print(f'CHECK: could not set the dither back to 0 ({err})')
         c.close()
         if os.path.exists(args.log_path) and len(todo) and all(
                 os.path.exists(os.path.join(args.trials_dir, r['trial_id'])) for r in order):

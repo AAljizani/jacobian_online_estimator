@@ -14,6 +14,11 @@ This file is a list of what we got done and when. For why we did things a certai
 - The runners take --rest-path, joint poses to go through before resting with torque off and back after, for a start pose the arm can't rest at (sg1).
 - Added config/params_explore5.yaml, params.yaml with 5 degree test moves, for the near singular batch where 10 degree moves turn the marker out of view.
 - demo.py forgets the last controller step before it servos to each target. Before, the first error line for the second target was the last step of the first one.
+- The estimator, pose and controller nodes stop without a traceback when they get a signal from outside (launch stopping, kill -INT). Before, rclpy's shutdown exceptions were printed and the node exited with an error.
+- Updated the README: everything runs on the real arm now, one line per batch, how to run a batch and the demo.
+- Added analysis/gate_replay.py. It rebuilds every camera frame of a recorded trial and replays Broyden and Kalman with other update gates. With small gates Broyden's J runs away (one update can change J by 3 times its size) while Kalman barely changes.
+- Added analysis/trial_checks.py (gate counts by reason, servo temperature against the prediction error, and how far each joint stays off its command when a leg reaches), analysis/null_space_plot.py (the wrist roll column drifting while the task error stays low) and analysis/results_table.py (the headline numbers of every batch in one table).
+- The controller's dither can change between trials, and the sequence runner takes dither conditions like dither_roll1p5 (dither_condition.py). Added analysis/dither_batch.py for the dt1 batch.
 
 ## Dec 6
 - Added jacobian_online_estimator/calibrated_model.py and analysis/export_model.py. The calibrated model (camera to base, gripper to each marker, joint zero offsets) is saved as data/derived/model/20261206_cube1_pooled_model.yaml and as a URDF with the offsets put into the joint origins and fixed links for the camera and markers. The model J is 7 to 10 percent from the J measured at the main1 start and targets.

@@ -69,7 +69,9 @@ import json
 
 from geometry_msgs.msg import PoseStamped
 import numpy as np
+from rcl_interfaces.msg import SetParametersResult
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from sensor_msgs.msg import JointState
@@ -82,6 +84,7 @@ from .pose_math import matrix_from_quat
 
 ARM_JOINTS = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll']
 STATES = ('idle', 'moving', 'exploring', 'capturing', 'servoing', 'reached', 'stopped')
+BUSY_STATES = ('moving', 'exploring', 'capturing', 'servoing')
 STEP_FIELDS = (['stamp', 'state'] + [f'e{i}' for i in range(1, 7)]
                + ['e_pos_mm', 'e_rot_deg'] + [f'dq_cmd{i}' for i in range(1, 6)]
                + [f'goal{i}' for i in range(1, 6)] + [f'q{i}' for i in range(1, 6)]
@@ -137,6 +140,7 @@ class VisualServoControllerNode(Node):
         self.marker_timeout, self.joint_timeout = p('marker_timeout_s'), p('joint_timeout_s')
         self.max_reproj, self.max_amb = p('max_reproj_px'), p('max_ambiguity')
         self.dither = Dither(p('dither_amplitude_rad'), p('dither_period_s'))
+        self.add_on_set_parameters_callback(self.on_set_parameters)
         self.explore_step = p('explore_step_rad')
         self.explore_frames, self.explore_timeout = p('explore_frames'), p('explore_timeout_s')
         self.goto_tol, self.goto_timeout = p('goto_tolerance_rad'), p('goto_timeout_s')
@@ -183,6 +187,38 @@ class VisualServoControllerNode(Node):
         self.create_service(Trigger, 'set_target_here', self.srv_set_target)
         self.create_timer(self.period, self.tick)
         self.set_state('idle', 'node started')
+
+    def on_set_parameters(self, params):
+        """
+        Let the dither change between trials (one bringup for a whole batch).
+
+        Only dither_amplitude_rad and dither_period_s, and not while the arm is servoing or
+        moving, so a leg never changes its dither halfway. Other parameters only take effect
+        at startup.
+        """
+        amp, period = self.dither.a, self.dither.period
+        for prm in params:
+            if prm.name == 'dither_amplitude_rad':
+                amp = np.asarray(prm.value, dtype=float)
+                if amp.shape != (5,) or np.any(amp < 0):
+                    return SetParametersResult(successful=False,
+                                               reason='dither_amplitude_rad needs 5 values, '
+                                                      '0 or more')
+            elif prm.name == 'dither_period_s':
+                period = float(prm.value)
+                if period <= 0:
+                    return SetParametersResult(successful=False,
+                                               reason='dither_period_s has to be over 0')
+            else:
+                return SetParametersResult(successful=False,
+                                           reason=f'{prm.name} only takes effect at startup')
+        if getattr(self, 'state', 'idle') in BUSY_STATES:
+            return SetParametersResult(successful=False,
+                                       reason=f'not while {self.state}, stop first')
+        self.dither = Dither(amp, period)
+        self.get_logger().info(f'dither now {np.round(np.degrees(amp), 3).tolist()} deg, '
+                               f'period {period:g} s')
+        return SetParametersResult(successful=True)
 
     # inputs
 
@@ -444,8 +480,14 @@ def main(args=None):
     node = VisualServoControllerNode()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
+        # ExternalShutdownException: stopped by a signal from outside (launch, kill -INT)
         pass
+    except Exception:
+        # the same signal can shut ROS down between two spins, and then spin fails on the
+        # dead context. Only an error while ROS is still up is a real one
+        if rclpy.ok():
+            raise
     finally:
         node.destroy_node()
         if rclpy.ok():

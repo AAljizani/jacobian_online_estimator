@@ -73,6 +73,7 @@ from geometry_msgs.msg import PoseStamped
 import numpy as np
 from rcl_interfaces.msg import SetParametersResult
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from sensor_msgs.msg import JointState
@@ -317,8 +318,14 @@ def main(args=None):
     node = JacobianEstimatorNode()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
+        # ExternalShutdownException: stopped by a signal from outside (launch, kill -INT)
         pass
+    except Exception:
+        # the same signal can shut ROS down between two spins, and then spin fails on the
+        # dead context. Only an error while ROS is still up is a real one
+        if rclpy.ok():
+            raise
     finally:
         # after Ctrl-C the ROS context is already shut down, so the log can't go to rosout
         print(f'gate counts: {node.counts()}', flush=True)

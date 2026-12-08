@@ -1,0 +1,94 @@
+batch,metric,n,broyden,broyden_iqr,kalman,kalman_iqr,model,model_iqr,diff,diff_ci95,wilcoxon_p,note,source
+main1,eps_median_mm,12,1.2669,1.2209 to 1.4872,0.9175,0.8508 to 1.0267,,,-0.3659,-0.4688 to -0.3319,0.00049,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,eps_pos_median_mm,12,1.1442,1.0699 to 1.2679,0.7895,0.7153 to 0.8592,,,-0.3216,-0.4829 to -0.2614,0.00049,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,eps_rot_median_deg,12,0.5929,0.5635 to 0.6915,0.4301,0.3748 to 0.4883,,,-0.202,-0.2493 to -0.1398,0.00049,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,leg_time_median_s,12,1.2193,1.1725 to 1.4344,1.2,1.0721 to 1.2377,,,-0.0732,-0.2175 to 0.0092,0.03418,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,hold_pos_median_mm,12,3.6747,3.3508 to 3.9240,3.8678,3.6061 to 3.9718,,,0.1762,-0.1767 to 0.5628,0.38037,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,hold_rot_median_deg,12,1.5773,1.2748 to 1.9106,1.3275,1.3003 to 1.6734,,,-0.2245,-0.3087 to 0.1107,0.15137,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,j_err_probe_median,12,0.2056,0.1906 to 0.2135,0.1188,0.1034 to 0.1304,,,-0.0821,-0.0988 to -0.0766,0.00049,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+main1,updates,12,49.0,45.7500 to 52.2500,48.0,47.7500 to 51.2500,,,1.0,-1.5000 to 3.0000,0.65424,"pairs, Kalman minus Broyden",20261205_main1_seed1377608560_tests.csv
+wj1,eps_first10_mm [rot_z60 pos_x2 flip_pan],9,2.035,1.8251 to 2.1378,3.6228,2.9783 to 5.4809,,,1.4175,0.9600 to 3.9106,0.00391,"pairs, Kalman minus Broyden",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,j_err_model_end [rot_z60 pos_x2 flip_pan],9,0.2054,0.1808 to 0.2370,0.1573,0.1037 to 0.2064,,,-0.0714,-0.1770 to 0.0010,0.05469,"pairs, Kalman minus Broyden",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,legs_reached [rot_z60 pos_x2 flip_pan],9,6.0,6.0000 to 6.0000,6.0,6.0000 to 6.0000,,,0.0,0.0000 to 0.0000,,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,leg_time_median_s [rot_z60 pos_x2 flip_pan],9,1.609,1.5100 to 1.6210,1.474,1.4670 to 1.5660,,,-0.091,-0.3010 to -0.0030,0.02734,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,leg1_path_ratio [rot_z60 pos_x2 flip_pan],9,1.388,1.0690 to 2.0880,2.14,1.1120 to 2.8890,,,0.569,0.0450 to 0.8840,0.00391,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,leg1_off_line_mm [rot_z60 pos_x2 flip_pan],9,16.87,3.7000 to 18.8000,24.19,3.5300 to 27.6000,,,7.58,0.7200 to 10.9400,0.00781,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,margin_min [rot_z60 pos_x2 flip_pan],9,-0.7289,-2.4752 to -0.0457,0.3603,-2.3058 to 0.3992,,,0.4449,-0.1719 to 2.9728,0.16406,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,eps_median_mm [rot_z60 pos_x2 flip_pan],9,1.5456,1.5058 to 1.6652,1.465,1.2135 to 1.6383,,,-0.2095,-0.5275 to 0.2701,0.42578,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,x_kalman_matched_eps_first10_mm [rot_z60 pos_x2 flip_pan],9,1.6441,1.5816 to 1.7755,1.6648,1.3234 to 1.8482,,,0.0235,-0.4195 to 0.2186,1.0,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,x_kalman_matched_j_err_model_end [rot_z60 pos_x2 flip_pan],9,0.1012,0.0968 to 0.1105,0.0917,0.0882 to 0.0961,,,-0.0165,-0.0289 to 0.0111,0.20312,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,eps_first10_mm [good],3,1.0276,1.0195 to 1.0539,0.7746,0.6074 to 0.8275,,,-0.3056,-0.5874 to -0.1310,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,j_err_model_end [good],3,0.1586,0.1567 to 0.1715,0.0873,0.0824 to 0.0939,,,-0.0713,-0.1071 to -0.0543,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,eps_first10_mm [rot_z60],3,2.1455,2.1417 to 2.1754,3.6228,3.5886 to 3.6643,,,1.4175,1.4090 to 1.5681,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,j_err_model_end [rot_z60],3,0.2173,0.1911 to 0.2271,0.1573,0.1411 to 0.1614,,,-0.06,-0.0714 to -0.0400,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,eps_first10_mm [pos_x2],3,1.8005,1.6586 to 1.8128,2.6736,2.5751 to 2.8259,,,0.96,0.8731 to 1.1532,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,j_err_model_end [pos_x2],3,0.2054,0.1903 to 0.2977,0.2107,0.2086 to 0.2357,,,0.001,-0.1792 to 0.0856,1.0,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,eps_first10_mm [flip_pan],3,2.035,2.0292 to 2.0568,5.934,5.7074 to 5.9757,,,3.9106,3.4022 to 3.9825,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+wj1,j_err_model_end [flip_pan],3,0.205,0.1929 to 0.2359,0.0897,0.0893 to 0.0967,,,-0.1013,-0.1770 to -0.0919,0.25,"pairs, Kalman minus Broyden; described only",20261207_wj1_seed1360113858_wrong_j0_tests.csv
+mj1,legs_reached,4,6.0,6.0000 to 6.0000,6.0,6.0000 to 6.0000,6.0,6.0000 to 6.0000,,,,per block model minus Broyden 0.0000 0.0000 0.0000 0.0000; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,leg_time_s_median,4,1.3115,1.2997 to 1.3379,1.2685,1.2531 to 1.2730,1.1753,1.1561 to 1.1921,,,,per block model minus Broyden -0.1270 -0.1455 -0.1930 -0.1470; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,final_pos_mm_median,4,3.3638,3.1675 to 3.3679,3.1472,3.0728 to 3.2216,3.299,3.2207 to 3.4739,,,,per block model minus Broyden 0.7725 -0.2165 -0.1240 0.4640; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,final_rot_deg_median,4,1.0888,1.0146 to 1.1505,0.9138,0.8771 to 0.9597,0.97,0.9044 to 1.0420,,,,per block model minus Broyden 0.1430 -0.3575 -0.2090 0.0235; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,eps_median_mm,4,1.164,1.1337 to 1.2129,0.8466,0.8257 to 0.8560,0.7207,0.7080 to 0.7470,,,,per block model minus Broyden -0.2762 -0.5892 -0.5048 -0.4236; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,eps_first10_mm,4,0.8552,0.8180 to 0.9568,0.6865,0.6096 to 0.7337,0.5792,0.5198 to 0.6467,,,,per block model minus Broyden -0.6065 -0.1455 -0.2694 -0.3078; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,j_err_model_end,0,0.1714,0.1478 to 0.1893,0.0941,0.0896 to 0.0985,,,,,,per block model minus Broyden ; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,sigma_min_median,4,0.0237,0.0223 to 0.0253,0.0219,0.0213 to 0.0223,0.0196,0.0196 to 0.0196,,,,per block model minus Broyden -0.0010 -0.0032 -0.0078 -0.0050; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,sigma_min_low,4,0.0094,0.0084 to 0.0111,0.0154,0.0140 to 0.0172,0.0185,0.0185 to 0.0186,,,,per block model minus Broyden 0.0083 0.0111 0.0097 0.0046; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,damped_share,4,0.228,0.1027 to 0.3538,0.231,0.0935 to 0.3730,1.0,1.0000 to 1.0000,,,,per block model minus Broyden 0.6510 0.6320 0.9100 0.8930; described only,20261207_mj1_seed428633563_model_summary.csv
+mj1,model_sigma_min_median,4,0.0197,0.0197 to 0.0197,0.0196,0.0195 to 0.0196,0.0196,0.0196 to 0.0196,,,,per block model minus Broyden -0.0001 -0.0001 -0.0001 -0.0001; described only,20261207_mj1_seed428633563_model_summary.csv
+rb1,target_change reached,2,1.0,,1.0,,1.0,,,,,"values B 1 1, K 1 1, M 1 1; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change time_s,2,0.9555,,0.833,,1.036,,,,,"values B 1.193 0.718, K 0.732 0.934, M 1.019 1.053; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change start_pos_mm,2,6.125,,3.5,,4.05,,,,,"values B 8.6 3.65, K 3.44 3.56, M 5.06 3.04; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change final_pos_mm,2,2.228,,4.4555,,2.3005,,,,,"values B 1.345 3.111, K 5.061 3.85, M 2.668 1.933; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change final_rot_deg,2,0.6855,,0.4905,,0.4415,,,,,"values B 0.58 0.791, K 0.456 0.525, M 0.324 0.559; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change path_ratio,2,2.485,,2.463,,3.512,,,,,"values B 2.444 2.526, K 2.267 2.659, M 3.459 3.565; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change path_off_line_mm,2,5.205,,1.77,,2.135,,,,,"values B 8.7 1.71, K 1.79 1.75, M 1.75 2.52; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change updates,2,5.5,,6.5,,7.0,,,,,"values B 5 6, K 6 7, M 7 7; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change eps_median_mm,2,0.7974,,0.7073,,0.5622,,,,,"values B 0.6943 0.9005, K 0.7514 0.6633, M 0.429 0.6953; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change j_err_model_event,0,0.0974,,0.0493,,,,,,,"values B 0.1195 0.0754, K 0.0491 0.0494, M ; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change j_err_model_end,0,0.1031,,0.0728,,,,,,,"values B 0.1132 0.093, K 0.0746 0.0711, M ; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,target_change col5_err_model_end,0,0.4067,,0.1283,,,,,,,"values B 0.5027 0.3107, K 0.1209 0.1356, M ; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance reached,2,1.0,,1.0,,1.0,,,,,"values B 1 1, K 1 1, M 1 1; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance time_s,2,1.1405,,1.1395,,1.0875,,,,,"values B 1.095 1.186, K 1.085 1.194, M 1.086 1.089; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance start_pos_mm,2,17.55,,18.185,,18.255,,,,,"values B 18.18 16.92, K 18.2 18.17, M 18.24 18.27; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance final_pos_mm,2,3.33,,3.424,,4.181,,,,,"values B 5.411 1.249, K 4.166 2.682, M 3.623 4.739; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance final_rot_deg,2,1.1105,,0.9275,,0.954,,,,,"values B 1.643 0.578, K 1.056 0.799, M 0.998 0.91; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance path_ratio,2,1.9375,,1.705,,1.6025,,,,,"values B 1.796 2.079, K 1.658 1.752, M 1.669 1.536; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance path_off_line_mm,2,11.005,,9.675,,8.455,,,,,"values B 10.26 11.75, K 9.25 10.1, M 9.16 7.75; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance updates,2,7.0,,7.5,,6.0,,,,,"values B 7 7, K 7 8, M 6 6; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance eps_median_mm,2,0.8338,,0.5242,,0.5795,,,,,"values B 0.7544 0.9133, K 0.5633 0.4851, M 0.6242 0.5348; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance knock_updates,2,10.0,,10.0,,10.0,,,,,"values B 10 10, K 10 10, M 10 10; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance knock_eps_median_mm,2,0.9329,,0.7854,,0.7808,,,,,"values B 1.0031 0.8627, K 0.8243 0.7465, M 0.6892 0.8724; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance j_err_model_event,0,0.0906,,0.0646,,,,,,,"values B 0.0834 0.0978, K 0.0677 0.0616, M ; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance j_err_model_end,0,0.1097,,0.0842,,,,,,,"values B 0.0913 0.1281, K 0.0892 0.0791, M ; described only",20261207_rb1_seed443275929_robustness_summary.csv
+rb1,disturbance col5_err_model_end,0,0.2203,,0.1112,,,,,,,"values B 0.2749 0.1657, K 0.1354 0.087, M ; described only",20261207_rb1_seed443275929_robustness_summary.csv
+gate replay,eval_eps_median_mm at gate 0.05 deg,60,5.4608,5.0843 to 5.9410,1.2440,0.9901 to 1.4198,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,eval_eps_median_mm at gate 0.25 deg,60,3.7023,3.4088 to 4.0122,1.1257,0.9368 to 1.3184,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,eval_eps_median_mm at gate 0.5 deg,60,2.6389,2.3265 to 3.0972,1.0136,0.8821 to 1.2004,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,eval_eps_median_mm at gate 1 deg,60,1.5481,1.3461 to 1.6946,0.9209,0.8064 to 1.1639,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,eval_eps_median_mm at gate 1.5 deg,60,1.2633,1.1429 to 1.4695,0.9317,0.8501 to 1.1535,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,eval_eps_median_mm at gate 2 deg,60,1.1676,0.9711 to 1.4137,0.8898,0.8123 to 1.1017,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,eval_eps_median_mm at gate 3 deg,60,1.0128,0.8909 to 1.3260,0.9360,0.8215 to 1.0498,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 0.05 deg,60,1.5010,1.2584 to 1.8421,0.1570,0.1287 to 0.2500,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 0.25 deg,60,0.7189,0.6184 to 0.8675,0.1755,0.1261 to 0.2788,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 0.5 deg,60,0.5360,0.3905 to 0.7229,0.1606,0.1284 to 0.2465,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 1 deg,60,0.2649,0.2116 to 0.3209,0.1166,0.0995 to 0.1571,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 1.5 deg,60,0.1854,0.1648 to 0.2179,0.1015,0.0907 to 0.1288,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 2 deg,60,0.1434,0.1226 to 0.1854,0.0946,0.0872 to 0.1188,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,J_err_end at gate 3 deg,60,0.1162,0.1060 to 0.1335,0.0940,0.0867 to 0.1147,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 0.05 deg,60,5.0145,3.3007 to 6.6577,0.6914,0.5068 to 0.9585,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 0.25 deg,60,2.5155,1.9804 to 3.7190,0.5241,0.3598 to 0.8060,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 0.5 deg,60,2.0275,1.4754 to 2.8920,0.4380,0.3162 to 0.6221,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 1 deg,60,0.9569,0.6725 to 1.2690,0.2653,0.2196 to 0.3358,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 1.5 deg,60,0.7324,0.4968 to 1.0280,0.2347,0.2044 to 0.3051,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 2 deg,60,0.5203,0.4066 to 0.7619,0.2239,0.1825 to 0.2805,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,roll_col_err_end at gate 3 deg,60,0.4143,0.2896 to 0.5505,0.2054,0.1818 to 0.2390,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 0.05 deg,60,2.9768,2.6523 to 3.6447,0.1213,0.0800 to 0.1636,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 0.25 deg,60,1.4245,1.2520 to 1.8009,0.1265,0.0881 to 0.1641,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 0.5 deg,60,0.9641,0.8290 to 1.1539,0.1129,0.0886 to 0.1518,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 1 deg,60,0.4840,0.3863 to 0.6638,0.0907,0.0683 to 0.1325,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 1.5 deg,60,0.2457,0.2139 to 0.3316,0.0712,0.0591 to 0.0897,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 2 deg,60,0.2187,0.1843 to 0.2829,0.0694,0.0573 to 0.0951,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+gate replay,max_update_change at gate 3 deg,60,0.1301,0.1093 to 0.2352,0.0632,0.0524 to 0.1183,,,,,,"offline open loop replay, both estimators on every trial",20261207_gate_replay.csv
+null space,roll column error at the first update,19,0.0581,0.0492 to 0.0750,0.0518,0.0494 to 0.0612,,,,,,"good J0 trials of main1, wj1, mj1",20261207_null_space.csv
+null space,roll column error at the last update,19,0.5480,0.4579 to 0.8820,0.2304,0.2111 to 0.2921,,,,,,"good J0 trials of main1, wj1, mj1",20261207_null_space.csv

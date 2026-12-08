@@ -41,13 +41,15 @@
 #   /usr/bin/python3 scripts/make_sequence_order.py --batch wj1 --repeats 3 \
 #       --conditions good rot_z60 pos_x2 flip_pan --sequence A C B E D F --targets ...
 #
-# The condition names are checked against jacobian_online_estimator/wrong_j0.py.
+# The condition names are checked against jacobian_online_estimator/wrong_j0.py and
+# dither_condition.py (dither_roll1.5 and the like start from the good J0).
 import argparse
 from datetime import date
 import os
 import secrets
 import sys
 
+from jacobian_online_estimator.dither_condition import dither_amplitude, j0_condition
 from jacobian_online_estimator.trial_order import (
     balance, condition_rows, make_order, make_sequences, SEQUENCE_FIELDS, sequence_rows,
     write)
@@ -83,7 +85,8 @@ def main():
     ap.add_argument('--max-run', type=int, default=2)
     ap.add_argument('--start-deg', type=float, nargs=5, default=START_DEG, metavar='DEG')
     ap.add_argument('--out-dir', default=os.path.join(here, 'data', 'trial_orders'))
-    ap.add_argument('--conditions', nargs='+', help='J0 conditions, see wrong_j0.py')
+    ap.add_argument('--conditions', nargs='+',
+                    help='J0 or dither conditions, see wrong_j0.py and dither_condition.py')
     ap.add_argument('--sequence', nargs='+', help='the one target order, with --conditions')
     args = ap.parse_args()
     if not args.batch.isalnum():
@@ -101,7 +104,8 @@ def main():
             sys.exit('a condition is listed twice')
         for name in args.conditions:
             try:
-                condition_j0(np.eye(6, 5), name)
+                condition_j0(np.eye(6, 5), j0_condition(name))
+                dither_amplitude(name)
             except ValueError as e:
                 sys.exit(str(e))
         sequences = [args.sequence]
