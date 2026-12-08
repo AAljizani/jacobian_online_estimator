@@ -11,6 +11,7 @@ This file is a list of what we got done and when. For why we did things a certai
 - Added analysis/singularity_map.py, which finds near singular poses from the calibrated model with the marker facing the camera. It replaced a first search that got the facing direction wrong, so the sg1 start pose changed.
 - Fixed analysis/model_batch.py counting only 1 update per trial (it looked for the wrong reason code).
 - The controller client waits until the controller is subscribed before it sends a goto. A new script's first goto could be lost and time out.
+- The runners take --rest-path, joint poses to go through before resting with torque off and back after, for a start pose the arm can't rest at (sg1).
 
 ## Dec 6
 - Added jacobian_online_estimator/calibrated_model.py and analysis/export_model.py. The calibrated model (camera to base, gripper to each marker, joint zero offsets) is saved as data/derived/model/20261206_cube1_pooled_model.yaml and as a URDF with the offsets put into the joint origins and fixed links for the camera and markers. The model J is 7 to 10 percent from the J measured at the main1 start and targets.

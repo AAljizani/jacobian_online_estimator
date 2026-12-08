@@ -132,7 +132,7 @@ def hottest(temps):
 
 
 def cooldown(c, last_end, wait_s, max_temp, resume_temp=None, start_deg=None, ask=input,
-             sleep=time.sleep, now=time.time, rest_off=False):
+             sleep=time.sleep, now=time.time, rest_off=False, rest_path=None):
     """
     Wait for the cooldown time and for every servo to be at max_temp or less.
 
@@ -145,10 +145,16 @@ def cooldown(c, last_end, wait_s, max_temp, resume_temp=None, start_deg=None, as
     it ask the operator to hold the arm and turn torque off until resume_temp. Either way torque
     goes back on and the arm goes to start_deg before it returns. Returns the hottest
     temperature at the end and a note of what happened ('' if torque stayed on).
+
+    rest_path is for a start pose the arm can't rest at with torque off (sg1, arm stretched
+    toward the camera): a list of joint poses (deg) to goto before torque goes off, the last
+    one being where the arm rests. After the wait it goes back through them in reverse to
+    start_deg.
     """
     shown = 0.0
     if rest_off and last_end is not None:
-        return _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now)
+        return _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now,
+                         rest_path or [])
     while True:
         left = last_end + wait_s - now() if last_end else 0.0
         temps = c.temps
@@ -186,9 +192,11 @@ def _wait_cool(c, limit, sleep, now):
         sleep(1.0)
 
 
-def _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now):
+def _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now, rest_path):
     t_off = now()
     hot = hottest(c.temps) if c.temps is not None else 'no temperatures yet'
+    for q in rest_path:
+        c.goto(q)
     print(f'    resting with torque off: {c.torque_off()}', flush=True)
     shown = now()
     while c.temps is None or now() < last_end + wait_s:
@@ -200,6 +208,8 @@ def _rest_off(c, last_end, wait_s, max_temp, resume_temp, start_deg, sleep, now)
         _wait_cool(c, max_temp if resume_temp is None else resume_temp, sleep, now)
     cool = hottest(c.temps)
     print(f'    {c.torque_on()}', flush=True)
+    for q in reversed(rest_path[:-1]):
+        c.goto(q)
     if start_deg is not None:
         c.goto(start_deg)
     note = f'rested with torque off {now() - t_off:.0f} s, {hot} to {cool}'

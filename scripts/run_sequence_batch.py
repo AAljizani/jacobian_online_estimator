@@ -188,6 +188,9 @@ def main():
                     help='after a torque off cooldown, start again at this or less')
     ap.add_argument('--hold-between', action='store_true',
                     help='hold the start pose with torque on between trials (as before Dec 7)')
+    ap.add_argument('--rest-path', type=float, nargs=5, action='append', metavar='DEG',
+                    help='joint pose (deg) to go to before resting with torque off, give it '
+                         'more than once for a path, the last is where the arm rests')
     ap.add_argument('--leg-limit-s', type=float, default=15.0)
     ap.add_argument('--hold-s', type=float, default=1.0)
     ap.add_argument('--trial-limit-s', type=float, default=60.0)
@@ -235,7 +238,7 @@ def main():
                   flush=True)
             temp, note = cooldown(c, last_end, args.cooldown_s, args.max_start_temp,
                                   args.resume_temp, prep['start_deg'],
-                                  rest_off=not args.hold_between)
+                                  rest_off=not args.hold_between, rest_path=args.rest_path)
             print(f'    starting, hottest servo {temp:.0f} C', flush=True)
             log = run_trial(c, row, prep, args, repo,
                             prep_note + (f' cooldown: {note}' if note else ''))

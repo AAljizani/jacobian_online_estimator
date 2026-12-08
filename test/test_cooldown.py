@@ -126,3 +126,14 @@ def test_rest_off_first_trial_does_nothing():
     temp, note = cooldown(arm, None, 60.0, 40.0, 36.0, [1, 2, 3, 4, 5],
                           ask=lambda _: None, sleep=clock.sleep, now=clock.now, rest_off=True)
     assert arm.calls == [] and note == ''
+
+
+def test_rest_path_goes_out_and_back_through_it():
+    clock = Clock()
+    arm = FakeArm(clock, [33, 33, 38, 33, 34, 34])
+    via, rest = [3.6, -34, 6, 58, 3.6], [3.6, -92, 78, 33, 3.6]
+    start = [3.6, 24.1, -66.8, 82.4, 3.6]
+    temp, note = cooldown(arm, clock.now(), 60.0, 40.0, 36.0, start, ask=lambda _: None,
+                          sleep=clock.sleep, now=clock.now, rest_off=True, rest_path=[via, rest])
+    assert arm.calls == [('goto', via), ('goto', rest), 'off', 'on', ('goto', via),
+                         ('goto', start)]
