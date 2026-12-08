@@ -1,0 +1,36 @@
+{"recv": 1796704663.275622, "source": "controller_state", "text": "idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.2 deg"}
+{"recv": 1796704663.397552, "source": "controller", "t": 1796704663.3971627, "event": "state", "state": "moving", "reason": "goto_joints"}
+{"recv": 1796704663.3975983, "source": "controller_state", "text": "moving: goto_joints"}
+{"recv": 1796704664.1970017, "source": "controller", "t": 1796704664.1966374, "event": "goto_settled", "error_deg": [-0.47912087912087914, 0.35164835164835284, 2.7912087912088, 1.1978021978021942, -0.3912087912087913]}
+{"recv": 1796704664.1971693, "source": "controller", "t": 1796704664.1970074, "event": "state", "state": "idle", "reason": "joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.2 deg"}
+{"recv": 1796704664.1972077, "source": "controller_state", "text": "idle: joints stopped short of the goal: elbow_flex +2.8, wrist_flex +1.2 deg"}
+{"recv": 1796704664.7204056, "source": "topic", "t": 1796704664.7201397, "event": "target", "p": [-0.019703075372739222, 0.04285092104253516, 0.33136105370517516], "R": [[0.9657441314185637, 0.23364285906049892, -0.11291274082511582], [0.24894752949104626, -0.9569820457744447, 0.1490318476892217], [-0.07323523872364043, -0.17203598017680646, -0.9823646071259373]]}
+{"recv": 1796704664.741674, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796704664.7418394, "source": "controller", "t": 1796704664.7415435, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796704665.7975233, "source": "controller_state", "text": "reached: error 4.4 mm, 2.7 deg"}
+{"recv": 1796704665.7978687, "source": "controller", "t": 1796704665.7973385, "event": "state", "state": "reached", "reason": "error 4.4 mm, 2.7 deg"}
+{"recv": 1796704666.8066194, "source": "topic", "t": 1796704666.8063943, "event": "target", "p": [-0.009297757446330188, 0.04364796077707004, 0.3269114534091749], "R": [[0.9691496758723722, 0.23842981800461313, -0.06245100193562164], [0.24640283819210665, -0.9432993088138495, 0.22242314475384312], [-0.005877677036931719, -0.2309494227695787, -0.9729480032535391]]}
+{"recv": 1796704666.827908, "source": "controller", "t": 1796704666.8277981, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796704666.8279548, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796704667.597155, "source": "controller_state", "text": "reached: error 4.2 mm, 2.3 deg"}
+{"recv": 1796704667.597465, "source": "controller", "t": 1796704667.5970035, "event": "state", "state": "reached", "reason": "error 4.2 mm, 2.3 deg"}
+{"recv": 1796704668.6115713, "source": "topic", "t": 1796704668.6114082, "event": "target", "p": [0.03179116085459197, -0.0014698228792927718, 0.3221759397478672], "R": [[0.9549436533398649, 0.27413249298729303, 0.11372772412426022], [0.27849291590499625, -0.9601359235626943, -0.02409780228870267], [0.10258808281981288, 0.05468440886563969, -0.9932196638661417]]}
+{"recv": 1796704668.6330929, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796704668.633284, "source": "controller", "t": 1796704668.6329157, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796704670.3972573, "source": "controller_state", "text": "reached: error 3.7 mm, 1.7 deg"}
+{"recv": 1796704670.3975174, "source": "controller", "t": 1796704670.397138, "event": "state", "state": "reached", "reason": "error 3.7 mm, 1.7 deg"}
+{"recv": 1796704671.4025245, "source": "topic", "t": 1796704671.4023435, "event": "target", "p": [-0.008671798852429673, 0.010948034695518815, 0.3263763720321538], "R": [[0.9962196938004905, 0.007026756561388763, -0.08658490847881041], [0.002651579443967993, -0.9987184041828054, -0.050542242461164504], [-0.08682908965611306, 0.05012159054517119, -0.9949615748111649]]}
+{"recv": 1796704671.4238207, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796704671.4239914, "source": "controller", "t": 1796704671.423701, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796704673.397234, "source": "controller_state", "text": "reached: error 2.6 mm, 2.3 deg"}
+{"recv": 1796704673.3977113, "source": "controller", "t": 1796704673.3970313, "event": "state", "state": "reached", "reason": "error 2.6 mm, 2.3 deg"}
+{"recv": 1796704674.4141223, "source": "topic", "t": 1796704674.413967, "event": "target", "p": [0.036407815717898154, 0.02510989693999229, 0.3231843239140449], "R": [[0.9930749020841269, 0.013830762437468518, 0.11666597130697598], [0.01184731963895353, -0.999773549085234, 0.017677431003621135], [0.11688404453976728, -0.016172834009957244, -0.9930138768275658]]}
+{"recv": 1796704674.4355826, "source": "controller", "t": 1796704674.4354196, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796704674.4356318, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796704675.8974018, "source": "controller_state", "text": "reached: error 4.9 mm, 2.2 deg"}
+{"recv": 1796704675.8976567, "source": "controller", "t": 1796704675.8972945, "event": "state", "state": "reached", "reason": "error 4.9 mm, 2.2 deg"}
+{"recv": 1796704676.9032161, "source": "topic", "t": 1796704676.9030402, "event": "target", "p": [0.020235035461226767, 0.02858653682012255, 0.32237463392898025], "R": [[0.9988973769404108, 0.01085603718832382, 0.04567468443385882], [0.00442609087801189, -0.9903402423430125, 0.13858792918404902], [0.04673799376424319, -0.1382329586334212, -0.9892963201621368]]}
+{"recv": 1796704676.9247978, "source": "controller_state", "text": "servoing: start service"}
+{"recv": 1796704676.9249754, "source": "controller", "t": 1796704676.924659, "event": "state", "state": "servoing", "reason": "start service"}
+{"recv": 1796704677.8970695, "source": "controller_state", "text": "reached: error 4.9 mm, 2.4 deg"}
+{"recv": 1796704677.8972874, "source": "controller", "t": 1796704677.8969553, "event": "state", "state": "reached", "reason": "error 4.9 mm, 2.4 deg"}
