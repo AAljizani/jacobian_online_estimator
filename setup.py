@@ -41,8 +41,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Your Name',
-    maintainer_email='you@example.com',
+    maintainer='Abdullah Aljizani',
+    maintainer_email='SchoolAljizani@gmail.com',
     description=('Online Jacobian estimation (Broyden / Kalman) for an uncalibrated robot arm '
                  'using a fixed eye-to-hand camera.'),
     license='MIT',
