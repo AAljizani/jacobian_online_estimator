@@ -13,6 +13,7 @@ This file is a list of what we got done and when. For why we did things a certai
 - The controller client waits until the controller is subscribed before it sends a goto. A new script's first goto could be lost and time out.
 - The runners take --rest-path, joint poses to go through before resting with torque off and back after, for a start pose the arm can't rest at (sg1).
 - Added config/params_explore5.yaml, params.yaml with 5 degree test moves, for the near singular batch where 10 degree moves turn the marker out of view.
+- demo.py forgets the last controller step before it servos to each target. Before, the first error line for the second target was the last step of the first one.
 
 ## Dec 6
 - Added jacobian_online_estimator/calibrated_model.py and analysis/export_model.py. The calibrated model (camera to base, gripper to each marker, joint zero offsets) is saved as data/derived/model/20261206_cube1_pooled_model.yaml and as a URDF with the offsets put into the joint origins and fixed links for the camera and markers. The model J is 7 to 10 percent from the J measured at the main1 start and targets.

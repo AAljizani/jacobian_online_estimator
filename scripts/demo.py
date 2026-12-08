@@ -99,6 +99,9 @@ def main():
             print(f'    {demo.goto(args.start_deg)}')
             pause(f'Target {i}: servo to the target with the camera and the estimated '
                   'Jacobian.')
+            # forget the last step of the previous target, so the first error printed is
+            # from this target
+            demo.step = None
             t0 = time.time()
             result = demo.run_service('start', 'reached', 30.0, show_error=True)
             print(f'    {result}, in {time.time() - t0:.1f} s')
