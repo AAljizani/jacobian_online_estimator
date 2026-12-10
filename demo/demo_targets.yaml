@@ -1,0 +1,36 @@
+# demo targets (offsets in deg from the start pose), 15 of them. A to F sit on a ring around the
+# start pose in the camera image (about 150 px out). G, H, I turn the base right in steps (-18,
+# -38, -55 deg, only ID 8 seen at I) and S lifts the gripper out there. P, Q, R turn the base
+# left the same way (+18, +38, +55 deg, ID 7) and T lifts the gripper out there. O is low in the
+# middle. H, I, S, Q, R and T are run from the target before them (demo.py --chain), the rest
+# from the start pose, so the far right (I, S) and the far left (R, T) are about 110 deg of base
+# turn apart. Picked with the calibrated model (one gripper marker within 40 deg of facing the
+# camera, 10 deg of room for the test moves before the joint limits) and checked on the real
+# arm with gotos on 2026-12-09: a good gripper pose (reprojection 2 px or less, ambiguity 0.6 or
+# less) in at least 99.5 percent of frames at every new target. High in the middle (above F)
+# gave good poses in only 32 to 37 percent of frames, so there is no target there. Single legs
+# of 45 to 50 deg of base turn from the start pose, and jumps straight from one far side to the
+# other, ran the wrist past the guard on the fake arm, so far targets are reached in steps.
+# Old targets: demo_targets_v2.yaml (9) and demo_targets_v1.yaml (6).
+batch: demo
+seed: 0
+start_deg: [3.6, -92.0, 78.0, 33.0, 3.6]
+targets:
+  A: [-11.0, 14.0, -12.0, -2.0, 0.0]   # right, up
+  B: [-11.0, 4.0, 10.0, -14.0, 0.0]    # right, down
+  C: [0.0, 6.0, 8.0, -6.0, 0.0]        # down
+  D: [11.0, 4.0, 10.0, -14.0, 0.0]     # left, down
+  E: [12.0, 8.0, -12.0, 4.0, 0.0]      # left, up
+  F: [0.0, -8.0, -14.0, 14.0, 0.0]     # up
+  G: [-18.0, 0.0, 0.0, 0.0, 0.0]       # base turn right in steps
+  H: [-38.0, 0.0, 0.0, 0.0, 0.0]
+  I: [-55.0, 0.0, 0.0, 0.0, 0.0]       # far right, camera sees only ID 8
+  S: [-55.0, 0.0, -20.0, 16.0, 0.0]    # far right, up
+  P: [18.0, 0.0, 0.0, 0.0, 0.0]        # base turn left in steps
+  Q: [38.0, 0.0, 0.0, 0.0, 0.0]
+  R: [55.0, 0.0, 0.0, 0.0, 0.0]        # far left (ID 7)
+  T: [55.0, 0.0, -20.0, 16.0, 0.0]     # far left, up
+  O: [0.0, 12.0, 8.0, -10.0, 0.0]      # low, middle
+sequences:
+  1: [A, B, C, D, E, F, G, H, I, S, P, Q, R, T, O]
+conditions: [good]
