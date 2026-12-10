@@ -1,0 +1,25 @@
+estimators,metric,pairs,off_median,probe_median,median_diff_probe_minus_off,diff_ci95,wilcoxon_p,probe_lower_in,primary
+both,roll_col_err_end,8,0.3112,0.0923,-0.1727,-0.5452 to -0.0785,0.00781,8 of 8,1
+both,roll_col_err_at_reached,8,0.3367,0.1951,-0.1344,-0.2402 to -0.0286,0.01562,7 of 8,0
+both,j_err_model_end,8,0.1278,0.1021,-0.0095,-0.0367 to -0.0027,0.02344,7 of 8,0
+both,eps_median_mm,8,0.932,0.9401,-0.028,-0.0735 to 0.0406,0.38281,5 of 8,0
+both,leg_time_median_s,8,1.3455,1.342,-0.0215,-0.0510 to 0.0450,0.64062,5 of 8,0
+both,reached_pos_median_mm,8,4.2315,4.063,-0.1975,-0.7085 to 0.1710,0.3125,5 of 8,0
+both,reached_rot_median_deg,8,1.4525,1.2565,-0.0955,-0.3130 to 0.1630,0.46094,5 of 8,0
+both,updates,8,52.0,51.0,-0.5,-1.0000 to 2.0250,0.9309,4 of 8,0
+broyden,roll_col_err_end,4,0.6705,0.1428,-0.534,-0.6171 to -0.2150,0.125,4 of 4,0
+broyden,roll_col_err_at_reached,4,0.4672,0.2721,-0.2297,-0.2505 to -0.1711,0.125,4 of 4,0
+broyden,j_err_model_end,4,0.1744,0.1495,-0.0352,-0.0561 to -0.0092,0.125,4 of 4,0
+broyden,eps_median_mm,4,1.1309,1.1027,-0.0002,-0.1088 to 0.0682,0.875,2 of 4,0
+broyden,leg_time_median_s,4,1.392,1.368,-0.026,-0.0550 to 0.0130,0.375,3 of 4,0
+broyden,reached_pos_median_mm,4,4.0865,3.7255,-0.3555,-0.8510 to 0.4130,0.375,3 of 4,0
+broyden,reached_rot_median_deg,4,1.6695,1.459,-0.0955,-0.5080 to 0.1630,0.625,3 of 4,0
+broyden,updates,4,51.0,51.0,-1.0,-3.0000 to 3.0000,0.625,3 of 4,0
+kalman,roll_col_err_end,4,0.1875,0.0887,-0.0988,-0.1303 to -0.0358,0.125,4 of 4,0
+kalman,roll_col_err_at_reached,4,0.2097,0.1716,-0.0382,-0.0977 to 0.0242,0.25,3 of 4,0
+kalman,j_err_model_end,4,0.084,0.0792,-0.0061,-0.0096 to 0.0082,0.375,3 of 4,0
+kalman,eps_median_mm,4,0.8004,0.7755,-0.028,-0.0735 to 0.0237,0.25,3 of 4,0
+kalman,leg_time_median_s,4,1.3105,1.2925,0.002,-0.0510 to 0.0990,0.875,2 of 4,0
+kalman,reached_pos_median_mm,4,4.3055,4.3075,0.002,-1.0020 to 0.1710,1.0,2 of 4,0
+kalman,reached_rot_median_deg,4,1.1305,1.2565,-0.0695,-0.3130 to 0.4220,1.0,2 of 4,0
+kalman,updates,4,52.0,52.0,0.5,-1.0000 to 3.0000,0.41422,1 of 4,0

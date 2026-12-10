@@ -1,0 +1,25 @@
+estimators,metric,pairs,off_median,dither_median,median_diff_dither_minus_off,diff_ci95,wilcoxon_p,dither_lower_in,primary
+both,roll_col_err_end,8,0.3807,0.2863,0.0035,-0.1050 to 0.0629,0.94531,3 of 8,1
+both,j_err_model_end,8,0.1081,0.107,-0.0047,-0.0109 to 0.0237,0.74219,4 of 8,0
+both,eps_median_mm,8,0.9472,0.9886,-0.028,-0.1105 to 0.0672,0.64062,4 of 8,0
+both,leg_time_median_s,8,1.2535,1.3645,0.0805,-0.0010 to 0.1660,0.05469,2 of 8,0
+both,reached_pos_median_mm,8,4.156,4.139,-0.136,-0.3470 to 0.3170,0.54688,6 of 8,0
+both,reached_rot_median_deg,8,1.4335,1.749,0.35,0.1860 to 0.5110,0.05469,1 of 8,0
+both,roll_sum_abs_dq_deg,8,23.21,27.895,4.86,2.6400 to 6.3700,0.00781,0 of 8,0
+both,updates,8,49.0,53.0,4.0,1.0000 to 5.0000,0.00781,0 of 8,0
+broyden,roll_col_err_end,4,0.6066,0.7082,-0.0106,-0.4386 to 0.5597,1.0,2 of 4,0
+broyden,j_err_model_end,4,0.1406,0.1534,0.0069,-0.0109 to 0.0490,0.625,2 of 4,0
+broyden,eps_median_mm,4,1.1955,1.1405,-0.0304,-0.2164 to 0.1111,0.875,2 of 4,0
+broyden,leg_time_median_s,4,1.258,1.3645,0.1045,-0.0550 to 0.1660,0.25,1 of 4,0
+broyden,reached_pos_median_mm,4,4.065,3.855,-0.199,-0.4670 to -0.0100,0.125,4 of 4,0
+broyden,reached_rot_median_deg,4,1.4825,1.722,0.2395,-0.3250 to 0.5110,0.625,1 of 4,0
+broyden,roll_sum_abs_dq_deg,4,23.295,28.46,5.425,2.9000 to 6.3700,0.125,0 of 4,0
+broyden,updates,4,49.0,54.0,4.5,3.0000 to 6.0000,0.125,0 of 4,0
+kalman,roll_col_err_end,4,0.2118,0.1919,0.0077,-0.1050 to 0.0629,0.875,1 of 4,0
+kalman,j_err_model_end,4,0.0902,0.0875,-0.0049,-0.0129 to 0.0128,0.875,2 of 4,0
+kalman,eps_median_mm,4,0.8417,0.8049,-0.028,-0.0943 to 0.0672,0.875,2 of 4,0
+kalman,leg_time_median_s,4,1.224,1.3135,0.045,-0.0010 to 0.1940,0.25,1 of 4,0
+kalman,reached_pos_median_mm,4,4.2735,4.2665,0.048,-0.2460 to 0.4820,0.625,2 of 4,0
+kalman,reached_rot_median_deg,4,1.3645,1.759,0.422,0.2720 to 0.5410,0.125,0 of 4,0
+kalman,roll_sum_abs_dq_deg,4,23.21,27.12,3.825,2.6400 to 8.2600,0.125,0 of 4,0
+kalman,updates,4,49.0,51.5,2.5,1.0000 to 5.0000,0.125,0 of 4,0

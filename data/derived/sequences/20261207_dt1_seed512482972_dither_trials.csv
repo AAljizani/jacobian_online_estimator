@@ -1,0 +1,17 @@
+trial_id,estimator,block,condition,dither,legs_reached,legs,roll_col_err_end,j_err_model_end,eps_median_mm,leg_time_median_s,reached_pos_median_mm,reached_rot_median_deg,roll_sum_abs_dq_deg,updates,replay_max_diff_m
+20261207_dt1_001_broyden_good,broyden,1,good,0,6,6,0.7171,0.1677,1.0171,1.316,4.506,1.195,24.53,52,0.0
+20261207_dt1_002_broyden_dither_roll1p5,broyden,1,dither_roll1p5,1,6,6,0.4431,0.1069,1.0978,1.32,4.002,1.712,28.66,51,0.0
+20261207_dt1_003_kalman_dither_roll1p5,kalman,1,dither_roll1p5,1,6,6,0.1792,0.0619,0.7457,1.171,4.579,1.612,29.8,51,0.0
+20261207_dt1_004_kalman_good,kalman,1,good,0,6,6,0.1259,0.0793,0.9174,1.224,4.266,1.347,22.9,50,0.0
+20261207_dt1_005_broyden_good,broyden,2,good,0,6,6,0.7652,0.1781,1.0839,1.315,3.84,1.268,23.38,51,0.0
+20261207_dt1_006_broyden_dither_roll1p5,broyden,2,dither_roll1p5,1,6,6,0.9187,0.1723,1.1556,1.259,4.275,2.334,25.49,53,0.0
+20261207_dt1_007_kalman_dither_roll1p5,kalman,2,dither_roll1p5,1,6,6,0.3276,0.1006,0.799,1.269,3.956,1.785,29.35,51,0.0
+20261207_dt1_008_kalman_good,kalman,2,good,0,6,6,0.1839,0.0732,0.7668,1.17,3.926,1.226,24.46,51,0.0
+20261207_dt1_009_broyden_good,broyden,3,good,0,6,6,0.5384,0.1651,1.0885,1.265,4.697,1.48,23.91,49,0.0
+20261207_dt1_010_broyden_dither_roll1p5,broyden,3,dither_roll1p5,1,6,6,0.7965,0.1532,1.1198,1.318,4.251,1.983,29.15,53,0.0
+20261207_dt1_011_kalman_good,kalman,3,good,0,6,6,0.2829,0.0841,0.7915,1.174,4.182,1.66,22.86,48,0.0
+20261207_dt1_012_kalman_dither_roll1p5,kalman,3,dither_roll1p5,1,6,6,0.1532,0.0778,0.8118,1.223,4.4,2.51,27.08,50,0.0
+20261207_dt1_013_broyden_good,broyden,4,good,0,6,6,0.7342,0.1258,0.9465,1.268,4.068,1.288,23.56,50,0.0
+20261207_dt1_014_kalman_dither_roll1p5,kalman,4,dither_roll1p5,1,6,6,0.1753,0.0856,0.708,1.316,3.96,1.806,24.4,51,0.0
+20261207_dt1_015_kalman_good,kalman,4,good,0,6,6,0.3488,0.0865,0.832,1.169,4.532,1.518,23.03,49,0.0
+20261207_dt1_016_broyden_dither_roll1p5,broyden,4,dither_roll1p5,1,6,6,0.6412,0.1345,0.9394,1.264,4.121,1.459,28.75,50,0.0
