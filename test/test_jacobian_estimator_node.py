@@ -42,7 +42,7 @@ import rclpy
 from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from sensor_msgs.msg import JointState
-from std_msgs.msg import Float64MultiArray, Header
+from std_msgs.msg import Float64MultiArray, Header, String
 
 NAMES = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll', 'gripper']
 NAN = float('nan')
@@ -266,6 +266,60 @@ def test_node_logs_growing_wrist_roll_variance(ros, tmp_path):
     first, last = var[fired][0], var[fired][-1]
     assert np.all(last[:, 4] > first[:, 4])   # wrist roll column only grew
     assert np.all(last[:, :4] < first[:, :4])  # the joints that moved got more certain
+    node.destroy_node()
+    feed.io.destroy_node()
+
+
+def test_node_holds_the_gate_while_probing_and_learns_the_probe_moves(ros, tmp_path):
+    J_true = true_J(Q0)
+    J0 = J_true.copy()
+    J0[:, 4] *= 0.3  # a bad wrist roll column for the probe to fix
+    node = make_node(tmp_path, 'broyden', J0)
+    feed = Feeder(node)
+    latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    state = feed.io.create_publisher(String, 'controller_state', latched)
+    probe = feed.io.create_publisher(Float64MultiArray, 'probe_moves', 10)
+    t = 100.0
+    feed.joints(t, Q0)
+    feed.frame(t, *fk(Q0))
+    feed.spin(0.2)
+    state.publish(String(data='probing: probe service'))
+    feed.spin(0.2)
+    # the probe moves roll out 10 deg: every frame meanwhile is held, nothing fires
+    for k in range(1, 51):
+        t = 100.0 + 0.01 * k
+        q = Q0 + np.radians([0, 0, 0, 0, 0.2 * k])
+        feed.joints(t, q)
+        feed.frame(t, *fk(q))
+        feed.spin(n=3)
+    feed.spin(0.3)
+    dq = np.radians([0, 0, 0, 0, 10.0])
+    moves = [np.r_[Q0, dq, J_true @ dq], np.r_[Q0 + dq, -dq, -(J_true @ dq)]]
+    probe.publish(Float64MultiArray(data=[float(v) for v in np.concatenate(moves)]))
+    feed.spin(0.3)
+    state.publish(String(data='idle: probe done, 2 moves sent to the estimator'))
+    feed.spin(0.3)
+    for k in range(51, 54):  # the arm sits still after the probe
+        t = 100.0 + 0.01 * k
+        feed.joints(t, Q0)
+        feed.frame(t, *fk(Q0))
+        feed.spin(n=3)
+    feed.joints(t + 0.01, Q0)
+    feed.spin(0.5)
+    reasons = feed.reasons()
+    assert 'none' not in reasons
+    assert reasons.count('probe') == 2
+    held = [r for r in reasons if r == 'probing']
+    assert len(held) >= 50  # the frames during the probe, then the new anchor after it
+    assert reasons.count('start') == 1
+    s = np.array(feed.steps)
+    probe_rows = s[s[:, STEP_FIELDS.index('reason')] == REASONS.index('probe')]
+    assert np.all(probe_rows[:, STEP_FIELDS.index('fired')] == 1)
+    # the first probe move predicted with the bad column, so its error is big
+    assert probe_rows[0, STEP_FIELDS.index('eps')] > 0.001
+    np.testing.assert_allclose(feed.J[:, 4], J_true[:, 4], atol=1e-9)  # roll column fixed
+    np.testing.assert_allclose(feed.J[:, :4], J0[:, :4], atol=1e-12)  # the rest untouched
+    assert node.counts()['probe'] == 2
     node.destroy_node()
     feed.io.destroy_node()
 

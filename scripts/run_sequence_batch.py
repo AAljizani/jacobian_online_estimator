@@ -50,6 +50,14 @@
 # --dither-period-s (2). Every other trial sets the dither to 0, and the batch sets it back to 0
 # at the end. The trial metadata records the controller's dither, and the batch log flags a
 # trial whose recorded dither isn't the one asked for.
+#
+# A probe condition (probe_roll, 2026-12-08) starts from the good J0 and has no dither. After
+# every leg but the last, once the leg's hold is over, the controller's probe moves wrist roll
+# alone 10 deg out and back, and the estimator learns from those two moves read at rest. The
+# last leg has no probe, so the J at the end of the trial has been through a whole leg of
+# servoing since the last probe. The probe time doesn't count in the leg time, but it does
+# count in the trial limit, so a probe batch needs a longer --trial-limit-s (each probe takes
+# about 8 s). A probe that fails is written in the leg text and the trial goes on.
 import argparse
 import csv
 from datetime import datetime
@@ -61,7 +69,8 @@ import sys
 import time
 
 from jacobian_online_estimator.controller_client import ControllerClient
-from jacobian_online_estimator.dither_condition import dither_amplitude, is_dither, j0_condition
+from jacobian_online_estimator.dither_condition import (dither_amplitude, is_dither,
+                                                        j0_condition, probe_joint)
 from jacobian_online_estimator.wrong_j0 import condition_j0
 import numpy as np
 from run_batch import cooldown, Logger, params_check, sha256
@@ -105,10 +114,21 @@ def run_leg(c, label, target, limit_s, hold_s, guard=None):
     return 'failed', f'{label} {result}', False
 
 
+def run_probe(c):
+    """Run the roll probe after a leg. Returns a short text for the leg log."""
+    t0 = time.time()
+    try:
+        c.probe()
+    except RuntimeError as err:
+        return f'(probe failed: {err})'
+    return f'(probe {time.time() - t0:.1f} s)'
+
+
 def run_trial(c, row, prep, args, repo, prep_note):
     labels = row['targets'].split()
     log = {k: row[k] for k in ('order', 'trial_id', 'estimator', 'sequence', 'targets')}
     c.set_estimator(row['estimator'])
+    probing = probe_joint(row['condition']) is not None
     dither = dither_amplitude(row['condition'])
     c.set_dither(dither, args.dither_period_s)
     j0 = condition_j0(prep['j0']['jacobian'], j0_condition(row['condition']))
@@ -119,7 +139,7 @@ def run_trial(c, row, prep, args, repo, prep_note):
              f'trial_limit_s {args.trial_limit_s} j0_condition {row["condition"]} '
              f'j0_values_sha256 {j0_sha} max_excursion_deg {args.max_excursion_deg} '
              f'dither_deg {np.round(np.degrees(dither), 3).tolist()} dither_period_s '
-             f'{args.dither_period_s} '
+             f'{args.dither_period_s} probe {probing} '
              f'{prep_note}')
     guard = excursion_guard(c, prep['start_deg'], args.max_excursion_deg)
     logger = Logger(repo, args.trials_dir, row['trial_id'], row['condition'], row['seed'],
@@ -132,7 +152,7 @@ def run_trial(c, row, prep, args, repo, prep_note):
         c.send_j0(j0)
         time.sleep(0.5)  # so the controller has the new J too, not the last trial's
         t_trial = time.time()
-        for k in labels:
+        for i, k in enumerate(labels):
             left = args.trial_limit_s - (time.time() - t_trial)
             if left <= 0:
                 words.append('not_run')
@@ -141,6 +161,8 @@ def run_trial(c, row, prep, args, repo, prep_note):
             word, text, go_on = run_leg(c, k, prep['targets'][k], min(args.leg_limit_s, left),
                                         args.hold_s, guard)
             words.append(word)
+            if go_on and probing and word == 'reached' and i < len(labels) - 1:
+                text += ' ' + run_probe(c)
             legs.append(text)
             print(f'    {text}', flush=True)
             if not go_on:
@@ -244,6 +266,11 @@ def main():
             dither_amplitude(name)
         except ValueError as e:
             sys.exit(str(e))
+        if probe_joint(name) not in (None, 4):
+            sys.exit(f'{name}: only probe_roll, the controller probes the joint in its '
+                     'probe_joint parameter (wrist_roll), set at startup')
+    if any(probe_joint(r['condition']) is not None for r in order) and args.trial_limit_s < 90:
+        sys.exit('a probe batch needs --trial-limit-s of at least 90 (about 8 s per probe)')
     prep_note = f'prep_file {os.path.basename(args.prep)} prep_sha256 {sha256(args.prep)}'
     name = os.path.splitext(os.path.basename(args.order_csv))[0]
     args.log_path = os.path.join(args.log_dir, f'{name}_log.csv')

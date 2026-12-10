@@ -2,6 +2,13 @@
 
 This file is a list of what we got done and when. For why we did things a certain way, check DECISIONS.md.
 
+## Dec 8 and 9
+- Added the roll probe. The controller has a probe service that moves wrist_roll alone 10 degrees out and back (probe_joint and probe_step_rad in params.yaml), reads the marker at rest at each stop and sends the 2 moves to the estimator on probe_moves. The estimator holds its gate while the probe runs and takes each probe move as one update. The sequence runner has the condition probe_roll, which asks for a probe after legs 1 to 5. Added analysis/probe_batch.py for the pr1 batch.
+- Ran pr1 on the real arm. A roll probe between legs brought the roll column of J much closer to the model for both estimators, in 8 of 8 pairs, without changing the servoing. Each probe takes about 9.4 seconds.
+- analysis/results_table.py now has the dt1, dt2 and pr1 batches.
+- The pose node can send a small camera preview (camera_preview, only when preview_hz is above 0, and params.yaml keeps it off). bringup.launch.py takes extra_params_file for a file whose values win, and config/params_demo.yaml turns the preview on for the demo.
+- Rewrote scripts/demo.py for the presentation demo. It uses targets captured with prepare_batch.py, starts the estimator from a wrong J0 on purpose, runs the same targets once per estimator and prints the times side by side. Targets can be run from the one before (--chain) or from the start pose (--home-between), and the same 20 degree excursion guard as the batches stops it. Added scripts/demo_screen.py, a screen that only listens: the camera image with the target ring and the gripper trail, the time to each target, how far each J column is from the starting J, and a comparison of both estimators at the end. Enter on the screen moves the demo on.
+
 ## Dec 7
 - Added a third estimator kind called model (estimators/model.py). It gives J from the calibrated model at the joints of every frame and never learns, so it can run in a batch next to Broyden and Kalman. setup.py now installs the model file and the URDF so the running node can find them. Added analysis/model_batch.py for the mj1 batch.
 - Added the robustness tools: make_robustness_order.py and run_robustness.py run target change and disturbance trials, and analysis/robustness_batch.py measures recovery. Added goto_deg.py to move the arm through joint poses given in degrees, used to get to the near singular start pose for sg1.

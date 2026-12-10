@@ -51,7 +51,7 @@ from .pose_math import quat_from_matrix
 from .visual_servo_controller_node import STEP_FIELDS
 
 NAMES = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll']
-BUSY = ('moving', 'exploring', 'capturing', 'servoing')
+BUSY = ('moving', 'exploring', 'capturing', 'servoing', 'probing')
 
 
 class ControllerClient:
@@ -196,6 +196,10 @@ class ControllerClient:
         if not result.startswith(ok_prefix):
             raise RuntimeError(f'{name}: {result}')
         return result
+
+    def probe(self, timeout=30.0):
+        """Run the controller's roll probe and wait for it. Raises unless it ends in idle."""
+        return self.run_service('probe', 'idle: probe done', timeout)
 
     def set_estimator(self, kind):
         """Change the estimator kind. It drops its J until the next initial_jacobian."""

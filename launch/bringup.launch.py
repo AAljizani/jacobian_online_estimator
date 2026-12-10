@@ -70,9 +70,15 @@ def nodes(context):
         f.close()
         joint_override = [f.name]
 
+    # a second file whose values win over params_file, for example config/params_demo.yaml for
+    # the live demo. Empty means none
+    extra_file = LaunchConfiguration('extra_params_file').perform(context)
+    extra_params = [os.path.abspath(extra_file)] if extra_file else []
+
     def node(executable, extra=()):
         return Node(package='jacobian_online_estimator', executable=executable,
-                    name=executable, parameters=[params, *extra], output='screen')
+                    name=executable, parameters=[params, *extra_params, *extra],
+                    output='screen')
 
     return [node('joint_interface_node', joint_override),
             node('aruco_pose_node'),
@@ -86,6 +92,9 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('params_file', default_value=default_params,
                               description='parameter file for all nodes'),
+        DeclareLaunchArgument('extra_params_file', default_value='',
+                              description='parameter file that wins over params_file, for '
+                              'example config/params_demo.yaml. Empty means none'),
         DeclareLaunchArgument('estimator', default_value='',
                               description='broyden or kalman, empty keeps the params file'),
         DeclareLaunchArgument('smooth_time_s', default_value='',

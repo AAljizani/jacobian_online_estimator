@@ -43,6 +43,10 @@ rotated image):
   marker_<id>/pose       geometry_msgs/PoseStamped  every marker in marker_ids
   camera_events          std_msgs/String            "started", "relocked" and "stalled"
                          events, so a trial can be flagged when the camera was reset
+  camera_preview         sensor_msgs/CompressedImage, only when preview_hz is over 0: the
+                         rotated gray image, scaled by preview_scale, as a JPEG, for the demo
+                         screen (scripts/demo_screen.py). Off in config/params.yaml, so batches
+                         don't send it
 
 The stamp is when the camera driver captured the frame (its V4L2 buffer timestamp), not when
 it was read, which is about 13 ms later. A frame with no gripper marker publishes nothing on
@@ -59,12 +63,14 @@ import threading
 import time
 
 from ament_index_python.packages import get_package_share_directory
+import cv2
 from geometry_msgs.msg import PoseStamped
 import numpy as np
 import rclpy
 from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from sensor_msgs.msg import CompressedImage
 from std_msgs.msg import Float64MultiArray, String
 
 from .camera_settings import frame_age, lock_exposure, open_camera
@@ -92,6 +98,9 @@ class ArucoPoseNode(Node):
         # with two or more gripper markers in view, drop one whose corners are off by more
         # than this (RMS px) and solve again (MarkerSet). 0 never drops one
         self.declare_parameter('board_max_marker_px', 0.0)
+        # camera image for the demo screen. 0 sends nothing
+        self.declare_parameter('preview_hz', 0.0)
+        self.declare_parameter('preview_scale', 0.5)
         p = self.get_parameter
 
         path = p('intrinsics_file').value or os.path.join(
@@ -133,6 +142,13 @@ class ArucoPoseNode(Node):
         self.marker_pubs = {i: self.create_publisher(PoseStamped, f'marker_{i}/pose', 10)
                             for i in ids}
         self.event_pub = self.create_publisher(String, 'camera_events', 10)
+        self.preview_period = 1.0 / p('preview_hz').value if p('preview_hz').value > 0 else 0.0
+        self.preview_scale = float(p('preview_scale').value)
+        if not 0.0 < self.preview_scale <= 1.0:
+            raise ValueError('preview_scale has to be over 0 and at most 1')
+        self.preview_pub = (self.create_publisher(CompressedImage, 'camera_preview', 1)
+                            if self.preview_period else None)
+        self.preview_last = 0.0
         self.get_logger().info(f'intrinsics {path}, markers {dict(zip(ids, sizes))}, '
                                f'gripper markers {sorted(self.gripper_set.markers)}'
                                + (f' from {board}' if board else ''))
@@ -190,6 +206,9 @@ class ArucoPoseNode(Node):
             poses, gripper = self.estimator.detect_with_set(gray, self.gripper_set)
             try:
                 self.publish(poses, gripper, stamp)
+                if self.preview_pub and now_mono - self.preview_last >= self.preview_period:
+                    self.preview_last = now_mono
+                    self.send_preview(gray, stamp)
             except Exception:
                 if rclpy.ok():
                     raise
@@ -213,6 +232,16 @@ class ArucoPoseNode(Node):
                 + [float(i) for i in gripper['ids']]))
         else:
             self.quality_pub.publish(Float64MultiArray(data=[stamp_s, NAN, NAN]))
+
+    def send_preview(self, gray, stamp):
+        small = cv2.resize(gray, None, fx=self.preview_scale, fy=self.preview_scale,
+                           interpolation=cv2.INTER_AREA)
+        ok, jpg = cv2.imencode('.jpg', small, [cv2.IMWRITE_JPEG_QUALITY, 80])
+        if ok:
+            msg = CompressedImage(format='jpeg', data=jpg.tobytes())
+            msg.header.stamp = stamp
+            msg.header.frame_id = 'camera_optical'
+            self.preview_pub.publish(msg)
 
     @staticmethod
     def pose_msg(pose, stamp):

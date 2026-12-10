@@ -34,7 +34,7 @@ setup(
         ('share/' + package_name + '/launch',
             ['launch/bringup.launch.py', 'launch/joint_interface.launch.py']),
         ('share/' + package_name + '/config',
-            ['config/params.yaml', 'config/observo_follower.json',
+            ['config/params.yaml', 'config/params_demo.yaml', 'config/observo_follower.json',
              'config/camera_intrinsics.yaml', 'config/gripper_board.yaml',
              'config/calibrated_model.yaml']),
         ('share/' + package_name + '/urdf', ['urdf/so101_new_calib.urdf']),

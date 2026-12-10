@@ -31,7 +31,8 @@ its 95 percent CI and the Wilcoxon p where the batch has a test, and the file ea
 from. Rows from batches with only a few trials are marked described only.
 
 Run the batch scripts first: sequence_batch.py (main1), wrong_j0_batch.py (wj1),
-model_batch.py (mj1), robustness_batch.py (rb1), gate_replay.py and null_space_plot.py.
+model_batch.py (mj1), robustness_batch.py (rb1), dither_batch.py (dt1), gate_replay.py and
+null_space_plot.py.
 """
 import csv
 import os
@@ -45,6 +46,7 @@ FILES = {
     'wj1': '20261207_wj1_seed1360113858_wrong_j0_tests.csv',
     'mj1': '20261207_mj1_seed428633563_model_summary.csv',
     'rb1': '20261207_rb1_seed443275929_robustness_summary.csv',
+    'dt1': '20261207_dt1_seed512482972_dither_tests.csv',
     'gate': '20261207_gate_replay.csv',
     'null': '20261207_null_space.csv',
 }
@@ -97,6 +99,22 @@ def robustness_rows(rows):
     return out
 
 
+def dither_rows(rows):
+    """Rows of the dt1 table: dither minus no dither, pairs within an estimator and block."""
+    out = []
+    for r in rows:
+        primary = r['primary'] == '1'
+        out.append({'batch': 'dt1', 'metric': f'{r["metric"]} [{r["estimators"]}]',
+                    'n': r['pairs'], 'diff': r['median_diff_dither_minus_off'],
+                    'diff_ci95': r['diff_ci95'], 'wilcoxon_p': r['wilcoxon_p'],
+                    'note': f'no dither {r["off_median"]}, dither {r["dither_median"]}, '
+                    f'pairs, dither minus no dither, dither lower in {r["dither_lower_in"]}'
+                    + ('; primary' if primary else '')
+                    + ('' if primary else '; secondary, described only'),
+                    'source': FILES['dt1']})
+    return out
+
+
 def gate_rows(rows):
     out = []
     gates = sorted({float(r['gate_deg']) for r in rows})
@@ -136,7 +154,7 @@ def null_rows(rows):
 
 def main():
     rows = (tests_rows('main1', read('main1')) + tests_rows('wj1', read('wj1'))
-            + model_rows(read('mj1')) + robustness_rows(read('rb1'))
+            + model_rows(read('mj1')) + robustness_rows(read('rb1')) + dither_rows(read('dt1'))
             + gate_rows(read('gate')) + null_rows(read('null')))
     out = os.path.join(DERIVED, 'results_table.csv')
     with open(out, 'w', newline='') as f:

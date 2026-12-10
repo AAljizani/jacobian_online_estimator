@@ -303,6 +303,29 @@ def test_gate_adds_up_small_moves():
     assert reasons[3].reason == 'below_gate'  # the anchor moved to step 3
 
 
+def test_gate_held_during_a_probe_and_anchored_again_after():
+    gate = UpdateGate(delta=np.radians(1.5), L=L)
+    p, R = pose()
+    assert gate.step(np.zeros(5), p, R, (1,)).reason == 'start'
+    gate.hold()
+    # the probe moves roll 10 deg: no update may span it
+    for k in range(1, 6):
+        r = gate.step(np.radians([0, 0, 0, 0, 2.0 * k]), *pose(0.0, np.radians(2.0 * k)), (1,))
+        assert r.reason == 'probing' and not r.fired
+    gate.release()
+    q_after = np.radians([0, 0, 0, 0, 0.3])  # roll back near where it was
+    r = gate.step(q_after, *pose(0.0, np.radians(0.3)), (1,))
+    assert r.reason == 'probing'  # the new anchor, not a start
+    assert gate.counts['start'] == 1
+    r = gate.step(q_after + np.radians([1.0, 0, 0, 0, 0]), *pose(0.001, np.radians(0.3)), (1,))
+    assert r.reason == 'below_gate'  # measured from the new anchor, not from before the probe
+    r = gate.step(q_after + np.radians([2.0, 0, 0, 0, 0]), *pose(0.002, np.radians(0.3)), (1,))
+    assert r.fired
+    np.testing.assert_allclose(r.dq, np.radians([2.0, 0, 0, 0, 0]), atol=1e-12)
+    gate.release()  # releasing when not held changes nothing
+    assert not gate.reanchor
+
+
 def test_gate_keeps_anchor_through_missing_and_bad_frames():
     gate = UpdateGate(delta=np.radians(1.5), L=L, max_reproj_px=2.0, max_ambiguity=0.5)
     p, R = pose()

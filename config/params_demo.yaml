@@ -1,0 +1,11 @@
+# Changes for the live demo only, loaded on top of params.yaml:
+#   ros2 launch jacobian_online_estimator bringup.launch.py extra_params_file:=config/params_demo.yaml
+# Batches never use this file.
+
+aruco_pose_node:
+  ros__parameters:
+    preview_hz: 15.0            # camera image for scripts/demo_screen.py
+    preview_scale: 0.5
+
+# The controller runs at the batch speed (max_step_rad from params.yaml, 1 deg per step). Until
+# 2026-12-09 the demo ran at half that (0.00873 rad per step) so a room could follow the path.

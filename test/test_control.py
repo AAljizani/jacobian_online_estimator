@@ -177,3 +177,21 @@ def test_exploration_refuses_a_joint_that_did_not_move():
         t += 0.1
     with pytest.raises(ValueError, match='joint 2 moved 0.00 deg'):
         ex.jacobian()
+
+
+def test_probe_moves_one_joint_out_and_back():
+    # the roll probe between legs: wrist roll alone, so 2 moves and nothing on the others
+    ex = Exploration(Q0, np.radians(10), STEP, L, n_frames=2, still_s=0.0, joints=[4])
+    q, t = Q0.copy(), 0.0
+    while not ex.done:
+        q = ex.tick(t, q, *fk(q))
+        t += 0.1
+    dQ, dX = ex.moves()
+    assert dQ.shape == (2, 5) and dX.shape == (2, 6)
+    np.testing.assert_allclose(dQ[:, :4], 0, atol=1e-12)
+    np.testing.assert_allclose(dQ[:, 4], [np.radians(10), -np.radians(10)], atol=1e-12)
+    assert ex.short_moves() == []
+    with pytest.raises(ValueError, match='all 5 joints'):
+        ex.jacobian()  # 2 moves can't give a whole J
+    with pytest.raises(ValueError):
+        Exploration(Q0, np.radians(10), STEP, L, joints=[5])

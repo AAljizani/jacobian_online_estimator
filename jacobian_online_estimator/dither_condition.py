@@ -28,7 +28,11 @@ while servoing, on top of the controller's steps (control.Dither). Every other j
 The trial starts from the batch's good J0, so a dither batch compares dither on and off with
 nothing else changed. Joints: pan, lift, elbow, wflex, roll.
 
-Any other condition name (good, a wrong J0 condition) means no dither.
+A probe condition name is probe_<joint>, like probe_roll (2026-12-08): after every leg but
+the last, the controller moves that joint alone out and back and the estimator learns from
+the two moves read at rest. It also starts from the good J0 and has no dither.
+
+Any other condition name (good, a wrong J0 condition) means no dither and no probe.
 """
 import re
 
@@ -36,6 +40,7 @@ import numpy as np
 
 JOINTS = {'pan': 0, 'lift': 1, 'elbow': 2, 'wflex': 3, 'roll': 4}
 PATTERN = re.compile(r'dither_(pan|lift|elbow|wflex|roll)(\d+(?:p\d+)?)')
+PROBE_PATTERN = re.compile(r'probe_(pan|lift|elbow|wflex|roll)')
 MAX_DEG = 3.0
 
 
@@ -56,6 +61,12 @@ def dither_amplitude(name):
     return a
 
 
+def probe_joint(name):
+    """Return the joint index (0 to 4) a probe condition moves, or None if it isn't one."""
+    m = PROBE_PATTERN.fullmatch(name)
+    return JOINTS[m.group(1)] if m else None
+
+
 def j0_condition(name):
-    """Return the J0 condition a trial uses: good for a dither condition, else the name."""
-    return 'good' if is_dither(name) else name
+    """Return the J0 condition: good for a dither or probe condition, else the name itself."""
+    return 'good' if is_dither(name) or probe_joint(name) is not None else name

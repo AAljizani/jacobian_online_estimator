@@ -143,6 +143,32 @@ def test_explore_then_servo_to_target(loop, estimator):
     assert n['est'].counts()['none'] > 0  # the estimator kept updating while servoing
 
 
+def test_probe_moves_roll_and_feeds_the_estimator(loop):
+    n = loop('broyden')
+    io, arm, est = n['io'], n['arm'], n['est']
+    io.probes = []
+    io.create_subscription(Float64MultiArray, 'probe_moves',
+                           lambda m: io.probes.append(list(m.data)), 10)
+    assert call(io, 'explore').success
+    assert wait_state(io, 'idle: test moves done', 30.0), io.states[-3:]
+    updates = est.counts()['none']
+    q_before = arm.q.copy()
+    assert call(io, 'probe').success
+    assert wait_state(io, 'probing', 2.0)
+    assert not call(io, 'probe').success  # not while probing
+    assert wait_state(io, 'idle: probe done', 20.0), io.states[-3:]
+    time.sleep(0.3)
+    assert len(io.probes) == 1 and len(io.probes[0]) == 32
+    moves = np.array(io.probes[0]).reshape(2, 16)
+    dq = moves[:, 5:10]
+    np.testing.assert_allclose(dq[:, :4], 0, atol=np.radians(0.3))
+    assert dq[0, 4] > np.radians(9) and dq[1, 4] < -np.radians(9)
+    assert np.max(np.abs(arm.q - q_before)) < np.radians(0.5)  # back where it started
+    assert est.counts()['probe'] == 2
+    assert est.counts()['probing'] > 0
+    assert est.counts()['none'] == updates  # nothing fired from the probe motion itself
+
+
 def test_marker_watchdog_stops_and_holds(loop):
     n = loop('broyden')
     io, arm = n['io'], n['arm']

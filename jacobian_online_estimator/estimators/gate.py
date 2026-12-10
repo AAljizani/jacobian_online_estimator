@@ -43,6 +43,14 @@ each sample the gate gives one reason (logged every step):
     below_gate     the measured joints have not moved delta from the anchor yet
     no_joints      set by the node through skip(): no joint states around the frame's
                    capture time to match it with. The anchor stays
+    probing        the controller is doing a roll probe (2026-12-08). The gate is held, so
+                   no update spans the probe move. The first good frame after the probe
+                   becomes the new anchor, also with this reason
+    probe          not given by the gate: the node logs each of the probe's two moves with
+                   this reason when it feeds them to the estimator (read at rest, averaged)
+
+The two probe reasons are at the end of REASONS so the reason index of older logs stays the
+same.
 
 Measured joints, never commanded ones: with deadband and stick-slip a commanded move may not
 happen at all, and the estimator would learn from camera noise.
@@ -54,7 +62,7 @@ import numpy as np
 from ..pose_math import pose_delta, rotvec_from_matrix
 
 REASONS = ('none', 'start', 'no_marker', 'bad_marker', 'source_switch', 'pose_jump',
-           'below_gate', 'no_joints')
+           'below_gate', 'no_joints', 'probing', 'probe')
 
 
 @dataclass
@@ -85,10 +93,22 @@ class UpdateGate:
         self.anchor = None   # (q, p, R, source)
         self.last = None     # (p, R) of the last good sample
         self.counts = dict.fromkeys(REASONS, 0)
+        self.held = False       # True while the controller probes
+        self.reanchor = False   # True after a probe until the next good frame
 
     def reset(self):
         self.anchor = None
         self.last = None
+        self.held = self.reanchor = False
+
+    def hold(self):
+        """Stop firing while the controller probes. The anchor stays where it was."""
+        self.held, self.reanchor = True, False
+
+    def release(self):
+        """End a hold. The next good frame becomes the anchor (not counted as a start)."""
+        if self.held:
+            self.held, self.reanchor = False, True
 
     def skip(self, reason):
         """Count a frame that was skipped before reaching the gate. The anchor stays."""
@@ -120,6 +140,13 @@ class UpdateGate:
             return self._result('bad_marker')
 
         sample = (q, p, R, source)
+        if self.held:
+            self.last = (p, R)
+            return self._result('probing')
+        if self.reanchor and self.anchor is not None:
+            self.anchor, self.last, self.reanchor = sample, (p, R), False
+            return self._result('probing')
+        self.reanchor = False
         if self.anchor is None:
             self.anchor, self.last = sample, (p, R)
             return self._result('start')

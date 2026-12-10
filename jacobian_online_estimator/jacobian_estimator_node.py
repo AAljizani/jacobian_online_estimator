@@ -40,6 +40,13 @@ Subscribes:
   initial_jacobian       std_msgs/Float64MultiArray, 30 values row by row. Starts the
                          estimator over from this J (and P0 for Kalman), for example after
                          the controller's test moves
+  controller_state       std_msgs/String (latched). While it says probing, the gate is held
+                         (reason probing), so no update spans the probe move
+  probe_moves            std_msgs/Float64MultiArray from the controller's roll probe
+                         (2026-12-08): 16 values per move, q at the start of the move (5),
+                         dq (5), dx (6), all read at rest and averaged. Each move goes to the
+                         estimator as one update and is logged with reason probe, fired 1.
+                         The model kind never learns, so it only logs them
 
 The estimator parameter can be changed while the node runs (ros2 param set), so one bringup
 can run a whole batch with both kinds. The change drops the current estimate, and the new kind
@@ -77,12 +84,12 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from sensor_msgs.msg import JointState
-from std_msgs.msg import Float64MultiArray
+from std_msgs.msg import Float64MultiArray, String
 import yaml
 
 from .calibrated_model import CalibratedModel
-from .estimators import (BroydenEstimator, KalmanJacobianEstimator, ModelJacobian, per_row,
-                         REASONS, UpdateGate)
+from .estimators import (BroydenEstimator, GateResult, KalmanJacobianEstimator, ModelJacobian,
+                         per_row, REASONS, UpdateGate)
 from .estimators.sync import SampleSync
 from .pose_math import matrix_from_quat
 
@@ -107,6 +114,13 @@ def load_jacobian_file(path):
     if J.size != 30:
         raise ValueError(f'{path}: jacobian needs 30 values (6x5 row by row), got {J.size}')
     return J.reshape(6, 5)
+
+
+class ProbeSample:
+    """Stands in for a frame sample when a probe move is logged (time and q)."""
+
+    def __init__(self, t, q):
+        self.t, self.q = t, q
 
 
 def optional(value):
@@ -174,6 +188,8 @@ class JacobianEstimatorNode(Node):
         self.create_subscription(Float64MultiArray, 'gripper_pose_quality', self.on_quality,
                                  100)
         self.create_subscription(Float64MultiArray, 'initial_jacobian', self.on_initial, 10)
+        self.create_subscription(String, 'controller_state', self.on_controller_state, latched)
+        self.create_subscription(Float64MultiArray, 'probe_moves', self.on_probe, 10)
 
         path = p('initial_jacobian_file').value
         if path:
@@ -236,6 +252,38 @@ class JacobianEstimatorNode(Node):
             self.get_logger().error(f'initial_jacobian needs 30 finite values, got {J0.size}')
             return
         self.start(J0.reshape(6, 5), 'initial_jacobian topic')
+
+    def on_controller_state(self, msg):
+        """Hold the gate while the controller probes, so no update spans the probe move."""
+        if msg.data.split(':')[0] == 'probing':
+            self.gate.hold()
+        else:
+            self.gate.release()
+
+    def on_probe(self, msg):
+        """Feed the probe's moves (read at rest) to the estimator, one update each."""
+        d = np.asarray(msg.data, dtype=float)
+        if d.size == 0 or d.size % 16 or not np.all(np.isfinite(d)):
+            self.get_logger().error(f'probe_moves needs 16 finite values per move, got {d.size}')
+            return
+        if self.est is None:
+            self.get_logger().warn('probe moves came in before a starting J, ignored')
+            return
+        t = self.get_clock().now().nanoseconds * 1e-9
+        for row in d.reshape(-1, 16):
+            q, dq, dx = row[:5], row[5:10], row[10:]
+            r = GateResult(fired=True, reason='probe', dq=dq, dx=dx,
+                           dq_norm=float(np.linalg.norm(dq)))
+            if self.kind == 'model':  # q is where the move ends, as for a frame
+                eps = self.est.prediction_error(dq, dx, q + dq)
+                self.est.update(dq, dx, q + dq)
+            else:
+                eps = self.est.prediction_error(dq, dx)
+                self.est.update(dq, dx)
+                self.publish_jacobian()
+            self.gate.counts['probe'] += 1
+            self.publish_step(ProbeSample(t, q), r, eps)
+        self.get_logger().info(f'{len(d) // 16} probe moves applied')
 
     def on_joints(self, msg):
         try:

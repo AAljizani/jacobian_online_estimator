@@ -20,7 +20,7 @@
 
 """Dither condition names: amplitude per joint, the J0 they start from, and bad names."""
 from jacobian_online_estimator.dither_condition import (
-    dither_amplitude, is_dither, j0_condition)
+    dither_amplitude, is_dither, j0_condition, probe_joint)
 import numpy as np
 import pytest
 
@@ -43,3 +43,11 @@ def test_dither_limits():
         dither_amplitude('dither_roll5')
     # a dot can't go in a trial id, so it isn't a dither name
     assert not is_dither('dither_roll1.5')
+
+
+def test_probe_names():
+    assert probe_joint('probe_roll') == 4 and probe_joint('probe_pan') == 0
+    assert j0_condition('probe_roll') == 'good'
+    assert not np.any(dither_amplitude('probe_roll'))  # a probe trial has no dither
+    for name in ('good', 'rot_z60', 'dither_roll1p5', 'probe_roll2', 'probe'):
+        assert probe_joint(name) is None

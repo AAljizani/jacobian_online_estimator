@@ -68,6 +68,9 @@ aruco_pose_node:
     # this under the joint solve is dropped and the rest solved again. Provisional: a nearly
     # edge on ID 1 gave 5 to 6 px in the 2026-12-06 board check, good views under 2 px
     board_max_marker_px: 3.0
+    # camera image for the demo screen, off for batches. config/params_demo.yaml turns it on
+    preview_hz: 0.0
+    preview_scale: 0.5
 
 visual_servo_controller_node:
   ros__parameters:
@@ -87,6 +90,10 @@ visual_servo_controller_node:
     explore_step_rad: 0.1745    # 10 deg test moves, the sim found 10 better than 4. Provisional
     explore_frames: 20          # frames averaged at each stop
     explore_timeout_s: 5.0
+    # roll probe between legs (probe service, probe_roll condition, 2026-12-08): this joint
+    # alone goes out by this much and back, read at rest like the test moves
+    probe_joint: 4              # wrist_roll
+    probe_step_rad: 0.1745      # 10 deg, the same as the test moves
     # how dq_cmd becomes a servo goal: measured (q + dq, can stall short of the target because
     # of the deadband), integrate (last goal + dq) or deadband_comp (q + dq plus the deadband in
     # the direction of motion). integrate decided 2026-12-04 (DECISIONS.md)

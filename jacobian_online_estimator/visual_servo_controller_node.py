@@ -37,6 +37,12 @@ States (published on controller_state when they change, with the reason):
   servoing   visual servoing to the target, started with the start service
   reached    the error is under the reach tolerance. Sends nothing, keeps logging the error
   stopped    a watchdog fired or a task failed. Sends nothing until a service is called
+  probing    the roll probe (2026-12-08), started with the probe service from idle or
+             reached: probe_joint alone goes out by probe_step_rad and back, read at rest
+             (exploration.py with one joint). The two moves go to the estimator on
+             probe_moves, then idle. The estimator holds its gate while this state is on.
+             Servoing barely moves wrist roll compared with the camera noise, so its column
+             of J drifts. A big roll move on its own, read at rest, measures it well
 
 Nothing moves until a service is called, and the joint interface ignores commands until its
 own enable_torque service is called. So the arm only moves after two deliberate steps.
@@ -60,10 +66,11 @@ goto_joints back to the start pose, then start. The target can also come in on t
 
 Subscribes: joint_states, gripper_pose, gripper_pose_quality, jacobian (latched),
   target_pose (PoseStamped, camera frame), goto_joints (JointState, the 5 arm joints in rad)
-Publishes: joint_commands (JointState, 5 arm joints), initial_jacobian, controller_state
+Publishes: joint_commands (JointState, 5 arm joints), initial_jacobian, probe_moves
+  (Float64MultiArray, 16 values per move: q at the start (5), dq (5), dx (6)), controller_state
   (String), controller_events (String, one JSON line per event, for the logger),
   controller_step (Float64MultiArray, layout STEP_FIELDS, one per control tick while active)
-Services (std_srvs/Trigger): explore, start, stop, set_target_here
+Services (std_srvs/Trigger): explore, probe, start, stop, set_target_here
 """
 import json
 
@@ -83,8 +90,11 @@ from .exploration import Exploration, Settle
 from .pose_math import matrix_from_quat
 
 ARM_JOINTS = ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll']
-STATES = ('idle', 'moving', 'exploring', 'capturing', 'servoing', 'reached', 'stopped')
-BUSY_STATES = ('moving', 'exploring', 'capturing', 'servoing')
+# probing is last so the state index in older controller_step logs stays the same
+STATES = ('idle', 'moving', 'exploring', 'capturing', 'servoing', 'reached', 'stopped',
+          'probing')
+BUSY_STATES = ('moving', 'exploring', 'capturing', 'servoing', 'probing')
+MOVING_STATES = ('moving', 'exploring', 'servoing', 'probing')
 STEP_FIELDS = (['stamp', 'state'] + [f'e{i}' for i in range(1, 7)]
                + ['e_pos_mm', 'e_rot_deg'] + [f'dq_cmd{i}' for i in range(1, 6)]
                + [f'goal{i}' for i in range(1, 6)] + [f'q{i}' for i in range(1, 6)]
@@ -118,6 +128,8 @@ class VisualServoControllerNode(Node):
         d('explore_step_rad', 0.1745)
         d('explore_frames', 20)
         d('explore_timeout_s', 5.0)
+        d('probe_joint', 4)            # wrist_roll
+        d('probe_step_rad', 0.1745)    # 10 deg, the same as the test moves
         d('command_mode', 'integrate')
         d('max_goal_lead_rad', 0.0873)
         d('deadband_rad', [0.004602, 0.00767, 0.00767, 0.004602, 0.00767])
@@ -143,6 +155,9 @@ class VisualServoControllerNode(Node):
         self.add_on_set_parameters_callback(self.on_set_parameters)
         self.explore_step = p('explore_step_rad')
         self.explore_frames, self.explore_timeout = p('explore_frames'), p('explore_timeout_s')
+        self.probe_joint, self.probe_step = int(p('probe_joint')), p('probe_step_rad')
+        if not 0 <= self.probe_joint <= 4:
+            raise ValueError('probe_joint has to be a joint index from 0 to 4')
         self.goto_tol, self.goto_timeout = p('goto_tolerance_rad'), p('goto_timeout_s')
         self.goto_settle, self.goto_max_error = p('goto_settle_s'), p('goto_max_error_rad')
         self.still_q, self.still_t = None, None
@@ -171,6 +186,7 @@ class VisualServoControllerNode(Node):
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.cmd_pub = self.create_publisher(JointState, 'joint_commands', 10)
         self.j0_pub = self.create_publisher(Float64MultiArray, 'initial_jacobian', 10)
+        self.probe_pub = self.create_publisher(Float64MultiArray, 'probe_moves', 10)
         self.state_pub = self.create_publisher(String, 'controller_state', latched)
         self.event_pub = self.create_publisher(String, 'controller_events', 100)
         self.step_pub = self.create_publisher(Float64MultiArray, 'controller_step', 100)
@@ -182,6 +198,7 @@ class VisualServoControllerNode(Node):
         self.create_subscription(PoseStamped, 'target_pose', self.on_target, 10)
         self.create_subscription(JointState, 'goto_joints', self.on_goto, 10)
         self.create_service(Trigger, 'explore', self.srv_explore)
+        self.create_service(Trigger, 'probe', self.srv_probe)
         self.create_service(Trigger, 'start', self.srv_start)
         self.create_service(Trigger, 'stop', self.srv_stop)
         self.create_service(Trigger, 'set_target_here', self.srv_set_target)
@@ -303,6 +320,19 @@ class VisualServoControllerNode(Node):
         return self.reply(response, True, f'exploring with {np.degrees(self.explore_step):.1f}'
                           ' deg test moves')
 
+    def srv_probe(self, request, response):
+        if self.state not in ('idle', 'reached'):
+            return self.reply(response, False, f'not while {self.state}')
+        if not self.joints_fresh():
+            return self.reply(response, False, 'no joint states')
+        self.task = Exploration(self.q, self.probe_step, self.max_step, self.L,
+                                n_frames=self.explore_frames, timeout_s=self.explore_timeout,
+                                joints=[self.probe_joint])
+        self.goal = self.q.copy()
+        self.set_state('probing', 'probe service')
+        return self.reply(response, True, f'probing {self.names[self.probe_joint]} with '
+                          f'{np.degrees(self.probe_step):.1f} deg')
+
     def srv_start(self, request, response):
         missing = [what for what, ok in (('a Jacobian', self.J is not None),
                                          ('a target', self.target is not None),
@@ -355,7 +385,7 @@ class VisualServoControllerNode(Node):
         if self.resume_t is None or t - self.resume_t > self.joint_timeout:
             return False
         times = [self.q_time]
-        if self.state in ('exploring', 'servoing'):
+        if self.state in ('exploring', 'servoing', 'probing'):
             times.append(self.pose_time)
         return any(x is None or x < self.resume_t for x in times)
 
@@ -380,9 +410,9 @@ class VisualServoControllerNode(Node):
             self.get_logger().warning(
                 f'controller paused {t - self.last_tick:.3f} s (state {self.state})')
         self.last_tick = t
-        if self.state in ('moving', 'exploring', 'servoing') and self.waiting_after_stall(t):
+        if self.state in MOVING_STATES and self.waiting_after_stall(t):
             return
-        if self.state in ('moving', 'exploring', 'servoing') and not self.joints_fresh():
+        if self.state in MOVING_STATES and not self.joints_fresh():
             self.stop('no joint states')
             return
         if self.state == 'moving':
@@ -406,6 +436,8 @@ class VisualServoControllerNode(Node):
                 self.stop(f'joint goal not reached in {self.goto_timeout} s')
         elif self.state == 'exploring':
             self.tick_explore(t)
+        elif self.state == 'probing':
+            self.tick_probe(t)
         elif self.state == 'capturing':
             pose = self.pose if self.marker_fresh() else (None, None)
             got = self.task.add(t, self.q, *pose) if self.q is not None else None
@@ -447,6 +479,29 @@ class VisualServoControllerNode(Node):
             self.j0_pub.publish(Float64MultiArray(data=[float(v) for v in J0.reshape(-1)]))
             self.task = None
             self.set_state('idle', 'test moves done, J0 sent to the estimator')
+
+    def tick_probe(self, t):
+        pose = self.pose if self.marker_fresh() else (None, None)
+        goal = self.task.tick(t, self.q, *pose)
+        self.send(goal)
+        if self.task.failed:
+            self.stop(f'probe: {self.task.failed}')
+        elif self.task.done:
+            dQ, dX = self.task.moves()
+            short = self.task.short_moves()
+            starts = [stop[0] for stop in self.task.stops[:-1]]
+            self.task = None
+            if short:
+                # a move that small would be mostly noise in the update, so it isn't sent
+                self.event('probe_done', sent=False, short=short, dQ=dQ.tolist(),
+                           dX=dX.tolist(), step_rad=self.probe_step, joint=self.probe_joint)
+                self.set_state('idle', 'probe too small, not sent: ' + ', '.join(short))
+                return
+            data = np.hstack([np.array(starts), dQ, dX]).reshape(-1)
+            self.probe_pub.publish(Float64MultiArray(data=[float(v) for v in data]))
+            self.event('probe_done', sent=True, dQ=dQ.tolist(), dX=dX.tolist(),
+                       step_rad=self.probe_step, joint=self.probe_joint)
+            self.set_state('idle', f'probe done, {len(dQ)} moves sent to the estimator')
 
     def tick_servo(self, t):
         if not self.marker_fresh():

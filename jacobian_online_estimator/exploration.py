@@ -31,6 +31,11 @@ estimators.jacobian_from_moves. Going out and back also shows how much the back 
 from the out move, which is backlash and stick-slip showing up in the data.
 
 The September sim found 10 degree test moves gave a much better start than 4 degree ones.
+
+joints picks which joints move (all 5 by default). The roll probe between legs (2026-12-08)
+uses only wrist roll: rest, roll out, rest, so 2 moves. Roll barely moves the gripper while
+servoing (its part of each update is under the camera noise), but a 10 deg roll move on its
+own, read at rest, gives its column of J to within about 0.06 to 0.11 of the model.
 """
 import numpy as np
 
@@ -81,12 +86,15 @@ class Exploration:
     """
 
     def __init__(self, q_rest, step_rad, max_step, L, n_frames=20, still_rad=np.radians(0.2),
-                 still_s=0.3, timeout_s=5.0, signs=None):
+                 still_s=0.3, timeout_s=5.0, signs=None, joints=None):
         self.q_rest = np.asarray(q_rest, dtype=float)
         signs = np.ones(5) if signs is None else np.asarray(signs, dtype=float)
         steps = np.broadcast_to(np.asarray(step_rad, dtype=float), (5,)) * signs
+        self.joints = list(range(5)) if joints is None else [int(i) for i in joints]
+        if not self.joints or any(i < 0 or i > 4 for i in self.joints):
+            raise ValueError(f'joints has to be a list of joint indices 0 to 4, got {joints}')
         self.targets = [self.q_rest]
-        for i in range(5):
+        for i in self.joints:
             out = self.q_rest.copy()
             out[i] += steps[i]
             self.targets += [out, self.q_rest]
@@ -126,6 +134,18 @@ class Exploration:
             dX.append(pose_delta(p0, R0, p1, R1, self.L))
         return np.array(dQ), np.array(dX)
 
+    def short_moves(self, min_fraction=0.5):
+        """Joints whose out move was under min_fraction of the step or the wrong way."""
+        dQ, _ = self.moves()
+        short = []
+        for k, i in enumerate(self.joints):
+            moved = dQ[2 * k, i]
+            if abs(moved) < min_fraction * abs(self.steps[i]) or np.sign(moved) != np.sign(
+                    self.steps[i]):
+                short.append(f'joint {i + 1} moved {np.degrees(moved):.2f} deg of '
+                             f'{np.degrees(self.steps[i]):.2f}')
+        return short
+
     def jacobian(self, min_fraction=0.5):
         """
         J0 from the moves.
@@ -135,14 +155,10 @@ class Exploration:
         inside the calibrated range) or stalled under load. A column of J from a move that
         small would be mostly noise.
         """
+        if self.joints != list(range(5)):
+            raise ValueError('a Jacobian needs test moves on all 5 joints')
         dQ, dX = self.moves()
-        short = []
-        for i in range(5):
-            moved = dQ[2 * i, i]
-            if abs(moved) < min_fraction * abs(self.steps[i]) or np.sign(moved) != np.sign(
-                    self.steps[i]):
-                short.append(f'joint {i + 1} moved {np.degrees(moved):.2f} deg of '
-                             f'{np.degrees(self.steps[i]):.2f}')
+        short = self.short_moves(min_fraction)
         if short:
             raise ValueError('test move too small: ' + ', '.join(short)
                              + '. Start from a pose further from the joint limits')
